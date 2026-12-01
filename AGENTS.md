@@ -17,6 +17,11 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
 - Ao terminar um passo, atualizar a seção **Estado** abaixo.
 
 ## Estado
-- [ ] Ciclo 1 — base
+- [ ] Ciclo 1 — base (em andamento)
+  - [x] Passo 1: repositório privado MIT e estrutura inicial
+  - [x] Contrato preliminar e validador estrutural com testes
+  - [ ] Passo 2: importar e conferir unidades oficiais de MT
+  - [ ] Passo 3: fontes, medicamentos e busca
+  - [ ] Teste prático dos dados antes do ciclo 2
 - [ ] Ciclo 2 — produto
 - [ ] Ciclo 3 — lançamento
