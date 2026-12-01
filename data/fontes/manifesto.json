@@ -1,0 +1,18 @@
+[
+  {
+    "arquivo": "data/fontes/farmacia-popular-2026-08-31.pdf",
+    "sha256": "beb2cf59b835e94e2e016b009bd2b17f5d0375ab593db00f983211c2cfbc32b3",
+    "consultado_em": "2026-12-01",
+    "orgao": "Ministério da Saúde",
+    "condicoes_uso": "revisao_pendente_antes_do_lancamento",
+    "url": "https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/arquivos/lista-de-medicamentos-e-insumos-pfpb.pdf"
+  },
+  {
+    "arquivo": "data/fontes/soro-mt-consulta-2026-12-01.pdf",
+    "sha256": "3e6224daecc3081713139e947f67e283b7491f8b954b6ebf26c934af95b8dc93",
+    "consultado_em": "2026-12-01",
+    "orgao": "Ministério da Saúde",
+    "condicoes_uso": "revisao_pendente_antes_do_lancamento",
+    "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/mato-grosso/@@download/file"
+  }
+]

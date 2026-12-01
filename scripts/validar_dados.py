@@ -44,7 +44,10 @@ def validar(registros, modulo):
         if modulo == "soro":
             if item.get("uf") != "MT":
                 erros.append(f"{prefixo}: esta etapa aceita apenas MT.")
+            sem_coordenadas = item.get("latitude") is None and item.get("longitude") is None and item.get("coordenadas_status") == "pendente_verificacao"
             for campo, minimo, maximo in [("latitude", -18.1, -7.3), ("longitude", -61.7, -50.2)]:
+                if sem_coordenadas:
+                    continue
                 valor = item.get(campo)
                 if isinstance(valor, bool) or not isinstance(valor, (int, float)) or not math.isfinite(valor) or not minimo <= valor <= maximo:
                     erros.append(f"{prefixo}: {campo} fora dos limites preliminares de MT.")

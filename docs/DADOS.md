@@ -1,19 +1,27 @@
-# Contrato inicial dos dados
+# Contrato de dados — versão piloto
 
-Catálogos JSON são listas. Nenhum registro demonstrativo deve entrar nos catálogos de produção.
+Catálogos JSON são listas de registros públicos. Dados sintéticos entram somente em fixtures de teste.
 
-## Unidades de soro
+## Campos comuns
 
-Campos obrigatórios: `id`, `nome`, `municipio`, `uf` (MT inicialmente), `endereco`, `latitude`, `longitude`, `telefone`, `tipos_acidente` (lista de cobra, escorpiao, aranha ou lagarta), `fonte` (URL HTTPS governamental) e `atualizado_em` (AAAA-MM-DD). Coordenadas usam graus decimais.
+`id` único, `fonte` com URL HTTPS governamental, `atualizado_em` em AAAA-MM-DD. `consultado_em` registra a data de consulta. A interface distingue a atualização do elenco da data de publicação da página de unidades; nenhuma delas equivale a confirmação de disponibilidade.
 
-A validação inicial usa o retângulo aproximado de MT; isso não comprova pertencimento ao estado. Conferência com malha oficial e verificação de cada unidade são pendências antes de liberar consultas. Unidade de referência não significa estoque disponível.
+## Unidades
 
-## Medicamentos
+`nome`, `municipio`, `uf` (MT no piloto), `endereco`, `telefone`, `tipos_acidente` e fonte. Campos de rastreabilidade: `cnes`, `fonte_pagina`, `data_referencia_tipo`, `estoque`.
 
-Campos obrigatórios: `id`, `principio_ativo`, `nomes_comerciais` (lista, pode estar vazia), `programa`, `apresentacao`, `fonte` e `atualizado_em`. O contrato de elegibilidade, documentos e cobertura será definido após verificar as fontes oficiais. Não inferir gratuidade somente pela presença na RENAME.
+`latitude` e `longitude` são ambas numéricas ou ambas `null`. A ausência só é aceita com `coordenadas_status: pendente_verificacao`. Uma única coordenada ausente é erro. Não preencher com zero ou centro da cidade. O filtro atual funciona por município; não sugere distância para ponto sem coordenadas.
+
+A validação preliminar numérica usa um retângulo aproximado de MT. Isso não comprova pertencimento ao estado nem precisão da unidade; conferência com CNES e malha oficial é pendência antes de liberar ordenação por distância.
+
+`tipos_acidente` aceita `cobra`, `escorpiao`, `aranha` e `lagarta`. O recorte atual não inclui lagarta. Não afirmar cobertura integral de todos os tipos de soro a partir desse agrupamento.
+
+## Medicamentos e insumos
+
+`principio_ativo`, `nomes_comerciais`, `programa`, `apresentacao`, fonte e data. `tipo` distingue medicamento de insumo; `acesso: gratuito_conforme_regras` evita afirmar elegibilidade individual ou estoque. Combinações preservam o texto completo da apresentação para não perder princípio ativo. Marcas permanecem vazias até a conferência Anvisa.
 
 ## Verificação
 
-`python scripts/validar_dados.py` valida estrutura; `python scripts/validar_dados.py --exigir-dados` também rejeita catálogos vazios. Passar na validação estrutural não equivale a validação clínica ou liberação do produto.
+`python scripts/validar_dados.py --exigir-dados` rejeita catálogos vazios e inconsistências estruturais. `python -m unittest discover -s tests -v` verifica validação, integridade e reprodução do elenco. `npm test` testa busca, filtros e contrato do adaptador API.
 
-`python -m unittest discover -s tests -v` executa as regras automatizadas.
+Passar na validação estrutural não equivale a revisão clínica, validação geográfica, garantia de disponibilidade ou autorização para lançamento.
