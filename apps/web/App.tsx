@@ -2,7 +2,7 @@
 THESIS: A Mani encurta o caminho entre uma necessidade e o serviço público.
 OWN-WORLD: kit Colheita aprovado; ameixa, terracota, folha, papel, Rubik e mascote original.
 STORY: escolher uma necessidade, conferir a fonte, encontrar o caminho.
-FIRST VIEWPORT: marca provisória, pergunta clara, Farmácia Popular, acesso a Soro.
+FIRST VIEWPORT: marca Colheita, pergunta clara, acesso urgente a Soro e Farmácia Popular.
 FORM: sinalização pública, direção 5, seed bba2d1d2; padrão de cinco abas solicitado pelo usuário prevalece.
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
 */

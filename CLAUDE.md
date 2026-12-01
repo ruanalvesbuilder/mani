@@ -18,10 +18,21 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
 
 ## Estado
 - [ ] Ciclo 1 — base (em andamento)
-  - [x] Passo 1: repositório privado MIT e estrutura inicial
-  - [x] Contrato preliminar e validador estrutural com testes
-  - [ ] Passo 2: importar e conferir unidades oficiais de MT
-  - [ ] Passo 3: fontes, medicamentos e busca
-  - [ ] Teste prático dos dados antes do ciclo 2
-- [ ] Ciclo 2 — produto
+  - [x] Repositório privado MIT e estrutura inicial
+  - [x] Elenco Farmácia Popular: 41 itens, original e importação reproduzível
+  - [x] Recorte de 8 unidades oficiais de soro de MT, com fonte e página
+  - [x] Validador, busca tolerante e adaptador API testados
+  - [ ] Conferência integral de MT, coordenadas, Anvisa, RENAME e farmácias
+  - [ ] Revisão de fontes/licenças e teste prático dos dados
+- [ ] Ciclo 2 — produto (telas antecipadas por autorização do usuário em 01/12/2026)
+  - [x] Expo + TypeScript, cinco abas, busca, fichas, telefone e rota externa
+  - [x] 192 fixo, salvos locais, fontes e privacidade
+  - [x] Exportação web, cache offline e bundle Android
+  - [ ] Homologação em Android físico simples e acessibilidade
+  - [x] Identidade Colheita, Rubik, ícone e mascote; animação web com fallback
+  - [ ] Pacote regional e sincronização pela Mula
 - [ ] Ciclo 3 — lançamento
+  - [x] Roadmap de expansão e checklist de publicação
+  - [ ] Backend hospedado, revisão final, distribuição Android e publicação
+
+Visão confirmada: utilidade pública de saúde para população geral, navegador e celular. Novos módulos em docs/ROADMAP.md. Repositório permanece privado.

@@ -1,65 +1,85 @@
-# Mani — a saúde pública que ninguém sabe onde fica
+# Mani — sua saúde, mais perto
 
-> Lenda: Mani, a menina indígena de cujo túmulo nasceu a mandioca, a raiz que alimenta e sustenta o povo. Aqui, ela cuida de quem precisa achar soro, remédio e atendimento pelo SUS.
+Aplicativo gratuito e independente de utilidade pública: encontrar serviços de saúde, entender como acessar, saber o que levar e chegar ao canal oficial. Feito para a população em geral, com uso simples no celular e no navegador.
 
-## Ideia
-Uma plataforma só, com vários **módulos de saúde pública**, todos respondendo perguntas difíceis de achar sozinho. Mesma base técnica (dados abertos + mapa + funciona offline); cada módulo é uma "raiz".
+> Mani é inspirada na lenda da origem da mandioca: a raiz que alimenta e sustenta. Código MIT © Ruan Alves. Repositório privado até o lançamento.
 
-## Módulos
-| Módulo | Pergunta que responde | Status |
-|---|---|---|
-| **Soro** ([MODULO-SORO.md](MODULO-SORO.md)) | "Fui picado: onde tem soro para cobra, escorpião ou aranha perto de mim?" | v1 |
-| **Remédio** ([MODULO-REMEDIO.md](MODULO-REMEDIO.md)) | "Esse remédio é de graça? Onde retiro? O que levo?" | v1 |
-| Vacina | "Onde tomo a vacina X hoje e o que levo?" | depois |
-| Atendimento | "Qual UBS/UPA está aberta agora perto de mim?" | depois |
-| Direitos | "O que o SUS cobre para o meu caso?" | depois |
+## Produto
 
-## Formato: aplicativo
-**App** (Android e iOS) é o centro, porque precisa funcionar **offline** no mato, na estrada e em lugar sem sinal.
-- Tela inicial: "O que você precisa?" com botões grandes (Soro · Remédio · depois Vacina, Atendimento)
-- Dados da região guardados no celular (SQLite) e atualizados quando houver internet
-- Botão **192** fixo no módulo Soro; rota no mapa; ligar para a unidade
-- Stack do app: **Expo (React Native) + TypeScript**, mapas com MapLibre/OpenStreetMap; backend e API na **Mula sem Cabeça** (projeto 06); datasets montados em Python
+Uma base **Expo (React Native) + TypeScript** para navegador, Android e iOS. Backend na **Mula sem Cabeça** (projeto 06); datasets preparados e validados em Python. O Android já tem bundle exportável, mas ainda não tem APK/AAB assinado nem homologação em aparelho físico.
 
-## Versão 1
-Só **Soro** e **Remédio**, com a mesma tela inicial: "O que você precisa?" e dois botões grandes.
+Navegação familiar com cinco abas: **Início · Locais · Buscar · Salvos · Perfil**. Buscar ocupa o centro por ser a ação principal. A consulta não exige cadastro. Identidade Mani Colheita fornecida e aprovada pelo mantenedor: logo, mascote, Rubik e paleta ameixa/terracota/folha/papel.
 
-## Roadmap
-1. **Base:** datasets abertos dos dois módulos (começando por MT, depois Brasil), scripts de atualização e validação, API única (`/soro`, `/remedio`)
-2. **Produto:** app Expo (Android, iOS e web), offline, com mapa, fichas, botão 192 e "o que levar"
-3. **Lançamento:** Brasil inteiro, API pública documentada, prints, vídeo; abrir issues para os próximos módulos
+## Versão 1 — Soro e Remédio
 
-## Stack sugerida
-Expo (React Native) + TypeScript, SQLite para dados offline, MapLibre/OpenStreetMap e backend na Mula sem Cabeça (projeto 06). Python para montar e validar os datasets. As sugestões antigas de PWA nos documentos dos módulos ficam substituídas por esta decisão.
+| Módulo | Implementado | Limites atuais |
+| --- | --- | --- |
+| Soro | Filtro por acidente/município, ficha, telefone, rota externa e 192 fixo | Recorte de 8 unidades em 7 municípios de MT; coordenadas e estoque não confirmados; referências para lagarta pendentes |
+| Remédio | Busca tolerante, apresentação, fonte e documentos para retirada | 41 itens do elenco Farmácia Popular; sem marcas comerciais verificadas, RENAME ou base local de farmácias |
+| Comum | Salvos locais, fontes, privacidade, claro/escuro e cache web | Sem sincronização remota; precisa homologar Android físico |
 
-## Passo a passo para desenvolver
-1. Criar repositório `mani` (privado, MIT) com `data/`, `scripts/`, `apps/web`, `apps/api`
-2. Seguir o passo a passo do `MODULO-SORO.md` (dataset + validação)
-3. Seguir o passo a passo do `MODULO-REMEDIO.md` (dataset + busca)
-4. Tela inicial com os dois módulos e localização
-5. Offline (SQLite no app) e teste num celular simples sem internet
-6. API pública dos dois datasets
-7. Prints, vídeo, README, publicar
+Uma lista de referência **não confirma estoque, atendimento naquele momento ou horário de funcionamento**. Uma busca sem resultado **não significa ausência de cobertura pelo SUS**.
 
-## Regras de segurança (saúde)
-- Nunca substituir o SAMU: botão **192** sempre visível no módulo Soro
-- Toda informação com **fonte oficial e data** de atualização
-- "Não é orientação médica" em todas as páginas
-- Nenhum dado de saúde do usuário é guardado (LGPD)
+## Três ciclos
 
-## Comunidade e receita
-Voluntários e estudantes de saúde atualizam dados do seu estado; devs criam novos módulos. Consulta sempre gratuita; receita com painéis e implantação para secretarias de saúde e API para apps de saúde.
+1. **Base:** fontes oficiais, dados, validação, atualização reproduzível e contrato da API.
+2. **Produto:** telas, busca, fichas, localização opcional, acessibilidade e funcionamento offline.
+3. **Lançamento:** revisão prática, ampliação da cobertura, integração com a Mula, publicação, prints e vídeo.
 
-## Desenvolvimento — ciclo 1 iniciado
+Os três continuam abertos. O usuário autorizou antecipar telas em 01/12/2026 enquanto a base é completada; isso não substitui os critérios práticos para encerrar os ciclos.
 
-Estrutura inicial criada em `data/`, `scripts/`, `apps/web` e `apps/api`. O cliente será Expo + TypeScript; as telas ainda não foram implementadas. Catálogos vazios até a importação oficial.
+O [roadmap completo](docs/ROADMAP.md) planeja vacinação, sangue, órgãos e transplantes, UBS/UPA, direitos e outros serviços públicos. Cada nova entrega percorre os mesmos três ciclos. O [plano de lançamento](docs/LANCAMENTO.md) registra as pendências concretas.
 
-Requer Python 3.12 ou superior, sem dependências externas nesta etapa:
+## Rodar
+
+Requer Node.js 24 LTS, npm e Python 3.12 ou superior.
 
 ```sh
-python scripts/validar_dados.py
-python -m unittest discover -s tests -v
-python scripts/validar_dados.py --exigir-dados
+npm ci
+python -m pip install -r scripts/requirements.txt
+npm run web
 ```
 
-O último comando deve falhar enquanto os catálogos estiverem vazios. Próximo passo: obter e conferir a lista oficial de soro de MT. Veja [contrato de dados](docs/DADOS.md) e [fontes pendentes](docs/FONTES.md). O ciclo 1 só termina após datasets oficiais, busca, integração e teste prático.
+Para iniciar Expo em celular compatível: `npm start`. Para gerar o site e servir o resultado localmente:
+
+```sh
+npm run build
+npm run preview
+```
+
+Abra `http://127.0.0.1:4173`. No celular físico, o servidor de desenvolvimento precisa estar acessível na rede local; `127.0.0.1` se refere ao próprio aparelho.
+
+```sh
+npm run check
+python scripts/importar_farmacia.py
+python scripts/validar_dados.py --exigir-dados
+python -m unittest discover -s tests -v
+npx playwright install chromium
+npm run test:e2e
+npm run build:android --workspace @mani/app
+```
+
+A exportação Android é JavaScript + assets, não um instalador assinado. O build web fica em `apps/web/dist`; Android em `apps/web/dist-android`.
+
+## Offline e atualização
+
+Os catálogos públicos vêm junto com o pacote. Salvos usam SQLite no aplicativo nativo e armazenamento local na web. Não persistimos buscas, localização, receitas ou prontuários.
+
+A web exportada instala um service worker: o primeiro acesso e a conclusão do cache precisam de internet. Depois, a base pode reabrir offline. Mapas externos, PDFs e serviços oficiais continuam precisando de conexão. Atualizar relê os salvos e confere a base instalada; sincronização de novos datasets pela Mula ainda está pendente.
+
+## Estrutura
+
+- `apps/web`: cliente Expo para navegador e celular.
+- `apps/api`: adaptador de consulta somente leitura para `/soro` e `/remedio`; ainda não montado no backend nem publicado.
+- `data`: catálogos e PDFs oficiais preservados com hashes.
+- `scripts`: importação, validação e preparação web offline.
+- `tests`: validação de dados e fluxos de navegador.
+- `docs`: fontes, contratos, navegação, roadmap e lançamento.
+
+## Fontes, privacidade e cuidado
+
+Todo resultado mostra fonte e data. O botão **192** tem prioridade no módulo Soro. “Não é orientação médica” aparece em todas as telas. A Mani é independente e não se apresenta como órgão governamental.
+
+Carteira de vacinação, histórico e lista pessoal de transplantes permanecem no canal oficial; não coletamos senha gov.br. Integrações pessoais futuras dependem de autorização e arquitetura própria de proteção de dados.
+
+Veja [fontes e limites](docs/FONTES.md), [contrato de dados](docs/DADOS.md), [navegação](docs/NAVEGACAO.md) e [como contribuir](CONTRIBUTING.md). A licença MIT vale para o código; fontes externas mantêm suas condições de uso.

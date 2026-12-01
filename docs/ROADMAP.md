@@ -1,0 +1,84 @@
+# Roadmap da Mani — saúde pública, mais perto
+
+Atualizado em 01/12/2026. Visão confirmada pelo mantenedor: um aplicativo gratuito de utilidade pública que reúne serviços oficiais de saúde, com linguagem simples, identidade própria e acesso pelo navegador e pelo celular. Android usa a mesma base Expo + TypeScript. Kit Mani Colheita recebido e aprovado pelo mantenedor em 01/12/2026.
+
+## Os três ciclos
+
+O projeto continua com **3 ciclos por entrega**: base → produto → lançamento. Novos módulos entram em entregas posteriores, cada uma percorrendo os mesmos ciclos. Não há prazo de calendário prometido: dados, revisão de saúde e teste prático determinam a passagem.
+
+| Ciclo | Resultado esperado | Critério para encerrar |
+| --- | --- | --- |
+| 1 — Base | Fontes, dados, validação, atualização reproduzível e contrato da API | Dados conferidos, licença/proveniência registradas, busca validada e teste prático dos dados |
+| 2 — Produto | Telas, navegação, fichas, acessibilidade e uso offline | Fluxos testados no navegador e em Android físico simples, com e sem conexão |
+| 3 — Lançamento | Cobertura declarada, hospedagem, Android, documentação e operação | Integração com Mula validada, revisão final dos dados, monitoramento e publicação preparados e executados |
+
+Em 01/12/2026, o usuário autorizou antecipar telas e funções enquanto a base ainda é ampliada. Isso não encerra os ciclos 1 ou 2 nem substitui os testes práticos.
+
+## Entrega 1 — Soro e Remédio
+
+- [x] Monorepo, Expo + TypeScript e scripts em Python.
+- [x] 41 itens importados do elenco Farmácia Popular de 31/08/2026, com fonte preservada.
+- [x] Recorte inicial de 8 unidades em 7 municípios de MT, com página de origem; sem coordenadas ou estoque inventados.
+- [x] Busca por princípio ativo, incluindo tolerância a erros de digitação.
+- [x] Telas de início, busca, locais, salvos e perfil; fichas de unidade e medicamento.
+- [x] Telefone, rota externa por endereço, fonte e data visíveis.
+- [x] Botão 192 fixo nas consultas de Soro e na ficha da unidade.
+- [x] Salvos locais, sem conta ou histórico de buscas.
+- [x] Cache da versão web exportada; dados incluídos no pacote Android.
+- [x] Adaptador de consulta somente leitura para `/soro` e `/remedio`, ainda sem serviço publicado.
+- [ ] Conferir integralmente MT e obter coordenadas oficiais das unidades, com validação geográfica pela malha estadual.
+- [ ] Importar e validar farmácias credenciadas e registros Anvisa para nomes comerciais.
+- [ ] Incorporar RENAME com distinção entre presença na lista, componente de assistência e acesso real.
+- [ ] Sincronizar bases regionais pelo backend Mula; atualização do conteúdo separada da atualização do app.
+- [ ] Testar 30 receitas reais anonimizadas com apoio farmacêutico. As 30 consultas automatizadas atuais são sintéticas.
+- [ ] Teste offline e de acessibilidade em celular Android físico simples.
+- [x] Aplicar kit Colheita, Rubik, ícone, mascote e animação web com redução de movimento; fallback estático nativo.
+- [ ] Ampliar para outros estados após validar o piloto.
+- [ ] Hospedagem, pacote Android assinado e publicação. Nenhuma publicação foi feita nesta etapa.
+
+## Expansão priorizada
+
+| Entrega | Módulos | Primeira capacidade útil | Dependências e limites |
+| --- | --- | --- | --- |
+| 2 | Vacinação e sangue | Calendários e campanhas oficiais, postos e hemocentros, documentos e acesso ao Hemovida | Confirmar fontes locais, horários e escopo de agendamento; carteira pessoal permanece no canal oficial |
+| 3 | Órgãos, tecidos e medula | Explicar como acessar os serviços, localizar centrais e abrir consulta oficial de transplantes | Histórico, inscrição e posição na lista não são dados abertos; integração pessoal exige autorização formal e arquitetura específica |
+| 4 | UBS, UPA e atenção básica | Encontrar o tipo certo de unidade, telefone, endereço e documentos | CNES identifica cadastro; não comprova atendimento naquele momento, fila, especialidade disponível ou unidade aberta |
+| 5 | Direitos e acesso | Guias de documentos, saúde bucal, dignidade menstrual, reabilitação e serviços por público | Revisão por programa e território; não afirmar elegibilidade definitiva sem verificar as regras |
+| 6 | Rede local e operação | Parcerias com municípios, confirmação por unidades e atualização comunitária moderada | Toda contribuição passa por revisão; estoque/horário só aparecem como confirmados com origem, responsável e validade |
+
+Prioridades podem mudar conforme disponibilidade de dados e parceiros. Todo novo módulo precisa de fonte verificável, mantenedor de dados e um fluxo útil antes de virar botão na tela principal.
+
+## Como interligar sem prometer integrações inexistentes
+
+1. **Catálogo público:** busca por necessidade, município, serviço e documentos. Sem login.
+2. **Encaminhamento oficial:** abrir o serviço responsável para vacinação, Hemovida, transplantes e outros fluxos autenticados. Identificar claramente que o usuário saiu da Mani.
+3. **Integração autorizada:** avaliar APIs documentadas, convênios, consentimento, autenticação e proteção de dados antes de incorporar qualquer dado pessoal. Não coletar senha gov.br nem fazer scraping de contas autenticadas.
+
+O Meu SUS Digital já reúne dados de vacinação, exames, medicamentos e transplantes. A Mani deve complementar esse serviço com descoberta por necessidade, orientação local, leitura fácil, fonte transparente e uso em conexão limitada, evitando duplicar prontuário.
+
+## Ideias que dão personalidade e utilidade
+
+- **“O que você precisa hoje?”** Organizar o acesso pela necessidade, mantendo os módulos como caminho secundário.
+- **“Antes de sair”** Documentos, endereço, telefone, data da fonte e necessidade de confirmar atendimento reunidos na ficha.
+- **Cobertura honesta:** mostrar o que está conferido, o que é parcial e quando o conteúdo foi consultado.
+- **Pacote da região:** dados públicos baixados por UF, tamanho visível e atualização verificável; mapas offline dependem também dos tiles e licenças.
+- **Acesso sem localização:** município digitado funciona mesmo com permissão negada.
+- **Colaboração verificável:** propor correção e acompanhar revisão, sem publicar informação médica diretamente.
+- **Acessibilidade primeiro:** fonte do sistema, contraste, leitor de tela, alvos grandes e funcionamento com uma mão.
+
+Alertas pessoais, lembretes de vacinação, registro de doação e outros recursos que revelem dados de saúde não entram automaticamente: exigem uma decisão explícita de privacidade e armazenamento em uma entrega futura.
+
+## Mapa inicial de fontes oficiais
+
+Consulta em 01/12/2026:
+
+- [Meu SUS Digital](https://www.gov.br/saude/pt-br/composicao/seidigi/meususdigital): serviços já existentes e acesso às informações pessoais no canal oficial.
+- [Farmácia Popular](https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular): elenco e orientação de acesso.
+- [Hospitais de referência para animais peçonhentos](https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia): listas estaduais.
+- [Vacinação](https://www.gov.br/saude/pt-br/vacinacao/): informação oficial e calendários.
+- [Hemovida](https://www.gov.br/pt-br/servicos/consultar-o-guia-hemovida-para-obter-as-regras-para-doacao-de-sangue): serviço oficial de doação de sangue.
+- [Guia Transplantes](https://www.gov.br/pt-br/servicos/consultar-no-guia-transplantes-as-informacoes-sobre-a-sua-posicao-na-fila-de-espera): acompanhamento pessoal no Meu SUS Digital.
+- [Consulta ao Sistema Nacional de Transplantes](https://www.gov.br/pt-br/servicos/consultar-posicao-em-lista-de-espera-transplante-de-orgaos-e-corneas): canais e requisitos oficiais.
+- [Dados abertos de estabelecimentos de saúde](https://www.gov.br/saude/pt-br/acesso-a-informacao/sic/dados-em-transparencia-ativa/seidigi): referência oficial para o levantamento do CNES; integração ainda não implementada.
+
+Não foi identificada nesta pesquisa uma API pública que autorize terceiros a ler a carteira pessoal ou a posição individual de transplantes. Ausência de identificação não prova inexistência: requer análise técnica e contato institucional na etapa de integração.

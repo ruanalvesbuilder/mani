@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T23:05:36.561116+00:00",
+  "title": "Design System: Mani",
+  "extensions": {
+    "colorMeta": {
+      "ameixa": {
+        "role": "primary",
+        "displayName": "Ameixa",
+        "tonalRamp": [
+          "oklch(15% 0.0436 307.80)",
+          "oklch(26% 0.0436 307.80)",
+          "oklch(38% 0.0436 307.80)",
+          "oklch(49% 0.0436 307.80)",
+          "oklch(61% 0.0436 307.80)",
+          "oklch(72% 0.0436 307.80)",
+          "oklch(84% 0.0436 307.80)",
+          "oklch(95% 0.0436 307.80)"
+        ]
+      },
+      "papel": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "tonalRamp": [
+          "oklch(15% 0.0155 86.42)",
+          "oklch(26% 0.0155 86.42)",
+          "oklch(38% 0.0155 86.42)",
+          "oklch(49% 0.0155 86.42)",
+          "oklch(61% 0.0155 86.42)",
+          "oklch(72% 0.0155 86.42)",
+          "oklch(84% 0.0155 86.42)",
+          "oklch(95% 0.0155 86.42)"
+        ]
+      },
+      "superficie": {
+        "role": "neutral",
+        "displayName": "Superficie",
+        "tonalRamp": [
+          "oklch(15% 0.0085 84.57)",
+          "oklch(26% 0.0085 84.57)",
+          "oklch(38% 0.0085 84.57)",
+          "oklch(49% 0.0085 84.57)",
+          "oklch(61% 0.0085 84.57)",
+          "oklch(72% 0.0085 84.57)",
+          "oklch(84% 0.0085 84.57)",
+          "oklch(95% 0.0085 84.57)"
+        ]
+      },
+      "texto-secundario": {
+        "role": "neutral",
+        "displayName": "Texto secundario",
+        "tonalRamp": [
+          "oklch(15% 0.0395 310.32)",
+          "oklch(26% 0.0395 310.32)",
+          "oklch(38% 0.0395 310.32)",
+          "oklch(49% 0.0395 310.32)",
+          "oklch(61% 0.0395 310.32)",
+          "oklch(72% 0.0395 310.32)",
+          "oklch(84% 0.0395 310.32)",
+          "oklch(95% 0.0395 310.32)"
+        ]
+      },
+      "suave": {
+        "role": "secondary",
+        "displayName": "Suave",
+        "tonalRamp": [
+          "oklch(15% 0.0194 122.84)",
+          "oklch(26% 0.0194 122.84)",
+          "oklch(38% 0.0194 122.84)",
+          "oklch(49% 0.0194 122.84)",
+          "oklch(61% 0.0194 122.84)",
+          "oklch(72% 0.0194 122.84)",
+          "oklch(84% 0.0194 122.84)",
+          "oklch(95% 0.0194 122.84)"
+        ]
+      },
+      "linha": {
+        "role": "neutral",
+        "displayName": "Linha",
+        "tonalRamp": [
+          "oklch(15% 0.0187 70.21)",
+          "oklch(26% 0.0187 70.21)",
+          "oklch(38% 0.0187 70.21)",
+          "oklch(49% 0.0187 70.21)",
+          "oklch(61% 0.0187 70.21)",
+          "oklch(72% 0.0187 70.21)",
+          "oklch(84% 0.0187 70.21)",
+          "oklch(95% 0.0187 70.21)"
+        ]
+      },
+      "destaque": {
+        "role": "secondary",
+        "displayName": "Destaque",
+        "tonalRamp": [
+          "oklch(15% 0.0631 52.57)",
+          "oklch(26% 0.0631 52.57)",
+          "oklch(38% 0.0631 52.57)",
+          "oklch(49% 0.0631 52.57)",
+          "oklch(61% 0.0631 52.57)",
+          "oklch(72% 0.0631 52.57)",
+          "oklch(84% 0.0631 52.57)",
+          "oklch(95% 0.0631 52.57)"
+        ]
+      },
+      "perigo": {
+        "role": "neutral",
+        "displayName": "Perigo",
+        "tonalRamp": [
+          "oklch(15% 0.1626 25.90)",
+          "oklch(26% 0.1626 25.90)",
+          "oklch(38% 0.1626 25.90)",
+          "oklch(49% 0.1626 25.90)",
+          "oklch(61% 0.1626 25.90)",
+          "oklch(72% 0.1626 25.90)",
+          "oklch(84% 0.1626 25.90)",
+          "oklch(95% 0.1626 25.90)"
+        ]
+      },
+      "perigo-fundo": {
+        "role": "neutral",
+        "displayName": "Perigo fundo",
+        "tonalRamp": [
+          "oklch(15% 0.0199 25.17)",
+          "oklch(26% 0.0199 25.17)",
+          "oklch(38% 0.0199 25.17)",
+          "oklch(49% 0.0199 25.17)",
+          "oklch(61% 0.0199 25.17)",
+          "oklch(72% 0.0199 25.17)",
+          "oklch(84% 0.0199 25.17)",
+          "oklch(95% 0.0199 25.17)"
+        ]
+      },
+      "escuro-fundo": {
+        "role": "neutral",
+        "displayName": "Escuro fundo",
+        "tonalRamp": [
+          "oklch(15% 0.0358 306.78)",
+          "oklch(26% 0.0358 306.78)",
+          "oklch(38% 0.0358 306.78)",
+          "oklch(49% 0.0358 306.78)",
+          "oklch(61% 0.0358 306.78)",
+          "oklch(72% 0.0358 306.78)",
+          "oklch(84% 0.0358 306.78)",
+          "oklch(95% 0.0358 306.78)"
+        ]
+      },
+      "escuro-secundario": {
+        "role": "neutral",
+        "displayName": "Escuro secundario",
+        "tonalRamp": [
+          "oklch(15% 0.0255 317.71)",
+          "oklch(26% 0.0255 317.71)",
+          "oklch(38% 0.0255 317.71)",
+          "oklch(49% 0.0255 317.71)",
+          "oklch(61% 0.0255 317.71)",
+          "oklch(72% 0.0255 317.71)",
+          "oklch(84% 0.0255 317.71)",
+          "oklch(95% 0.0255 317.71)"
+        ]
+      },
+      "escuro-primario": {
+        "role": "primary",
+        "displayName": "Escuro primario",
+        "tonalRamp": [
+          "oklch(15% 0.1308 39.80)",
+          "oklch(26% 0.1308 39.80)",
+          "oklch(38% 0.1308 39.80)",
+          "oklch(49% 0.1308 39.80)",
+          "oklch(61% 0.1308 39.80)",
+          "oklch(72% 0.1308 39.80)",
+          "oklch(84% 0.1308 39.80)",
+          "oklch(95% 0.1308 39.80)"
+        ]
+      },
+      "escuro-suave": {
+        "role": "secondary",
+        "displayName": "Escuro suave",
+        "tonalRamp": [
+          "oklch(15% 0.0392 312.36)",
+          "oklch(26% 0.0392 312.36)",
+          "oklch(38% 0.0392 312.36)",
+          "oklch(49% 0.0392 312.36)",
+          "oklch(61% 0.0392 312.36)",
+          "oklch(72% 0.0392 312.36)",
+          "oklch(84% 0.0392 312.36)",
+          "oklch(95% 0.0392 312.36)"
+        ]
+      },
+      "escuro-linha": {
+        "role": "neutral",
+        "displayName": "Escuro linha",
+        "tonalRamp": [
+          "oklch(15% 0.0479 315.82)",
+          "oklch(26% 0.0479 315.82)",
+          "oklch(38% 0.0479 315.82)",
+          "oklch(49% 0.0479 315.82)",
+          "oklch(61% 0.0479 315.82)",
+          "oklch(72% 0.0479 315.82)",
+          "oklch(84% 0.0479 315.82)",
+          "oklch(95% 0.0479 315.82)"
+        ]
+      },
+      "escuro-perigo": {
+        "role": "neutral",
+        "displayName": "Escuro perigo",
+        "tonalRamp": [
+          "oklch(15% 0.0891 26.76)",
+          "oklch(26% 0.0891 26.76)",
+          "oklch(38% 0.0891 26.76)",
+          "oklch(49% 0.0891 26.76)",
+          "oklch(61% 0.0891 26.76)",
+          "oklch(72% 0.0891 26.76)",
+          "oklch(84% 0.0891 26.76)",
+          "oklch(95% 0.0891 26.76)"
+        ]
+      },
+      "escuro-perigo-fundo": {
+        "role": "neutral",
+        "displayName": "Escuro perigo fundo",
+        "tonalRamp": [
+          "oklch(15% 0.0606 21.08)",
+          "oklch(26% 0.0606 21.08)",
+          "oklch(38% 0.0606 21.08)",
+          "oklch(49% 0.0606 21.08)",
+          "oklch(61% 0.0606 21.08)",
+          "oklch(72% 0.0606 21.08)",
+          "oklch(84% 0.0606 21.08)",
+          "oklch(95% 0.0606 21.08)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "title",
+        "purpose": "Papel extraído de Texto em apps/web/src/ui.tsx; fontes locais em App.tsx."
+      },
+      "heading": {
+        "displayName": "heading",
+        "purpose": "Papel extraído de Texto em apps/web/src/ui.tsx; fontes locais em App.tsx."
+      },
+      "body": {
+        "displayName": "body",
+        "purpose": "Papel extraído de Texto em apps/web/src/ui.tsx; fontes locais em App.tsx."
+      },
+      "small": {
+        "displayName": "small",
+        "purpose": "Papel extraído de Texto em apps/web/src/ui.tsx; fontes locais em App.tsx."
+      },
+      "label": {
+        "displayName": "label",
+        "purpose": "Papel extraído de Texto em apps/web/src/ui.tsx; fontes locais em App.tsx."
+      }
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": [],
+    "evidence": {
+      "palette": "apps/web/src/context.tsx",
+      "typeAndControls": "apps/web/src/ui.tsx",
+      "fonts": "apps/web/App.tsx",
+      "navigation": "apps/web/src/Navigation.tsx",
+      "brand": "apps/web/src/Brand.tsx",
+      "mascot": "apps/web/src/Mascote.web.tsx",
+      "authority": "PRODUCT.md: Brand Commitments",
+      "tonalRampStatus": "Rampas sintetizadas em OKLCH para inspeção do painel; não são tokens implementados.",
+      "motionBehavior": "Mascote: loop silencioso, pausa fora da área visível e poster em movimento reduzido ou erro. Loader: estático em movimento reduzido ou fora da web. Não há duração/easing compartilhado extraível.",
+      "previewStates": "Hover sem alteração e foco nativo nos snippets não estabelecem estados customizados no app."
+    }
+  },
+  "components": [
+    {
+      "name": "button-primary",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Tradução do Botao; hover permanece igual e foco usa indicação nativa. Fonte: apps/web/src/ui.tsx. Rubik depende da fonte local carregada; sans-serif é fallback somente deste preview.",
+      "html": "<button class=\"ds-button-primary\">Continuar</button>",
+      "css": ".ds-button-primary{font-family:Rubik,sans-serif;font-size:16px;font-weight:700;line-height:23px;background:#34283F;color:#FAF5EA;min-height:50px;padding:12px 18px;border:0;border-radius:14px;cursor:pointer}.ds-button-primary:hover{background:#34283F}.ds-button-primary:focus-visible{outline:auto}.ds-button-primary:active{opacity:.75}.ds-button-primary:disabled{opacity:.5}"
+    },
+    {
+      "name": "button-tonal",
+      "kind": "button",
+      "refersTo": "button-tonal",
+      "description": "Tradução do Botao; hover permanece igual e foco usa indicação nativa. Fonte: apps/web/src/ui.tsx. Rubik depende da fonte local carregada; sans-serif é fallback somente deste preview.",
+      "html": "<button class=\"ds-button-tonal\">Continuar</button>",
+      "css": ".ds-button-tonal{font-family:Rubik,sans-serif;font-size:16px;font-weight:700;line-height:23px;background:#E6EBDD;color:#34283F;min-height:50px;padding:12px 18px;border:0;border-radius:14px;cursor:pointer}.ds-button-tonal:hover{background:#E6EBDD}.ds-button-tonal:focus-visible{outline:auto}.ds-button-tonal:active{opacity:.75}.ds-button-tonal:disabled{opacity:.5}"
+    },
+    {
+      "name": "button-danger",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Tradução do Botao; hover permanece igual e foco usa indicação nativa. Fonte: apps/web/src/ui.tsx. Rubik depende da fonte local carregada; sans-serif é fallback somente deste preview.",
+      "html": "<button class=\"ds-button-danger\">Continuar</button>",
+      "css": ".ds-button-danger{font-family:Rubik,sans-serif;font-size:16px;font-weight:700;line-height:23px;background:#A52727;color:#FFFCF6;min-height:50px;padding:12px 18px;border:0;border-radius:14px;cursor:pointer}.ds-button-danger:hover{background:#A52727}.ds-button-danger:focus-visible{outline:auto}.ds-button-danger:active{opacity:.75}.ds-button-danger:disabled{opacity:.5}"
+    },
+    {
+      "name": "Campo de busca",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo com rótulo persistente; ícone omitido neste preview para evitar dependência de fonte de ícones. Fonte: ui.tsx, Campo.",
+      "html": "<label class=\"ds-field\">Buscar medicamento<input class=\"ds-input\" placeholder=\"Nome do medicamento\" /></label>",
+      "css": ".ds-field{display:grid;gap:8px;font-family:Rubik,sans-serif;font-size:16px;font-weight:700;color:#34283F}.ds-input{background:#FFFCF6;color:#34283F;border:1px solid #DBD1C6;border-radius:14px;min-height:54px;padding:0 14px;font-family:Rubik,sans-serif;font-size:17px}.ds-input::placeholder{color:#665970}.ds-input:hover{background:#FFFCF6}.ds-input:focus-visible{outline:auto}"
+    },
+    {
+      "name": "Navegação global",
+      "kind": "nav",
+      "description": "Cinco posições e busca central; preview textual dos estados sem dependência Ionicons. Fonte: Navigation.tsx, BarraInferior.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Principal\"><button class=\"ds-tab\" aria-current=\"page\">Início</button><button class=\"ds-tab\">Locais</button><button class=\"ds-tab\"><span class=\"ds-search\">Buscar</span></button><button class=\"ds-tab\">Salvos</button><button class=\"ds-tab\">Perfil</button></nav>",
+      "css": ".ds-nav{display:flex;max-width:920px;background:#FFFCF6;border-top:1px solid #DBD1C6;padding:8px 0}.ds-tab{flex:1;min-height:58px;border:0;border-radius:12px;background:transparent;color:#665970;font:12px Rubik,sans-serif}.ds-tab[aria-current]{background:#E6EBDD;color:#34283F;font-weight:700}.ds-search{display:inline-flex;min-width:52px;min-height:36px;border-radius:16px;background:#34283F;color:#FAF5EA;align-items:center;justify-content:center}.ds-tab:hover{cursor:pointer}.ds-tab:focus-visible{outline:auto}.ds-tab:active{opacity:.7}"
+    },
+    {
+      "name": "Recipiente de estado vazio",
+      "kind": "card",
+      "refersTo": "empty-container",
+      "description": "Vazio de ui.tsx; informação sem elevação.",
+      "html": "<section class=\"ds-empty\"><h2 class=\"ds-empty-title\">Nenhum resultado</h2><p class=\"ds-empty-text\">Tente outro nome para consultar a base.</p></section>",
+      "css": ".ds-empty{background:#FFFCF6;color:#34283F;border-radius:16px;padding:24px;display:grid;gap:12px;font-family:Rubik,sans-serif}.ds-empty-title{margin:0;font-size:23px;line-height:30px;font-weight:700}.ds-empty-text{margin:0;font-size:17px;line-height:26px;color:#665970}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Colheita",
+    "overview": "O kit Colheita aprovado pelo mantenedor dá à Mani uma presença brasileira e acolhedora: papel quente, ameixa, Rubik e o mascote original. A interface usa essa identidade em controles simples e sinalização legível para consulta no celular e no navegador. Fonte: `PRODUCT.md`, Brand Commitments; `apps/web/App.tsx`, OWN-WORLD e carregamento de fontes; `apps/web/src/Brand.tsx`.\n\nA marca é autoridade do usuário. O registro descreve a implementação atual; o comentário FIRST VIEWPORT ainda diz “marca provisória”, mas a implementação já usa os arquivos oficiais. A composição de uma primeira tela e o seed bba2d1d2 não são regras para todas as superfícies. Fontes: contrato em `apps/web/App.tsx` e `apps/web/src/Brand.tsx`.",
+    "keyCharacteristics": [
+      "Papel e ameixa na interface clara; papéis semânticos próprios no escuro.",
+      "Rubik local, hierarquia curta e texto de leitura amplo.",
+      "Controles arredondados e profundidade por tons e divisórias.",
+      "Cinco abas persistentes e movimento com alternativa estática."
+    ],
+    "rules": [
+      {
+        "name": "Papéis por Tema",
+        "body": "Aplicar os papéis de `context.tsx` em conjunto; não inverter cores isoladamente. Fonte: `ManiProvider`, `Botao` e tema de `Navigation`.",
+        "section": "colors"
+      },
+      {
+        "name": "Cinco Abas",
+        "body": "Preservar Início, Locais, Buscar, Salvos e Perfil, nessa ordem, com Buscar no centro; a barra permanece também nas fichas. Fonte: `Navigation.tsx`, barra fora do Stack, e solicitação do usuário registrada no contrato FORM de `App.tsx`.",
+        "section": "layout"
+      },
+      {
+        "name": "Camadas Tonais",
+        "body": "Reutilizar os papéis de superfície, suave e linha para separar controles desta base. Fonte: `Campo`, `Linha`, `Vazio` e `BarraInferior`.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do usar os pares semânticos completos de cada tema. Fonte: `context.tsx`.",
+      "Do manter cinco abas e a busca central acessíveis também nas fichas. Fonte: `Navigation.tsx` e contrato FORM.",
+      "Do preservar proporção dos assets oficiais e alternativa estática para movimento. Fontes: `Brand.tsx`, `Mascote.web.tsx`."
+    ],
+    "donts": [
+      "Don't substituir os assets Colheita por uma identidade provisória. Fonte: `PRODUCT.md`, Brand Commitments, e `Brand.tsx`.",
+      "Don't promover medidas isoladas do logo, mascote ou mensagem flutuante a uma escala global. Fonte: propriedades locais em `Brand.tsx`, `Mascote.web.tsx` e `Navigation.tsx`.",
+      "Don't tratar estados de hover, foco ou erro ausentes como padrões já implementados. Fonte: `ui.tsx`."
+    ]
+  }
+}
