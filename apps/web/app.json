@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "Mani",
+    "slug": "mani",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "br.com.ruanalvesbuilder.mani",
+      "predictiveBackGestureEnabled": true
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/brand/marca/fundo-claro/icone-32.png"
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-font",
+      "expo-asset",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Permita que a Mani identifique seu município. Você também pode digitar o nome sem permitir localização."
+        }
+      ]
+    ],
+    "icon": "./assets/brand/marca/icone-app.png",
+    "scheme": "mani"
+  }
+}

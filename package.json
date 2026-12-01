@@ -1,0 +1,28 @@
+{
+  "name": "mani",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "start": "npm run start --workspace @mani/app",
+    "web": "npm run web --workspace @mani/app",
+    "typecheck": "npm run typecheck --workspace @mani/app",
+    "test": "npm run test --workspace @mani/app",
+    "build": "npm run build --workspace @mani/app",
+    "preview": "serve -s apps/web/dist -l tcp://127.0.0.1:4173",
+    "test:e2e": "playwright test",
+    "check": "npm run typecheck && npm test"
+  },
+  "overrides": {
+    "@expo/fingerprint": {
+      "minimatch": "^11.0.8"
+    }
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "serve": "^14.2.8"
+  }
+}

@@ -1,0 +1,178 @@
+import React, { useMemo, useState } from 'react';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import * as Location from 'expo-location';
+import { medicamentos, unidades, FONTE_FARMACIA, FONTE_SORO, FONTE_SOCORROS, VERSAO_BASE, CONSULTADO_EM, expansao } from './catalog';
+import { buscarMedicamentos, dataBrasileira, filtrarUnidades, normalizar, rotaEndereco, telefoneUri } from './domain';
+import { useMani } from './context';
+import { Botao, Campo, Carregando, Icone, Linha, Pagina, Texto, Vazio, s } from './ui';
+import { RootParams } from './navigation-types';
+import { Marca } from './Brand';
+import { Mascote } from './Mascote';
+
+const useNav = () => useNavigation<NativeStackNavigationProp<RootParams>>();
+
+function Fonte({ url, data, pagina }: { url: string; data: string; pagina?: number }) {
+  const { cores, abrir } = useMani();
+  return <View style={s.grupo}><Texto tipo="small" cor={cores.secundario}>Fonte oficial · referência de {dataBrasileira(data)}{pagina ? ` · página ${pagina}` : ''}</Texto><Botao titulo="Abrir fonte oficial" tonal icone="open-outline" onPress={() => abrir(url)} /></View>;
+}
+
+export function Inicio() {
+  const nav = useNav(), { cores, escuro } = useMani();
+  return <Pagina atualizar>
+    <View style={{ gap: 6 }}><Marca escuro={escuro} /><Texto tipo="small" cor={cores.secundario}>Sua saúde, mais perto.</Texto></View>
+    <View style={{ gap: 8 }}><Texto tipo="title">O que você precisa?</Texto><Texto cor={cores.secundario}>Encontre o caminho até os serviços públicos de saúde.</Texto></View>
+    <View style={[local.emergencia, { backgroundColor: cores.perigoFundo }]}><View style={{ flex: 1, minWidth: 160 }}><Texto tipo="label" cor={cores.perigo}>Acidente com animal peçonhento?</Texto><Pressable accessibilityRole="button" accessibilityLabel="Preciso de soro" onPress={() => nav.navigate('Soro')} style={{ minHeight: 48, justifyContent: 'center' }}><Texto tipo="label" cor={cores.perigo}>Consultar unidades</Texto></Pressable></View><BotaoSAMU /></View>
+    <View style={[local.regiao, { backgroundColor: cores.suave }]}><Icone nome="location-outline" tamanho={20} /><View style={{ flex: 1 }}><Texto tipo="label">Começando por Mato Grosso</Texto><Texto tipo="small" cor={cores.secundario}>Cobertura parcial · consulta sem cadastro</Texto></View></View>
+    <Pressable accessibilityRole="button" accessibilityLabel="Buscar medicamentos no Farmácia Popular" onPress={() => nav.navigate('Principal', { screen: 'Buscar' })} style={({ pressed }) => [local.destaque, { backgroundColor: cores.primario, opacity: pressed ? .85 : 1 }]}>
+      <View style={s.row}><Icone nome="medical-outline" cor={cores.branco} tamanho={32} /><Texto tipo="label" cor={cores.branco}>Farmácia Popular</Texto></View>
+      <Texto tipo="heading" cor={cores.branco}>Seu remédio pode{ '\n' }estar aqui.</Texto>
+      <View style={[local.chamada, { backgroundColor: cores.destaque }]}><Texto tipo="label" cor="#34283F">Buscar medicamento</Texto><Icone nome="arrow-forward" cor="#34283F" tamanho={20} /></View>
+    </Pressable>
+    <View><Linha titulo="Preciso de soro" detalhe="Unidades de referência para acidentes com animais peçonhentos." icone="shield-checkmark-outline" onPress={() => nav.navigate('Soro')} /><Linha titulo="Encontrar uma unidade" detalhe="Endereço, telefone e como chegar às unidades cadastradas." icone="location-outline" onPress={() => nav.navigate('Principal', { screen: 'Locais' })} /></View>
+    <View style={[s.row, { alignItems: 'center' }]}><Mascote /><View style={{ flex: 1, minWidth: 180, gap: 12 }}><Texto tipo="heading">Uma Mani com mais caminhos</Texto><Texto cor={cores.secundario}>Vacinas, doações e outros serviços fazem parte do nosso plano de expansão.</Texto></View></View><Botao titulo="Conhecer os próximos módulos" tonal icone="arrow-forward-outline" onPress={() => nav.navigate('Expansao')} />
+    <View style={local.base}><Icone nome="cloud-offline-outline" tamanho={22} /><View style={{ flex: 1 }}><Texto tipo="label">Informação para levar com você</Texto><Texto tipo="small" cor={cores.secundario}>A base já vem no aplicativo Android. No navegador, carregar a página ainda exige conexão.</Texto></View></View>
+  </Pagina>;
+}
+
+function BotaoSAMU() { const { abrir } = useMani(); return <Botao titulo="192" perigo icone="call" onPress={() => abrir('tel:192')} />; }
+
+export function Buscar() {
+  const [consulta, setConsulta] = useState('');
+  const { cores } = useMani(), nav = useNav();
+  const resultados = useMemo(() => buscarMedicamentos(medicamentos, consulta), [consulta]);
+  return <Pagina atualizar><View style={s.grupo}><Texto tipo="title">Encontre seu{ '\n' }medicamento.</Texto><Texto cor={cores.secundario}>Consulte o elenco do Farmácia Popular e veja o que levar para a retirada.</Texto></View>
+    <Campo label="Nome ou princípio ativo" placeholder="Ex.: metformina, losartana…" valor={consulta} mudar={setConsulta} />
+    <Texto tipo="small" cor={cores.secundario}>Busca por princípio ativo. Nomes comerciais ainda estão em conferência. Uma busca sem resultado não significa que o SUS não cobre o medicamento.</Texto>
+    <View style={[local.regiao, { backgroundColor: cores.suave }]}><Icone nome="checkmark-circle-outline" /><View style={{ flex: 1 }}><Texto tipo="label">Elenco gratuito, conforme as regras</Texto><Texto tipo="small" cor={cores.secundario}>Lista oficial de 31/08/2026 · estoque não informado</Texto></View></View>
+    <View style={s.grupo}><Texto tipo="heading">{resultados.length} {resultados.length === 1 ? 'item encontrado' : 'itens encontrados'}</Texto>
+      {resultados.length ? resultados.map(m => <Linha key={m.id} titulo={m.apresentacao} detalhe={m.tipo === 'insumo' ? 'Insumo · confira as regras específicas' : 'Farmácia Popular · veja como retirar'} icone="medical-outline" onPress={() => nav.navigate('Medicamento', { id: m.id })} />) : <Vazio titulo="Não encontramos nesta base" detalhe="Tente o princípio ativo que aparece na receita. Você também pode consultar a UBS ou a farmácia municipal: outros programas não estão nesta busca." />}
+    </View>
+  </Pagina>;
+}
+
+export function MedicamentoDetalhe() {
+  const { params } = useRoute<RouteProp<RootParams, 'Medicamento'>>();
+  const { cores, abrir } = useMani();
+  const item = medicamentos.find(m => m.id === params.id);
+  if (!item) return <Pagina><Vazio titulo="Item não encontrado" detalhe="Volte à busca para consultar o elenco instalado." /></Pagina>;
+  const absorvente = item.apresentacao.includes('absorvente'), fralda = item.apresentacao.includes('fralda');
+  return <Pagina><Texto tipo="title">{item.apresentacao}</Texto><Texto cor={cores.secundario}>Este item consta no elenco consultado do Farmácia Popular. A apresentação e as condições da receita precisam corresponder às regras do programa.</Texto>
+    <View style={[local.regiao, { backgroundColor: cores.suave }]}><Icone nome="checkmark-circle-outline" /><Texto tipo="label">Gratuito conforme as regras do programa</Texto></View>
+    <View style={s.grupo}><Texto tipo="heading">O que levar</Texto><Texto>Documento oficial com foto e CPF.</Texto><Texto>{absorvente ? 'Autorização do Programa Dignidade Menstrual, emitida no Meu SUS Digital. Confira os critérios de acesso na fonte oficial.' : 'Receita médica dentro da validade, emitida pelo SUS ou por serviço particular.'}</Texto>
+      {fralda && <Texto>Para fraldas: idade a partir de 60 anos ou pessoa com deficiência, com prescrição, laudo ou atestado que indique a necessidade. Há documentação específica para pessoas com deficiência.</Texto>}
+      <Texto tipo="small" cor={cores.secundario}>Representantes, menores e pessoas impossibilitadas de comparecer têm regras próprias. Confira a orientação oficial antes de sair.</Texto>
+    </View>
+    <View style={s.grupo}><Texto tipo="heading">Onde retirar</Texto><Texto>Em uma farmácia credenciada ao programa. A Mani ainda não tem a base local de farmácias importada.</Texto><Botao titulo="Consultar farmácias no portal oficial" icone="open-outline" onPress={() => abrir('https://infoms.saude.gov.br/extensions/SEIDIGI_DEMAS_PFPB_ENDERECOS/index.html')} /><Texto tipo="small" cor={cores.secundario}>O portal precisa de internet. Credenciamento não garante estoque; confirme antes de se deslocar.</Texto></View>
+    <Fonte url={item.fonte} data={item.atualizado_em} /><Fonte url={FONTE_FARMACIA} data={CONSULTADO_EM} />
+  </Pagina>;
+}
+
+export function Locais() {
+  const nav = useNav(), { cores, avisar, abrir } = useMani();
+  const [municipio, setMunicipio] = useState(''), [localizando, setLocalizando] = useState(false);
+  const resultados = filtrarUnidades(unidades, '', municipio);
+  const localizar = async () => {
+    setLocalizando(true);
+    try {
+      const permissao = await Location.requestForegroundPermissionsAsync();
+      if (permissao.status !== 'granted') { avisar('Localização não autorizada. Digite seu município para continuar.'); return; }
+      const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+      if (Platform.OS === 'web') { avisar('Localização recebida somente nesta sessão. Digite o município; as coordenadas das unidades ainda estão em conferência.'); return; }
+      const endereco = await Location.reverseGeocodeAsync(pos.coords);
+      const cidade = endereco[0]?.city || endereco[0]?.subregion;
+      if (cidade) { setMunicipio(cidade); avisar(`Município localizado: ${cidade}. A cobertura da Mani ainda é parcial.`); }
+      else avisar('Não conseguimos identificar o município. Digite o nome no campo de busca.');
+    } catch { avisar('Não foi possível obter sua localização. Digite o município para continuar.'); }
+    finally { setLocalizando(false); }
+  };
+  return <Pagina atualizar><Texto tipo="title">Cuidado perto{ '\n' }de você.</Texto><Texto cor={cores.secundario}>Consulte unidades de referência de soro em Mato Grosso. Esta base é parcial e não informa estoque ou horário de funcionamento.</Texto>
+    <Campo label="Município" placeholder="Ex.: Cuiabá, Rondonópolis…" valor={municipio} mudar={setMunicipio} />
+    <Botao titulo={localizando ? 'Localizando…' : 'Usar minha localização'} icone="locate-outline" tonal disabled={localizando} onPress={localizar} />
+    <Texto tipo="small" cor={cores.secundario}>Localização opcional. As coordenadas das unidades ainda estão sendo verificadas; não calculamos distâncias nesta base.</Texto>
+    <Texto tipo="heading">{resultados.length} unidades na base</Texto>
+    {resultados.length ? resultados.map(u => <Linha key={u.id} titulo={u.nome} detalhe={`${u.municipio} · MT · referência na lista oficial`} icone="business-outline" onPress={() => nav.navigate('Unidade', { id: u.id })} />) : <Vazio titulo="Ainda não cobrimos este município" detalhe="Isso não significa que não há atendimento. Em emergência, ligue 192; consulte também a lista oficial." />}
+    <Botao titulo="Abrir lista oficial de Mato Grosso" tonal icone="open-outline" onPress={() => abrir(FONTE_SORO)} />
+  </Pagina>;
+}
+
+export function Soro() {
+  const nav = useNav(), { cores, abrir } = useMani();
+  const [tipo, setTipo] = useState('cobra'), [municipio, setMunicipio] = useState('');
+  const resultados = filtrarUnidades(unidades, tipo, municipio);
+  const tipos = [['cobra', 'Cobra'], ['escorpiao', 'Escorpião'], ['aranha', 'Aranha'], ['lagarta', 'Lagarta']];
+  return <View style={{ flex: 1 }}><View style={[local.samuFixo, { backgroundColor: cores.perigoFundo }]}><View style={{ flex: 1 }}><Texto tipo="label" cor={cores.perigo}>Acidente com animal peçonhento?</Texto><Texto tipo="small" cor={cores.perigo}>Procure atendimento imediatamente.</Texto></View><BotaoSAMU /></View><Pagina atualizar>
+    <Texto tipo="title">Encontre ajuda.</Texto><Texto cor={cores.secundario}>Selecione o tipo de acidente para consultar referências. Quem avalia a necessidade e o tipo de soro é a equipe de saúde.</Texto>
+    <View accessibilityRole="radiogroup" style={s.row}>{tipos.map(([valor, rotulo]) => <Pressable key={valor} accessibilityRole="radio" accessibilityState={{ checked: tipo === valor }} onPress={() => setTipo(valor)} style={[local.chip, { backgroundColor: tipo === valor ? cores.primario : cores.superficie, borderColor: cores.linha }]}><Texto tipo="label" cor={tipo === valor ? cores.branco : cores.texto}>{rotulo}</Texto></Pressable>)}</View>
+    <Campo label="Filtrar por município" placeholder="Digite sua cidade" valor={municipio} mudar={setMunicipio} />
+    <Texto tipo="small" cor={cores.secundario}>Cobertura parcial · fonte publicada em 03/07/2026 · estoque não confirmado · distâncias indisponíveis</Texto>
+    {resultados.length ? resultados.map(u => <Linha key={u.id} titulo={u.nome} detalhe={`${u.municipio} · MT`} icone="business-outline" onPress={() => nav.navigate('Unidade', { id: u.id })} />) : <Vazio titulo={tipo === 'lagarta' ? 'Referências para lagarta ainda não verificadas' : 'Nenhuma referência nesta seleção'} detalhe="Não interprete essa ausência como falta de atendimento. Ligue 192 em emergência e consulte a lista oficial." />}
+    <View style={s.grupo}><Texto tipo="heading">Enquanto busca atendimento</Texto><Texto>Procure atendimento médico imediatamente. Se não atrasar a ida ao serviço de saúde, lave o local com água e sabão e mantenha a pessoa em repouso.</Texto><Texto>Não faça torniquete, não corte ou sugue a lesão e não aplique substâncias caseiras no local.</Texto><Texto tipo="small" cor={cores.secundario}>Resumo das orientações do Ministério da Saúde para acidentes com animais peçonhentos. Siga as instruções do atendimento de emergência.</Texto><Fonte url={FONTE_SOCORROS} data={CONSULTADO_EM} /></View>
+    <Botao titulo="Consultar lista oficial de unidades" tonal icone="open-outline" onPress={() => abrir(FONTE_SORO)} />
+  </Pagina></View>;
+}
+
+export function UnidadeDetalhe() {
+  const { params } = useRoute<RouteProp<RootParams, 'Unidade'>>();
+  const { cores, salvos, pronto, alternarSalvo, abrir } = useMani();
+  const item = unidades.find(u => u.id === params.id);
+  if (!item) return <Pagina><Vazio titulo="Unidade não encontrada" detalhe="Volte à lista para consultar as unidades disponíveis." /></Pagina>;
+  return <View style={{ flex: 1 }}><View style={[local.samuFixo, { backgroundColor: cores.perigoFundo }]}><Texto tipo="label" cor={cores.perigo}>Em emergência, ligue para o SAMU.</Texto><BotaoSAMU /></View><Pagina>
+    <Texto tipo="title">{item.nome}</Texto><Texto tipo="heading">{item.municipio} · {item.uf}</Texto>
+    <View style={s.grupo}><Texto>{item.endereco}</Texto><Texto>{item.telefone}</Texto><Botao titulo="Ligar para a unidade" icone="call-outline" onPress={() => abrir(telefoneUri(item.telefone))} /><Botao titulo="Buscar rota pelo endereço" tonal icone="navigate-outline" onPress={() => abrir(rotaEndereco(item))} /><Texto tipo="small" cor={cores.secundario}>Abre um mapa externo e exige internet. O endereço veio da lista oficial; coordenadas ainda não foram verificadas.</Texto></View>
+    <Botao titulo={salvos.includes(item.id) ? 'Remover dos salvos' : 'Salvar unidade neste dispositivo'} tonal disabled={!pronto} icone={salvos.includes(item.id) ? 'bookmark' : 'bookmark-outline'} onPress={() => alternarSalvo(item.id)} />
+    <Vazio titulo="Referência não é confirmação de estoque" detalhe="Esta unidade aparece na lista oficial de atendimento. A Mani não confirma disponibilidade atual de soro, horários ou tempo de espera. Ligue antes de se deslocar, sem atrasar uma emergência." />
+    <Fonte url={item.fonte} data={item.atualizado_em} pagina={item.fonte_pagina} /><Texto tipo="small" cor={cores.secundario}>A data acima é da publicação da página que disponibiliza o arquivo, não de uma confirmação pela unidade. Consulta realizada em 01/12/2026.</Texto>
+  </Pagina></View>;
+}
+
+export function Salvos() {
+  const { salvos, pronto, cores } = useMani(), nav = useNav();
+  const itens = unidades.filter(u => salvos.includes(u.id));
+  return <Pagina atualizar><Texto tipo="title">Seus lugares{ '\n' }de referência.</Texto><Texto cor={cores.secundario}>Guarde endereços públicos para encontrar de novo. Salvos ficam apenas neste dispositivo.</Texto>
+    {!pronto ? <Carregando /> : itens.length ? itens.map(u => <Linha key={u.id} titulo={u.nome} detalhe={`${u.municipio} · telefone e endereço`} icone="bookmark" onPress={() => nav.navigate('Unidade', { id: u.id })} />) : <Vazio titulo="Seus salvos começam aqui" detalhe="Abra uma unidade em Locais e toque em Salvar unidade. Ela aparecerá nesta lista." />}
+  </Pagina>;
+}
+
+export function Perfil() {
+  const nav = useNav(), { cores, escuro } = useMani();
+  return <Pagina><View style={s.grupo}><Texto tipo="title">Seu espaço{ '\n' }na Mani.</Texto><Texto cor={cores.secundario}>Você não precisa de conta para buscar informação pública de saúde.</Texto></View>
+    <View><Linha titulo="Região e cobertura" detalhe="Mato Grosso · base piloto parcial" icone="location-outline" onPress={() => nav.navigate('Principal', { screen: 'Locais' })} /><Linha titulo="Fontes e atualização" detalhe={`Base instalada ${VERSAO_BASE}`} icone="document-text-outline" onPress={() => nav.navigate('Fontes')} /><Linha titulo="Privacidade" detalhe="O que fica no seu dispositivo" icone="lock-closed-outline" onPress={() => nav.navigate('Privacidade')} /><Linha titulo="Sobre e próximos módulos" detalhe="Conheça o caminho da Mani" icone="information-circle-outline" onPress={() => nav.navigate('Expansao')} /></View>
+    <Texto tipo="small" cor={cores.secundario}>Aparência acompanha o dispositivo: {escuro ? 'escura' : 'clara'}. Identidade Mani Colheita.</Texto>
+  </Pagina>;
+}
+
+export function Fontes() {
+  const { cores, atualizar } = useMani();
+  return <Pagina atualizar><Texto tipo="title">Informação com origem.</Texto><Texto cor={cores.secundario}>Cada resultado mostra de onde veio e a data de referência. A base atual vem junto com o aplicativo; o gesto de atualizar confere a versão instalada e relê seus salvos.</Texto>
+    <Texto tipo="heading">Medicamentos e insumos</Texto><Texto>41 itens do elenco Farmácia Popular, atualizado em 31/08/2026. Nomes comerciais, RENAME e farmácias por localização ainda não foram incorporados.</Texto><Fonte url={medicamentos[0].fonte} data={medicamentos[0].atualizado_em} />
+    <Texto tipo="heading">Unidades de soro</Texto><Texto>8 unidades transcritas de uma lista oficial de Mato Grosso, em 7 municípios. Cobertura parcial. Nenhum ponto tem coordenadas verificadas ou estoque confirmado.</Texto><Fonte url={FONTE_SORO} data="2026-07-03" />
+    <Texto tipo="small" cor={cores.secundario}>Fontes consultadas em 01/12/2026. A validade do conteúdo depende das atualizações dos órgãos responsáveis.</Texto><Botao titulo="Conferir base instalada" tonal icone="refresh-outline" onPress={atualizar} />
+  </Pagina>;
+}
+
+export function Privacidade() {
+  return <Pagina><Texto tipo="title">Você consulta.{ '\n' }Seus dados ficam com você.</Texto><Texto>A Mani não pede CPF, receita, diagnóstico ou senha gov.br. Não há conta, publicidade, rastreamento ou envio do histórico de buscas pelo aplicativo.</Texto><Texto>Somente os IDs das unidades públicas que você salva ficam no armazenamento deste dispositivo. Não guardamos sua localização nem o texto das buscas.</Texto><Texto>A localização é opcional e solicitada apenas ao tocar no botão. No Android, a identificação do município pode consultar o serviço de geocodificação do sistema.</Texto><Texto>Ao abrir mapas ou serviços oficiais, você passa a usar um serviço externo, sujeito à própria política de privacidade. O provedor de hospedagem também pode registrar acessos técnicos à versão web.</Texto><Texto>Para remover um salvo, abra sua ficha e toque em Remover dos salvos. Você também pode limpar os dados do aplicativo ou do navegador.</Texto></Pagina>;
+}
+
+export function Expansao() {
+  const { cores, abrir } = useMani();
+  return <Pagina><Mascote tamanho={180} /><Texto tipo="title">Uma porta aberta{ '\n' }para a saúde pública.</Texto><Texto>Mani nasce para ajudar qualquer pessoa a descobrir o que existe, entender o que precisa e encontrar o caminho até o serviço.</Texto><Texto cor={cores.secundario}>Soro e Remédio são os primeiros módulos. Os próximos estão no roadmap; os links abaixo abrem serviços oficiais já existentes.</Texto>
+    <View>{expansao.map(e => <Linha key={e.titulo} titulo={e.titulo} detalhe={`${e.descricao} Abre o portal oficial.`} icone={e.icone} onPress={() => abrir(e.fonte)} />)}</View>
+    <Vazio titulo="Acompanhamento pessoal no canal oficial" detalhe="Carteira de vacinação, histórico e situação em transplantes exigem acesso autorizado no serviço responsável. A Mani não coleta sua senha nem simula essas informações." />
+    <Texto tipo="heading">Feita para chegar mais perto</Texto><Texto>Próximas etapas: mais municípios, farmácias credenciadas, UBS e UPA, direitos e documentos, dados conferidos pela comunidade e parcerias com serviços de saúde.</Texto><Texto tipo="small" cor={cores.secundario}>Projeto independente de Ruan Alves · MIT. Mani é inspirada na lenda da origem da mandioca: a raiz que alimenta e sustenta. Fontes dos serviços consultadas em 01/12/2026.</Texto>
+  </Pagina>;
+}
+
+const local = StyleSheet.create({
+  saudacao: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  marca: { width: 52, height: 52, borderRadius: 16, justifyContent: 'center', alignItems: 'center' },
+  regiao: { flexDirection: 'row', gap: 12, padding: 16, borderRadius: 14, alignItems: 'center', flexWrap: 'wrap' },
+  destaque: { padding: 26, borderRadius: 16, gap: 22 },
+  chamada: { alignSelf: 'flex-start', minHeight: 48, paddingHorizontal: 16, paddingVertical: 12, borderRadius: 12, flexDirection: 'row', gap: 16, alignItems: 'center' },
+  emergencia: { flexDirection: 'row', flexWrap: 'wrap', padding: 18, borderRadius: 16, gap: 12, alignItems: 'center' },
+  base: { flexDirection: 'row', gap: 14, alignItems: 'flex-start' },
+  samuFixo: { flexDirection: 'row', gap: 14, justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 12, flexWrap: 'wrap' },
+  chip: { minHeight: 48, paddingHorizontal: 16, paddingVertical: 12, borderRadius: 24, borderWidth: 1 },
+});

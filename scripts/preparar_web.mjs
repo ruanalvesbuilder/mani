@@ -1,0 +1,37 @@
+import { createHash } from 'node:crypto';
+import { readdir, readFile, writeFile, copyFile } from 'node:fs/promises';
+import { dirname, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const raiz = dirname(dirname(fileURLToPath(import.meta.url)));
+const dist = join(raiz, 'apps/web/dist');
+let html = await readFile(join(dist, 'index.html'), 'utf8');
+const contrato = '<!-- Mani · bba2d1d2 · THESIS: acesso simples à saúde pública. OWN-WORLD: identidade Colheita, ameixa, terracota, folha e Rubik. STORY: descobrir, conferir, acessar. FIRST VIEWPORT: necessidades e Farmácia Popular. FORM: cinco abas familiares solicitadas pelo usuário. -->';
+html = html.replace('lang="en"', 'lang="pt-BR"').replace('<body>', `<body>${contrato}`).replace('You need to enable JavaScript to run this app.', 'Ative o JavaScript para usar a Mani. Em emergência, ligue 192.');
+html = html.replace('</head>', '<meta name="theme-color" content="#34283F"><meta name="description" content="Encontre serviços públicos de saúde, medicamentos e unidades de referência com fontes oficiais."><link rel="manifest" href="/manifest.webmanifest"></head>');
+html = html.replace('</body>', '<script src="/registrar-sw.js" defer></script></body>');
+await writeFile(join(dist, 'index.html'), html);
+await writeFile(join(dist, 'registrar-sw.js'), `if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(()=>{/* Consulta online continua funcionando. */});}`);
+await writeFile(join(dist, 'manifest.webmanifest'), JSON.stringify({ name: 'Mani — Sua saúde, mais perto', short_name: 'Mani', start_url: '/', display: 'standalone', background_color: '#FAF5EA', theme_color: '#34283F', lang: 'pt-BR', description: 'Serviços públicos de saúde em um só lugar.', icons: [{ src: '/icone-app.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }, { src: '/icone-app.png', sizes: '1024x1024', type: 'image/png', purpose: 'any' }] }));
+await copyFile(join(raiz, 'apps/web/assets/brand/marca/icone-app.svg'), join(dist, 'icone-app.svg'));
+await copyFile(join(raiz, 'apps/web/assets/brand/marca/icone-app.png'), join(dist, 'icone-app.png'));
+// Nomes de arquivo, sem textos de busca, localização ou dados pessoais.
+async function listar(pasta) {
+  const itens = await readdir(pasta, { withFileTypes: true });
+  const arquivos = await Promise.all(itens.map(i => i.isDirectory() ? listar(join(pasta, i.name)) : [join(pasta, i.name)]));
+  return arquivos.flat();
+}
+const arquivos = (await listar(dist)).filter(p => p !== join(dist, 'sw.js') && !p.endsWith('.webm') && !p.endsWith('_headers') && !p.endsWith('_redirects')).sort();
+const hash = createHash('sha256');
+for (const p of arquivos) hash.update(await readFile(p));
+const versao = hash.digest('hex').slice(0, 12);
+const urls = arquivos.map(p => '/' + relative(dist, p).replaceAll('\\', '/'));
+await writeFile(join(dist, 'sw.js'), `const CACHE='mani-${versao}';const URLS=${JSON.stringify(urls)};
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(URLS))));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mani-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;
+if(e.request.mode==='navigate'){e.respondWith(caches.open(CACHE).then(async c=>{const r=await c.match('/index.html');return r?new Response(r.body,{status:200,headers:r.headers}):fetch(e.request);}));return;}
+e.respondWith(caches.open(CACHE).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)));});`);
+await writeFile(join(dist, '_headers'), '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Frame-Options: DENY\n  Permissions-Policy: geolocation=(self), camera=(), microphone=()\n  Content-Security-Policy: default-src \'self\'; script-src \'self\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data:; media-src \'self\'; font-src \'self\' data:; connect-src \'self\'; worker-src \'self\'; frame-ancestors \'none\'; base-uri \'self\'; object-src \'none\'\n/sw.js\n  Cache-Control: no-cache\n/index.html\n  Cache-Control: no-cache\n');
+await writeFile(join(dist, '_redirects'), '/* /index.html 200\n');
+console.log(`Web preparada em pt-BR, com cache offline ${versao}.`);

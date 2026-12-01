@@ -10,3 +10,10 @@ __pycache__/
 *.py[cod]
 .venv/
 .expo/
+.firecrawl/
+
+artifacts/
+playwright-report/
+test-results/
+
+dist-android/

@@ -1,0 +1,18 @@
+import React, { useEffect, useState } from 'react';
+import { AccessibilityInfo, Image, Platform, View } from 'react-native';
+
+export function Marca({ escuro }: { escuro: boolean }) {
+  return <Image accessibilityLabel="Mani" source={escuro ? require('../assets/brand/marca/fundo-escuro/mani.png') : require('../assets/brand/marca/fundo-claro/mani.png')} style={{ width: 150, height: 54 }} resizeMode="contain" />;
+}
+
+export function CarregandoMarca({ escuro = false }: { escuro?: boolean }) {
+  const [reduzir, setReduzir] = useState(true);
+  useEffect(() => {
+    AccessibilityInfo.isReduceMotionEnabled().then(setReduzir);
+    const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', setReduzir);
+    return () => sub.remove();
+  }, []);
+  const estatico = escuro ? require('../assets/brand/loaders/silhueta/fundo-escuro/mani-estatica.png') : require('../assets/brand/loaders/silhueta/fundo-claro/mani-estatica.png');
+  const animado = escuro ? require('../assets/brand/loaders/silhueta/fundo-escuro/mani-animada.png') : require('../assets/brand/loaders/silhueta/fundo-claro/mani-animada.png');
+  return <View accessibilityLabel="Carregando a Mani" accessibilityRole="progressbar"><Image accessible={false} source={Platform.OS === 'web' && !reduzir ? animado : estatico} style={{ width: 88, height: 88 }} /></View>;
+}

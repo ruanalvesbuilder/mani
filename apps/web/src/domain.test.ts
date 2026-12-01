@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { medicamentos, unidades } from './catalog';
+import { buscarMedicamentos, distanciaKm, filtrarUnidades, normalizar, rotaEndereco, telefoneUri } from './domain';
+
+test('busca tolera acentos, caixa e erro de digitação sem inventar cobertura', () => {
+  const resultados = buscarMedicamentos(medicamentos, 'metiformina');
+  assert.equal(resultados.length, 3);
+  assert.ok(resultados.every(r => r.apresentacao.includes('metformina')));
+  assert.equal(buscarMedicamentos(medicamentos, 'medicamento inexistente').length, 0);
+  assert.equal(buscarMedicamentos(medicamentos, 'sinvastatina 40').length, 1);
+  assert.equal(buscarMedicamentos(medicamentos, 'Glifage').length, 0); // Marca ainda não verificada na Anvisa.
+});
+
+test('30 consultas sintéticas ao elenco oficial; não são receitas clínicas reais', () => {
+  const consultas = ['metformina', 'metiformina', 'metformina 500', 'metformina 850', 'metformina prolongada', 'losartana', 'losartana 50', 'atenolol', 'atenolol 25', 'captopril', 'propranolol', 'hidroclorotiazida', 'enalapril', 'espironolactona', 'furosemida', 'metoprolol', 'sinvastatina 10', 'sinvastatina 20', 'sinvastatina 40', 'budesonida', 'salbutamol', 'ipratrópio', 'beclometasona', 'glibenclamida', 'insulina', 'alendronato', 'carbidopa', 'timolol', 'absorvente', 'fralda'];
+  for (const consulta of consultas) assert.ok(buscarMedicamentos(medicamentos, consulta).length, consulta);
+});
+
+test('filtro por acidente respeita a fonte e não sugere lagarta sem verificação', () => {
+  assert.equal(filtrarUnidades(unidades, 'lagarta').length, 0);
+  assert.equal(filtrarUnidades(unidades, 'cobra', 'rondonopolis').length, 2);
+  assert.equal(filtrarUnidades(unidades, '', 'município não coberto').length, 0);
+  assert.ok(filtrarUnidades(unidades, 'cobra', '', { latitude: -15.6, longitude: -56.1 }).every(u => u.distancia === null));
+});
+
+test('distância e links não inventam coordenadas e codificam endereços', () => {
+  assert.equal(distanciaKm({ latitude: 0, longitude: 0 }, { latitude: 0, longitude: 0 }), 0);
+  assert.ok(Math.abs(distanciaKm({ latitude: 0, longitude: 0 }, { latitude: 0, longitude: 1 }) - 111.19) < .1);
+  assert.equal(telefoneUri('(66) 3411-4343'), 'tel:6634114343');
+  const url = new URL(rotaEndereco(unidades[0]));
+  assert.ok(url.searchParams.get('destination')?.includes('Água Boa'));
+  assert.equal(normalizar('VÁRZEA  Grande'), 'varzea grande');
+});
