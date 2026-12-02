@@ -71,8 +71,12 @@ A hospedagem precisa servir `index.html` nas rotas do aplicativo e preservar arq
 
 ## Situação desta entrega
 
-Atualizador GitHub diário ativo, distinto da publicação do Site estático, que é um snapshot e ainda está pendente. A prévia foi configurada como privada do proprietário; isso não é lançamento público. Evidência atual: tipagem, 8 TS, 14 Python e 22 E2E aprovados, revisão visual independente ship após três correções, web e bundle Android exportados. CI push/PR main adicionada, ainda em verificação. Aparelho físico, revisão clínica, acessibilidade e assinatura Android continuam pendentes.
+Atualizador GitHub diário ativo, distinto do Site estático. A prévia privada versão 1 foi publicada em [Mani](https://mani-saude-ruanalves.ruanalves.chatgpt.site), snapshot do SHA `c316dfc`, implantação `appgdep_6b0f8fa7b2fc8191ac261bbe5abd9e5d` concluída. Isso não é lançamento público nem atualização automática do snapshot. Evidência atual: tipagem, 8 TS, 14 Python e 22 E2E aprovados, revisão visual independente ship após três correções, web e bundle Android exportados. Primeira CI de push/PR main concluída com sucesso. Aparelho físico, revisão clínica, acessibilidade e assinatura Android continuam pendentes.
 
 Antes de abrir o repositório, revisar dados, histórico e atribuições conforme [ECOSSISTEMA-MIT.md](ECOSSISTEMA-MIT.md). Nenhum projeto pesquisado ali foi automaticamente incorporado.
 
 Antes da distribuição pública, revisar condições das fontes e três lacunas integrais de aviso npm (jimp-compact, structured-headers, tr46), apesar do inventário de 479 dependências e 38 avisos com fontes/hashes já registrados. Ver [CANDIDATA.md](CANDIDATA.md), `THIRD_PARTY_NOTICES.txt`, `DEPENDENCIAS.json` e `../licenses/origens.json`. Os 20 projetos MIT pesquisados continuam candidatos, sem código transplantado nesta entrega.
+
+## Plano das próximas entregas
+
+O [plano de execução das 37 metas](PLANO-DE-EXECUCAO.md) organiza Base, Produto e Lançamento em oito entregas, preserva o que já existe e define testes práticos para fechar cada ciclo. A próxima rodada prepara acessibilidade e Antes de sair/compartilhar enquanto conclui transparência e pacotes regionais; a antecipação de telas não encerra a Base. Traduções com parceiros e extensões clínicas podem ficar fora do MVP seguro em português. Planejamento não significa 37 funcionalidades concluídas.

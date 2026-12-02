@@ -14,6 +14,7 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
 - Segurança e LGPD desde o início: nenhuma chave no app/front nem no repositório (só `.env`, ignorado pelo Git); dados pessoais anonimizados.
 - App em **Expo (React Native) + TypeScript**; testes automatizados nas regras principais.
 - Commits pequenos, descritivos e em português. Entregas validadas devem chegar à main que a página padrão do GitHub mostra; atualizar o GitHub e explicar trabalho, validações e pendências ao mantenedor.
+- Meta histórica do mantenedor: pelo menos 300 commits reais ao longo das entregas; as 37 propostas têm decisões próprias em docs/METAS.md. Não apresentar commits de planejamento como funcionalidades entregues; acompanhar contagem, qualidade e testes separadamente.
 - Guia Mani determinístico local, sem LLM, diagnóstico ou tratamento; sem chat flutuante. Conversa só na sessão.
 - Mobile: Início/Locais/Mani/Buscar/Perfil; Salvos em Perfil. Web: menu lateral a partir de 1000px. Preservar kit Colheita, Rubik e contraste por tema. O ícone de Mani é o símbolo oficial de mandioca em marca/fundo-claro|fundo-escuro/simbolo.png; não reutilizar a silhueta da mascote rejeitada como ícone de navegação.
 - Campanhas mensais: mês automático com escolha manual, fontes oficiais e limites de conscientização. Contatos via tel:, sem SMS ou despacho integrado.

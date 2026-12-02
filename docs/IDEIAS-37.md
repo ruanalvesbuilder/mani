@@ -1,6 +1,6 @@
 # 37 ideias — backlog da Mani
 
-Registro das propostas do mantenedor. **Já existe** indica capacidade observável na candidata atual, sem atestar homologação física ou clínica; **Parcial** indica uma base implementada com parte relevante pendente; **Roadmap** indica proposta ainda sem entrega completa. Este documento organiza trabalho futuro e não autoriza implementar os 37 itens de uma vez. Cada entrega percorre base, produto e lançamento.
+Registro das propostas do mantenedor. **Já existe** indica capacidade observável na candidata atual, sem atestar homologação física ou clínica; **Parcial** indica uma base implementada com parte relevante pendente; **Roadmap** indica proposta ainda sem entrega completa. O mantenedor autorizou avaliar o encaixe das 37 ideias e executar as viáveis em ciclos; o plano e os registros de decisão distinguem o núcleo, as próximas entregas e as dependências futuras. Cada entrega percorre base, produto e lançamento.
 
 A candidata atual continua em fechamento. A próxima entrega prioriza **6, 8, 9, 10, 23 e 26**; **33 e 35** avançam como documentação conforme a maturidade real do produto. Nenhuma prioridade dispensa fontes, acessibilidade, privacidade ou revisão profissional quando aplicável.
 

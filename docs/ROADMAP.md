@@ -45,7 +45,8 @@ Em 01/12/2026, o usuário autorizou antecipar telas e funções enquanto a base 
 - [ ] Revisar vigência e contexto editorial dos temas mensais antes de divulgação; a seleção não cobre todas as campanhas brasileiras.
 - [x] Workflow diário na main, às 06:00 Cuiabá; [primeira execução concluída](https://github.com/ruanalvesbuilder/mani/actions/runs/46801280073). Atualiza somente arquivos no GitHub.
 - [ ] Automatizar publicação do snapshot após atualização validada, com alerta e rollback; integração pela Mula continua pendente.
-- [ ] Hospedagem, pacote Android assinado e publicação. Nenhuma publicação foi feita nesta etapa.
+- [x] Prévia privada web versão 1 publicada; snapshot `c316dfc`.
+- [ ] Lançamento público, operação contínua e pacote Android assinado homologado.
 
 ## Expansão priorizada
 
@@ -111,4 +112,8 @@ O [estudo do ecossistema](ECOSSISTEMA-MIT.md) prioriza referências para acessib
 
 [VOZ-DA-MANI.md](VOZ-DA-MANI.md) registra acolhimento e história com fonte Fiocruz; o guia local já inclui saudações e apresentação da personagem, sem avaliação clínica. Evolução conversacional exige escopo e avaliação próprios, sem presumir LLM ou integração pessoal.
 
-Evidência técnica atual: tipagem, 8 TS, 14 Python e 22 E2E aprovados; revisão visual ship e exportações web/Android. CI push/PR main adicionada, em verificação; publicação privada do Site ainda pendente. Os critérios de campo, saúde, acessibilidade, assinatura, backend e parceria continuam abertos. A [candidata](CANDIDATA.md) e o [checklist](LANCAMENTO.md) detalham limites. Revisar as três lacunas de avisos integrais e condições dos dados antes da distribuição pública; 20 projetos pesquisados não significam código incorporado.
+Evidência técnica atual: tipagem, 8 TS, 14 Python e 22 E2E aprovados; revisão visual ship e exportações web/Android. Primeira CI e atualizador diário passaram; prévia privada versão 1 publicada em [Mani](https://mani-saude-ruanalves.ruanalves.chatgpt.site), snapshot `c316dfc`. Não é lançamento público. Os critérios de campo, saúde, acessibilidade, assinatura, backend e parceria continuam abertos. A [candidata](CANDIDATA.md) e o [checklist](LANCAMENTO.md) detalham limites. Revisar as três lacunas de avisos integrais e condições dos dados antes da distribuição pública; 20 projetos pesquisados não significam código incorporado.
+
+## Plano das próximas entregas
+
+O [plano de execução das 37 metas](PLANO-DE-EXECUCAO.md) organiza Base, Produto e Lançamento em oito entregas, preserva o que já existe e define testes práticos para fechar cada ciclo. A próxima rodada prepara acessibilidade e Antes de sair/compartilhar enquanto conclui transparência e pacotes regionais; a antecipação de telas não encerra a Base. Traduções com parceiros e extensões clínicas podem ficar fora do MVP seguro em português. Planejamento não significa 37 funcionalidades concluídas.
