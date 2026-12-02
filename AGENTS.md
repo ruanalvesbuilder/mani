@@ -42,6 +42,8 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
   - [x] Pedido automático de localização, ordenação por proximidade e busca sem permissão
   - [x] Exportação web, cache offline e bundle Android
   - [ ] Homologação em Android físico simples e acessibilidade
+  - [x] Hierarquia acessível de títulos e fluxo busca/ficha somente por teclado testado na web mobile e desktop; homologação assistiva completa pendente
+  - [x] Compartilhamento explícito de fichas da rede nacional com fonte/data, rota e alternativa textual; envio entre aparelhos e fichas soro/medicamento pendentes
   - [x] Identidade Colheita, Rubik, ícone e mascote; animação web com fallback
   - [ ] Pacote regional e sincronização pela Mula
 - [ ] Ciclo 3 — lançamento

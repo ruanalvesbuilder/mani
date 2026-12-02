@@ -5,7 +5,7 @@ Registro de decisão; não declara funcionalidade nova entregue.
 - **Ideia original resumida:** Compartilhar ficha no WhatsApp.
 - **Encaixe:** próxima entrega.
 - **Problema que resolve:** Uma referência útil precisa chegar a familiar sem copiar vários campos.
-- **Estado atual real:** Roadmap — próxima entrega. Compartilhar URL/texto de endereço público, fonte, data e limite de disponibilidade; usar compartilhamento do sistema ou link explícito. Não enviar automaticamente nem anexar dados pessoais ou localização da pessoa.
+- **Estado atual real:** Parcial — fichas da rede nacional oferecem compartilhamento explícito de texto com nome, endereço, telefone quando cadastrado, rota, fonte, data e ressalvas. Usa o compartilhamento do sistema; na web, cópia ou texto selecionável como alternativa. Sem envio automático ou dados de sessão. Falta homologação entre aparelhos, vínculo de retorno à ficha publicada e extensão às fichas de medicamento/soro.
 - **Prioridade:** Próxima entrega.
 - **Escopo aceito:** Compartilhar ficha pública por ação explícita, incluindo fonte, data e limites.
 - **Fica fora:** Envio automático, CPF, conversa, receita ou posição de quem compartilha.

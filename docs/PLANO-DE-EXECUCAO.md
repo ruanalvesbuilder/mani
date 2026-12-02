@@ -97,7 +97,7 @@ Um ciclo só fecha depois de seu teste prático registrado, com versão, cenári
 | 3 | 6 | Parcial: ficha existe | B | Princípio ativo/apresentação/fonte corretos e limite de estoque |
 | 4 | 3 | Roadmap | E | Voz testada, permissão explicada e alternativa digitada |
 | 5 | 5 | Parcial: guia existente | B | Encaminhamento sem diagnóstico, urgência e fallback seguros |
-| 6 | 4 | Roadmap | E | Compartilhamento explícito de ficha pública sem dados pessoais |
+| 6 | 4 | Parcial: texto da ficha nacional | E | Compartilhamento explícito de ficha pública sem dados pessoais; homologar entre aparelhos e ampliar tipos |
 | 7 | 4 | Roadmap | E | URL estável, impressão legível e QR testado |
 | 8 | 4 | Parcial: dados dispersos | B | Checklist exposto fiel às regras do serviço e sem atrasar urgência |
 | 9 | 3 | Roadmap | E | Iniciar/parar leitura e compatibilidade com leitor de tela |
