@@ -78,6 +78,27 @@ O Meu SUS Digital já reúne dados de vacinação, exames, medicamentos e transp
 
 Alertas pessoais, lembretes de vacinação, registro de doação e outros recursos que revelem dados de saúde não entram automaticamente: exigem uma decisão explícita de privacidade e armazenamento em uma entrega futura.
 
+## Banco de ideias — revisão de 01/12/2026
+
+Ideias registradas para avaliação. Não estão autorizadas para implementação; cada uma passa pelos três ciclos e pelas regras de fonte, privacidade e cobertura honesta.
+
+**Prioridade antes de novas ideias:** publicar a web estática, confirmar o workflow em main e testar em um Android simples.
+
+### Alcance
+1. **Páginas por município para busca orgânica:** páginas estáticas como “Farmácia Popular em Rondonópolis” ou “UBS em Cuiabá”, geradas da base nacional, com endereço, telefone, fonte e data.
+2. **Compartilhar ficha pelo WhatsApp:** texto pronto com nome, endereço, telefone, link de rota, o que levar e data da fonte, via link de compartilhamento do sistema. Sem integração ou envio pela Mani.
+3. **QR code em cartazes de UBS e farmácias:** abre direto a ficha da unidade; apoia parcerias municipais.
+
+### Utilidade
+4. **Cartão offline “Fui picado: o que NÃO fazer”:** orientações oficiais do Ministério da Saúde (sem torniquete, não cortar, não sugar), ligar 192 e ir à unidade de referência.
+5. **Conferir itens da receita por texto:** a pessoa digita ou cola os nomes e vê quais constam no elenco Farmácia Popular. Sem foto, sem gravar e sem inferir equivalência clínica.
+6. **Leitura em voz alta:** usar o recurso de voz do próprio sistema em fichas e no guia, para idosos e baixa escolaridade.
+7. **Atalho do 192 e instalação como app (PWA)** na tela inicial do celular.
+
+### Sustentação
+8. **Painel mínimo para secretarias:** a unidade confirma disponibilidade de soro ou remédio com data e responsável; a ficha mostra a confirmação e sua validade. Piloto com um município antes de ampliar.
+9. **Contagem anônima de buscas sem resultado:** somente totais por termo e município, sem dado pessoal, para priorizar dados. Exige decisão explícita de privacidade, pois hoje nenhuma busca é persistida.
+
 ## Mapa inicial de fontes oficiais
 
 Consulta em 01/12/2026:
