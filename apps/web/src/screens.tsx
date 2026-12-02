@@ -10,6 +10,7 @@ import { RootParams, TabParams } from './navigation-types';
 import { FarmaciasDoMedicamento } from './RedeScreens';
 import { AssinaturaMarca } from './Brand';
 import { redeMetadata } from './rede-domain';
+import { FONTE_HISTORIA, HISTORIA_MANI } from './voz';
 import { Mascote } from './Mascote';
 import { useLocalizacaoAutomatica } from './LocalizacaoContext';
 
@@ -171,6 +172,7 @@ export function Privacidade() {
 export function Expansao() {
   const { cores, abrir } = useMani();
   return <Pagina><Mascote tamanho={180} /><Texto tipo="title">Uma porta aberta{ '\n' }para a saúde pública.</Texto><Texto>Mani nasce para ajudar qualquer pessoa a descobrir o que existe, entender o que precisa e encontrar o caminho até o serviço.</Texto><Texto cor={cores.secundario}>Consulte medicamentos, farmácias, unidades do SUS e atualizações de vacinação aqui. Os canais abaixo complementam a consulta com serviços oficiais.</Texto>
+    <View style={s.grupo}><Texto tipo="heading">Cuidado que cria raízes.</Texto><Texto>{HISTORIA_MANI}</Texto><Botao titulo="Conhecer a história da mandioca — Fiocruz" tonal onPress={()=>abrir(FONTE_HISTORIA)}/></View>
     <View>{expansao.map(e => <Linha key={e.titulo} titulo={e.titulo} detalhe={`${e.descricao} Abre o portal oficial.`} icone={e.icone} onPress={() => abrir(e.fonte)} />)}</View>
     <Vazio titulo="Acompanhamento pessoal no canal oficial" detalhe="Carteira de vacinação, histórico e situação em transplantes exigem acesso autorizado no serviço responsável. A Mani não coleta sua senha nem simula essas informações." />
     <Texto tipo="heading">Feita para chegar mais perto</Texto><Texto>Próximas etapas: referências de soro em todo o Brasil, doação de sangue, órgãos e transplantes, direitos e documentos, dados conferidos com serviços de saúde.</Texto><Texto tipo="small" cor={cores.secundario}>Projeto independente de Ruan Alves · MIT. Mani é inspirada na lenda da origem da mandioca: a raiz que alimenta e sustenta. Fontes dos serviços consultadas em 01/12/2026.</Texto>

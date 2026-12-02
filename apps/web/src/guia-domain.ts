@@ -1,8 +1,9 @@
 import { medicamentos } from './catalog';
 import { normalizar } from './domain';
 import { redeMetadata } from './rede-domain';
+import { HISTORIA_MANI } from './voz';
 
-export type AcaoGuia = { titulo: string; destino: 'soro'|'rede'|'farmacias'|'buscar'|'vacinas'|'contatos'|'ligar'; valor?: string; uf?: string; municipio?: string };
+export type AcaoGuia = { titulo: string; destino: 'soro'|'rede'|'farmacias'|'buscar'|'vacinas'|'campanhas'|'contatos'|'ligar'; valor?: string; uf?: string; municipio?: string };
 export type RespostaGuia = { texto: string; urgente?: boolean; acoes: AcaoGuia[] };
 export function detectarCidade(texto: string) {
   const t=normalizar(texto);
@@ -22,6 +23,9 @@ export function responderGuia(texto: string): RespostaGuia {
     acoes:[{titulo:'Ligar SAMU 192',destino:'ligar',valor:'192'},{titulo:'Disque-Intoxicação',destino:'ligar',valor:'08007226001'},{titulo:'Ver pronto atendimento',destino:'rede',valor:'urgencia',...regiao},{titulo:'Referências de soro (piloto MT)',destino:'soro'}],
   };
   if(/emergencia|ambulancia|socorro|falta de ar|dor no peito|desmai|convuls/.test(t))return {urgente:true,texto:'Se há uma emergência ou risco imediato, ligue para o SAMU 192. A central orienta a situação e o atendimento. A Mani ajuda a localizar serviços, mas não faz avaliação clínica.',acoes:[{titulo:'Ligar SAMU 192',destino:'ligar',valor:'192'},{titulo:'Ver pronto atendimento',destino:'rede',valor:'urgencia',...regiao},{titulo:'Contatos rápidos',destino:'contatos'}]};
+  if(/quem e (a |voce|mani)|sua historia|historia da mani|lenda|mandioca/.test(t))return {texto:HISTORIA_MANI,acoes:[{titulo:'Encontrar um serviço',destino:'rede'},{titulo:'Buscar um remédio',destino:'buscar'}]};
+  if(/^(oi|ola|bom dia|boa tarde|boa noite|obrigad[oa])[!. ]*$/.test(t))return {texto:'Oi! Eu sou a Mani. Que bom ter você aqui. Me conte o que precisa encontrar: um remédio, uma farmácia, uma unidade de saúde ou informação sobre vacinação. Vamos por partes.',acoes:[{titulo:'Buscar remédio',destino:'buscar'},{titulo:'Encontrar atendimento',destino:'rede'},{titulo:'Vacinação',destino:'vacinas'}]};
+  if(/janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|campanha/.test(t)&&!/vacin|imuniza/.test(t))return {texto:'Cada mês traz temas que ajudam a conversar sobre cuidado. Reuni campanhas de conscientização com fonte e data; elas não confirmam ações ou atendimento na sua cidade. Você pode escolher o mês que quer conhecer.',acoes:[{titulo:'Conhecer campanhas do mês',destino:'campanhas'},{titulo:'Encontrar uma UBS',destino:'rede',valor:'ubs',...regiao}]};
   if(/vacin|imuniza|campanha/.test(t))return {texto:'Posso mostrar as atualizações oficiais de vacinação aqui na Mani e localizar unidades cadastradas. Campanhas, públicos e disponibilidade podem variar por município; confirme a orientação com a sala de vacinação.',acoes:[{titulo:'Vacinação e campanhas',destino:'vacinas'},{titulo:'Localizar unidades',destino:'rede',valor:'imunizacao',...regiao}]};
   const palavras=t.split(' ').filter(p=>p.length>=5);
   const ignorar=new Set(['cloridrato','maleato','brometo','besilato','dipropionato','acetato','sulfato','humana','regular','potassica','sodio']);

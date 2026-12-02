@@ -25,4 +25,7 @@ test('guia prioriza emergência e encaminha serviço sem diagnóstico ou estoque
  assert.equal(detectarCidade('farmácia em Bom Jesus PI')?.uf,'PI');
  assert.equal(detectarCidade('farmácia em Bom Jesus'),undefined);
  assert.ok(responderGuia('quero vacina').acoes.some(a=>a.destino==='vacinas'));
+ assert.ok(responderGuia('setembro amarelo').acoes.some(a=>a.destino==='campanhas'));
+ assert.equal(responderGuia('Fui picado por cobra, quero a história da Mani').urgente,true);
+ assert.match(responderGuia('quem é a Mani').texto,/lenda indígena/);
 });

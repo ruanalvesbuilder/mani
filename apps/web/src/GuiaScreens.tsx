@@ -10,6 +10,7 @@ import { AcaoGuia, responderGuia, RespostaGuia } from './guia-domain';
 import contatos from '../../../data/contatos.json';
 import campanhas from '../../../data/campanhas.json';
 import { dataBrasileira, telefoneUri } from './domain';
+import { ACOLHIMENTO_MANI } from './voz';
 
 export function GuiaMani() {
   const {cores,abrir}=useMani(),nav=useNavigation<NativeStackNavigationProp<RootParams>>();
@@ -20,13 +21,14 @@ export function GuiaMani() {
     else if(a.destino==='rede')nav.navigate('Rede',{tipo:a.valor,uf:a.uf,municipio:a.municipio});
     else if(a.destino==='farmacias')nav.navigate('Farmacias',{uf:a.uf,municipio:a.municipio});
     else if(a.destino==='buscar')nav.navigate('Principal',{screen:'Buscar',params:{consulta:a.valor}});
+    else if(a.destino==='campanhas')nav.navigate('Campanhas');
     else nav.navigate(a.destino==='soro'?'Soro':a.destino==='vacinas'?'Vacinas':'Contatos');
   };
   const enviar=(valor=texto)=>{if(!valor.trim())return;setMensagens(m=>[...m,{usuario:valor.trim(),resposta:responderGuia(valor)}].slice(-20));setTexto('');};
   return <KeyboardAvoidingView style={{flex:1,backgroundColor:cores.fundo}} behavior={Platform.OS==='ios'?'padding':undefined}>
     <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={{padding:24,gap:24}} onContentSizeChange={()=>scroll.current?.scrollToEnd({animated:false})}>
       <View style={{width:'100%',maxWidth:820,alignSelf:'center',gap:24}}>
-        <View style={[s.row,{alignItems:'center'}]}><Mascote tamanho={96}/><View style={{flex:1,minWidth:180,gap:8}}><Texto tipo="heading">Oi, eu sou a Mani.</Texto><Texto>Vamos encontrar o caminho até o serviço que você precisa?</Texto><Texto tipo="small" cor={cores.secundario}>Guia automático de serviços · conversa somente nesta sessão</Texto></View></View>
+        <View style={[s.row,{alignItems:'center'}]}><Mascote tamanho={96}/><View style={{flex:1,minWidth:180,gap:8}}><Texto tipo="heading">Oi, eu sou a Mani.</Texto><Texto>{ACOLHIMENTO_MANI}</Texto><Texto tipo="small" cor={cores.secundario}>Guia automático de serviços · conversa somente nesta sessão</Texto></View></View>
         {!mensagens.length&&<View style={s.row}>{['Fui picado por escorpião','Preciso de um remédio','Quero me vacinar','Contatos rápidos'].map(t=><Botao key={t} titulo={t} tonal onPress={()=>enviar(t)}/>)}</View>}
         {mensagens.map((m,i)=><View key={i} style={s.grupo}>
           <View style={{backgroundColor:cores.suave,padding:16,borderRadius:16,alignSelf:'flex-end',maxWidth:'90%'}}><Texto tipo="small" cor={cores.secundario}>Você</Texto><Texto>{m.usuario}</Texto></View>
