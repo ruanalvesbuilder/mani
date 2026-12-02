@@ -10,4 +10,6 @@ O texto é construído por lista explícita de campos públicos, sem serializar 
 
 Teste de regra verifica procedência, data, rota por endereço/coordenadas, ausência de telefone e exclusão de propriedades extras da sessão. Testes de navegador verificam a preparação para a API de compartilhamento e o texto manual quando as integrações estão ausentes, em celular e desktop. A API é simulada no teste: não se alega envio real ao WhatsApp.
 
-Ainda falta testar dois aparelhos, a folha de compartilhamento Android/iOS, permissões de cópia em navegadores reais e retorno à ficha por URL pública estável. A distribuição hospedada permanece privada. Compartilhamento de medicamento e de soro, documentos por serviço e checklist “Antes de sair” continuam pendentes no plano. A meta 6 está parcial.
+Com um item escolhido no percurso, “Compartilhar preparo da retirada” acrescenta item e documentos por categoria à farmácia, com fontes/datas e sem confirmação de estoque. É uma ação separada; o compartilhamento simples continua somente com o estabelecimento. Ver [percurso de retirada](PERCURSO-RETIRADA.md).
+
+Ainda falta testar dois aparelhos, a folha de compartilhamento Android/iOS, permissões de cópia em navegadores reais e retorno à ficha por URL pública estável. A distribuição hospedada permanece privada. Compartilhamento isolado de medicamento e de soro, demais programas e homologação prática continuam no plano. A meta 6 está parcial.

@@ -1,6 +1,6 @@
 # Antes de sair — retirada no Farmácia Popular
 
-Nas fichas de itens do elenco, a Mani oferece checklist de documentos marcado apenas na sessão, confirmação de estoque/horário/endereço com a farmácia e regras de representação. Os dados da farmácia são consultados pela ação “Encontrar farmácias na minha região”; ainda não existe seleção de destino vinculada ao medicamento.
+Nas fichas de itens do elenco, a Mani oferece checklist de documentos marcado apenas na sessão, orientação para confirmar estoque/horário/endereço com a farmácia e regras de representação. “Encontrar farmácias na minha região” preserva o item até a ficha do destino, onde o mesmo checklist fica disponível. Ver [percurso de retirada](PERCURSO-RETIRADA.md). A Mani não realiza a confirmação de atendimento ou estoque.
 
 ## Fonte e decisões
 
@@ -19,4 +19,4 @@ A página oficial contém trechos diferentes sobre os canais de emissão da auto
 
 Navegador em celular e desktop: marcar/desmarcar, recarregar sem persistir, abrir regras de representação, diferenciar as três categorias, mostrar a data e conferir botão em largura de 320 px. Os documentos são uma ajuda de preparação, sem bloquear busca, rota ou emergência.
 
-O checklist não é inserido no módulo Soro: não se condiciona socorro a documentos, telefonema de confirmação ou etapas de preparação. Permanecem pendentes revisão profissional/humana, teste prático com beneficiário/representante, vínculo do destino à ficha do medicamento e ampliação segura aos demais serviços. As metas 8 e 18 seguem parciais.
+O checklist não é inserido no módulo Soro: não se condiciona socorro a documentos, telefonema de confirmação ou etapas de preparação. Permanecem pendentes revisão profissional/humana, teste prático com beneficiário/representante e ampliação segura aos demais serviços. As metas 8 e 18 seguem parciais.

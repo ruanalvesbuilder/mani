@@ -46,6 +46,7 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
   - [x] Compartilhamento explícito de fichas da rede nacional com fonte/data, rota e alternativa textual; envio entre aparelhos e fichas soro/medicamento pendentes
   - [x] Checklist Antes de sair no elenco PFPB, por medicamento/fralda/absorvente, com fonte/data e representação específica; unificação com destino e teste prático pendentes
   - [x] Resumo opcional por voz nas fichas, parada ao sair e recuperação por texto; áudio e leitor de tela em aparelho físico pendentes
+  - [x] Percurso item → farmácia → documentos, com contexto validado e preparo compartilhável por ação explícita; estoque e retirada não confirmados
   - [x] Identidade Colheita, Rubik, ícone e mascote; animação web com fallback
   - [ ] Pacote regional e sincronização pela Mula
   - [x] Gestão web por UF com tamanho/versão/data, verificação SHA-256, remoção e cache separado; gestão nativa/Mula e homologação prática pendentes
@@ -60,4 +61,4 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
 
 Visão confirmada: utilidade pública de saúde para população geral, navegador e celular. Novos módulos em docs/ROADMAP.md. Repositório permanece privado.
 
-Estado técnico da candidata: tipagem + 11 TS, 31 Python e 45 E2E aprovados; revisão visual ship; web e bundle Android exportados. Os três ciclos permanecem abertos para aparelho físico, revisão de saúde, acessibilidade, APK/AAB assinado, backend e integrações autorizadas. Consultar docs/VOZ-DA-MANI.md e docs/CANDIDATA.md. Inventário de 480 dependências e 38 avisos de fontes com hashes registrados; revisar lacunas de jimp-compact, structured-headers e tr46 antes de distribuição pública.
+Estado técnico da candidata: tipagem + 13 TS, 31 Python e 49 E2E aprovados; revisão visual ship; web e bundle Android exportados. Os três ciclos permanecem abertos para aparelho físico, revisão de saúde, acessibilidade, APK/AAB assinado, backend e integrações autorizadas. Consultar docs/VOZ-DA-MANI.md e docs/CANDIDATA.md. Inventário de 480 dependências e 38 avisos de fontes com hashes registrados; revisar lacunas de jimp-compact, structured-headers e tr46 antes de distribuição pública.

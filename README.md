@@ -6,6 +6,8 @@ Aplicativo gratuito e independente de utilidade pública: encontrar serviços de
 
 ## Telas reais e sprint atual
 
+O [percurso de retirada](docs/PERCURSO-RETIRADA.md) mantém o item escolhido até a farmácia, reúne documentos e destino e permite compartilhar o preparo por ação explícita, sem confirmar estoque.
+
 Capturas da versão web exportada em 02/12/2026, com navegação adaptada a celular e computador. Veja a [galeria e validação da sprint](docs/SPRINT-2026-12-02.md) e o [perfil de prontidão para VPS, Android e iOS](docs/PRONTIDAO.md).
 
 <p><img src="docs/imagens/celular-inicio.png" alt="Mani: início no celular com assinatura abaixo do nome" width="280"> <img src="docs/imagens/celular-medicamento.png" alt="Mani: ficha de medicamento no celular" width="280"></p>
@@ -121,7 +123,7 @@ Ao entrar no Início, em Locais ou Soro, a Mani solicita localização uma vez p
 
 ## Candidata técnica e voz da Mani
 
-A [situação da candidata](docs/CANDIDATA.md) separa validação técnica de lançamento público: TypeScript, 11 testes TS, 31 Python e 45 E2E aprovados; exportação web e bundle Android gerados. [Evidências por revisão](docs/ENTREGA-2026-12-02.md), incluindo a revisão visual independente e o novo histórico das bases. Android físico, revisão profissional de saúde, acessibilidade e APK/AAB assinado continuam pendentes. A CI de push/PR main e o atualizador diário foram verificados no GitHub.
+A [situação da candidata](docs/CANDIDATA.md) separa validação técnica de lançamento público: TypeScript, 13 testes TS, 31 Python e 49 E2E aprovados; exportação web e bundle Android gerados. [Evidências por revisão](docs/ENTREGA-2026-12-02.md), incluindo a revisão visual independente e o novo histórico das bases. Android físico, revisão profissional de saúde, acessibilidade e APK/AAB assinado continuam pendentes. A CI de push/PR main e o atualizador diário foram verificados no GitHub.
 
 A [voz e história da Mani](docs/VOZ-DA-MANI.md) orientam a personagem acolhedora, direta e adulta. A origem da mandioca é apresentada como lenda, com referência Fiocruz; o guia local responde também a saudações e à história, sem autoridade clínica.
 
