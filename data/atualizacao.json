@@ -1,5 +1,5 @@
 {
-  "verificado_em": "2026-12-02T03:16:52.361678+00:00",
+  "verificado_em": "2026-12-02T12:00:55.272377+00:00",
   "resultado": "validado",
   "fontes": {
     "farmacias": "https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/publicacoes/farmacias-participante-do-programa-farmacia-popular/@@download/file",
@@ -8,8 +8,8 @@
   },
   "totais": {
     "farmacias": 27538,
-    "unidades": 51629,
-    "farmacias_com_coordenadas": 9475
+    "unidades": 51636,
+    "farmacias_com_coordenadas": 9485
   },
   "observacao": "PFPB, CNES e notícias de vacinação. Estoque não é confirmado; referências de soro continuam no piloto MT."
 }
