@@ -3,6 +3,7 @@ name: Mani Colheita
 description: Sinalização acolhedora para encontrar serviços públicos de saúde.
 colors:
   ameixa: "#34283F"
+  terracota-selecao: "#B95335"
   papel: "#FAF5EA"
   superficie: "#FFFCF6"
   texto-secundario: "#665970"
@@ -97,7 +98,7 @@ A voz que acompanha essa identidade é acolhedora, direta e adulta, sem infantil
 
 - Papel e ameixa na interface clara; papéis semânticos próprios no escuro.
 - Rubik local, hierarquia curta e texto de leitura amplo.
-- Controles arredondados e profundidade por tons e divisórias.
+- Controles arredondados, camadas tonais e relevo físico compartilhado.
 - Navegação lateral no desktop, cinco abas mobile e movimento com alternativa estática.
 
 ## Colors
@@ -112,7 +113,7 @@ A paleta operacional está em `apps/web/src/context.tsx`; os tokens acima regist
 ### Secondary
 
 - **Verde suave:** preenchimento tonal de controles e seleção no claro; no escuro esse papel usa `escuro-suave`.
-- **Pêssego:** `destaque` é compartilhado pelos temas. Terracota e folha originais pertencem aos assets aprovados; seus valores de marca não são promovidos a tokens de controle ausentes do código lido.
+- **Pêssego:** `destaque` é compartilhado pelos temas. Terracota aparece também na seleção central de Mani (`terracota-selecao`), com símbolo oficial mono-branco. Folha mantém seus usos nos assets aprovados. Fonte: `Navigation.tsx`, `AbaDoDock`.
 
 ### Neutral
 
@@ -137,23 +138,27 @@ Os papéis `title`, `heading`, `body`, `small` e `label` do frontmatter correspo
 - **Small:** detalhes, proveniência e aviso persistente.
 - **Label:** ações e nomes em linhas de navegação.
 
-Não há escala modular nem fallback tipográfico explícito definidos no código observado. As abas usam rótulos compactos (12px), com Bold na seleção e Regular nas demais. Fonte: `Navigation.tsx`, `BarraInferior`.
+Não há escala modular nem fallback tipográfico explícito definidos no código observado. As abas usam rótulos compactos (13px, linha 17px), Bold na seleção e na central Mani, Regular nas demais; todos compartilham a mesma linha de base sob uma área de ícone de 60px. Fonte: `Navigation.tsx`, `BarraInferior`.
 
 ## Layout
 
-O conteúdo rola com margens laterais (20px), respiro vertical (24px) e distância principal entre blocos (24px). O limite central é 920px e cresce para 1160px a partir de 1000px. Na web nessa largura, a lateral (232px) substitui o rodapé; no celular, cinco áreas iguais respeitam a área segura inferior. A rede apresenta lista e detalhe/mapa lado a lado a partir de 1100px, com detalhe de 420px e intervalo de 28px; abaixo disso abre a ficha. O guia usa coluna própria até 820px. Fontes: `ui.tsx`, `Pagina`; `Navigation.tsx`, `MenuLateral` e `BarraInferior`; `RedeScreens.tsx`; `GuiaScreens.tsx`.
+O conteúdo rola com margens laterais (20px), respiro vertical (24px) e distância principal entre blocos (24px). O limite central é 920px e cresce para 1160px a partir de 1000px. Na web nessa largura, a lateral (232px) substitui o rodapé; no celular, cinco áreas iguais respeitam a área segura inferior. A rede apresenta lista e detalhe/mapa lado a lado a partir de 1100px, com detalhe de 420px e intervalo de 28px; abaixo disso abre a ficha. O guia usa coluna própria até 880px. O dock mobile ocupa o fluxo normal, com margens laterais e superiores de 12px, área segura inferior mínima de 12px e superfície central até 680px. A home compacta (largura menor que 700px e altura menor que 800px) omite somente o atalho duplicado de contatos; Perfil e 192 continuam disponíveis, preservando remédios/farmácias na primeira vista em 360×740. Essa condição pertence à home, não é breakpoint global de navegação. Fontes: `ui.tsx`, `Pagina`; `Navigation.tsx`, `MenuLateral` e `BarraInferior`; `RedeScreens.tsx`; `GuiaScreens.tsx`.
 
 **The Cinco Abas Rule.** Preservar Início, Locais, Mani, Buscar e Perfil no celular, com o símbolo oficial de mandioca central; Salvos pertence a Perfil. Na web a partir de 1000px, usar a lateral. A navegação permanece nas fichas. Fonte: `Navigation.tsx`, `screens.tsx` e decisão atual do mantenedor registrada em `PRODUCT.md`.
 
 ## Elevation & Depth
 
-A base observada é plana: não define sombras. Superfície, preenchimentos tonais e bordas finas separam campos, linhas, aviso e navegação. O cabeçalho remove a sombra nativa. Fontes: `ui.tsx` e `Navigation.tsx`, `headerShadowVisible: false`.
+A base combina tons e divisórias com relevo físico reutilizado em dock, atalhos, sugestões, respostas e compositor. `apps/web/src/efeitos.ts` define dois níveis; o cabeçalho nativo de navegação ainda remove sua sombra padrão. A mudança não estabelece sombra em todo recipiente.
 
-**The Camadas Tonais Rule.** Reutilizar os papéis de superfície, suave e linha para separar controles desta base. Fonte: `Campo`, `Linha`, `Vazio` e `BarraInferior`.
+- **Relevo padrão web:** deslocamento vertical (5px), blur (16px), mais contato (0 1px 2px); cor ameixa translúcida no claro e preta no escuro.
+- **Relevo forte web:** deslocamento vertical (10px), blur (24px), mais contato (0 1px 2px), nos mesmos pares de tema.
+- **Nativo:** `shadowColor` escura, deslocamento vertical (3/7px), raio (9/15px), opacidade por tema e `elevation` (3/7). Valores completos estão no sidecar, derivados de `efeitos.ts`.
+
+**The Relevo com Pressão Rule.** Nos controles que usam `usePressao`, pressionar reduz escala para 0,965 e desloca 2px para baixo em 90ms; soltar retorna em 180ms com saída cúbica. Redução de movimento mantém transformações neutras. Fonte: `efeitos.ts`, com usos em `Navigation.tsx`, `ui.tsx` e `GuiaScreens.tsx`.
 
 ## Shapes
 
-Controles e pequenos suportes de ícones compartilham cantos suaves (`controle`); recipientes de estado e mensagens do guia usam `recipiente`. Campos e divisórias usam traço fino (1px). A área de cada aba usa cantos próprios (12px). O símbolo oficial de mandioca central (36px) tem suporte circular ameixa fixo (54px, raio 27px); os filtros de tipo usam cápsulas com raio 24px. Essas medidas têm função específica, não substituem os raios gerais. Fontes: estilos em `ui.tsx` e `Navigation.tsx`.
+Controles e pequenos suportes de ícones compartilham cantos suaves (`controle`); recipientes de estado e mensagens do guia usam `recipiente`. Campos e divisórias usam traço fino (1px). O dock usa raio próprio de 28px e o compositor 24px; esses recipientes têm função específica. O símbolo oficial de mandioca central (40px) tem suporte circular (60px, raio 30px), ameixa inativo e terracota selecionado; os filtros de tipo usam cápsulas com raio 24px. Essas medidas têm função específica, não substituem os raios gerais. Fontes: estilos em `ui.tsx` e `Navigation.tsx`.
 
 ## Components
 
@@ -171,19 +176,21 @@ Rótulo visível acima, ícone de busca, fundo de superfície e borda de linha. 
 
 ### Navigation
 
-No celular, barra de superfície com divisória superior. Aba ativa usa preenchimento suave, ícone preenchido e texto primário; demais usam contorno e texto secundário. Mani central usa o símbolo oficial de mandioca da versão fundo-escuro sobre círculo ameixa fixo nos dois temas, preservando o contraste do asset. O menu lateral escolhe a versão fundo-claro ou fundo-escuro segundo o tema. Áreas de aba têm altura mínima (58px) e estado selecionado acessível. No desktop, lateral usa superfície, divisória direita, itens tonais ativos e rótulos ao lado dos ícones. Fonte: `Navigation.tsx`.
+No celular, o dock é uma superfície elevada e arredondada no fluxo normal, sem sobrepor o conteúdo ou o compositor. Tem limite de 680px, preenchimento horizontal de 6px/vertical de 8px, cinco áreas equivalentes e espaço de ícones com altura de 60px para alinhar rótulos. Mani central fica ameixa inativa com asset fundo-escuro colorido; selecionada fica terracota com asset oficial mono-branco. As demais abas usam seleção tonal e ícone preenchido. O menu lateral escolhe símbolo conforme tema e permanece na web a partir de 1000px. Fonte: `Navigation.tsx`, `AbaDoDock`, `BarraInferior` e `SimboloMani`.
 
 ### Filtros, atalhos e guia
 
 Filtros de tipo usam cápsulas: primário/branco selecionados, suave/texto nos demais, com altura mínima (48px). Fonte: `RedeScreens.tsx`, `EscolherTipo`.
 
-Atalhos de serviço usam superfície, raio `recipiente` e suporte circular tonal de ícone. Ao pressionar, mudam para suave e reduzem a escala (0,97) com entrada (90ms) e retorno (160ms), respeitando redução de movimento. Fonte: `ui.tsx`, `AtalhoServico`.
+Atalhos de serviço usam superfície elevada, preenchimento de 20px, altura mínima de 156px e alturas iguais na linha; o suporte de ícone primário tem 48px e relevo. Pressão usa a regra compartilhada de `efeitos.ts`, sem movimento quando reduzido. Fonte: `ui.tsx`, `AtalhoServico`.
 
-O guia Mani é tela própria, com respostas em superfície e mensagens da pessoa em suave, ambas arredondadas. Urgência usa perigo-fundo e rótulo perigo. O compositor pertence à tela; não é um chat flutuante. Fonte: `GuiaScreens.tsx`.
+O guia é tela própria: cabeçalho fora da rolagem com 192, hero com mascote de 72px no mobile/128px no desktop e boas-vindas em Rubik `title` (36px). Quatro sugestões têm altura igual na linha, com mínimo de 108px. Acolhimento atual: “Me conte o que você precisa. Vamos encontrar seu próximo passo.” Fonte: `GuiaScreens.tsx` e `voz.ts`.
+
+Mensagens da pessoa usam primário/branco; respostas usam superfície com relevo, e urgência usa perigo-fundo/perigo. O compositor até 880px usa superfície com raio de 24px, relevo forte e envio circular de 48px; permanece no fluxo da tela acima do dock, sem overlay. Não expõe a conversa fora da sessão. Fonte: `GuiaScreens.tsx`.
 
 ### Marca e mascote
 
-O símbolo de navegação vem de `assets/brand/marca/fundo-claro/simbolo.png` ou `fundo-escuro/simbolo.png`, conforme `SimboloMani` em `Navigation.tsx`. A silhueta da mascote foi rejeitada pelo usuário como ícone de navegação; não é regra de marca para novos menus. O mascote e o loader continuam com seus papéis próprios.
+O símbolo de navegação vem de `assets/brand/marca/fundo-claro/simbolo.png`, `fundo-escuro/simbolo.png` ou `mono-branca/simbolo.png` no estado central selecionado, conforme `SimboloMani` em `Navigation.tsx`. A silhueta da mascote foi rejeitada pelo usuário como ícone de navegação; não é regra de marca para novos menus. O mascote e o loader continuam com seus papéis próprios.
 
 Usar a marca oficial adequada ao fundo, com proporção preservada. Loader escolhe imagem estática quando há preferência por movimento reduzido ou fora da web. Mascote web usa vídeo silencioso em loop apenas quando permitido; pausa fora da área visível e troca pelo poster estático em erro ou movimento reduzido. A assinatura textual proposta “Cuidado que cria raízes.” já é aplicada por `AssinaturaMarca`; mantê-la identificada como proposta enquanto estiver em avaliação. Fontes: `Brand.tsx`, `Mascote.web.tsx` e `PRODUCT.md`.
 
@@ -201,5 +208,7 @@ Usar a marca oficial adequada ao fundo, com proporção preservada. Loader escol
 - **Don't** promover medidas isoladas do logo, mascote ou mensagem flutuante a uma escala global. Fonte: propriedades locais em `Brand.tsx`, `Mascote.web.tsx` e `Navigation.tsx`.
 - **Don't** tratar estados de hover, foco ou erro ausentes como padrões já implementados. Fonte: `ui.tsx`.
 - **Don't** converter o guia em chat flutuante ou sobrepor o acesso à navegação. Fonte: `GuiaScreens.tsx` e decisão do mantenedor em `PRODUCT.md`.
+
+Estado do refinamento atual: revisão independente solicitou correções de seleção/linha de base, densidade da home, igualdade/visibilidade das sugestões e documentação. As correções e recapturas estão em confirmação; ainda não há novo parecer ship. O ship da candidata anterior não aprova automaticamente esta alteração.
 
 Não canonizados: dimensões isoladas de assets e posicionamento da mensagem, ausência de foco customizado. Ícones vêm da biblioteca Ionicons, com significados familiares. São detalhes locais ou limitações da implementação; não regras para novas superfícies.

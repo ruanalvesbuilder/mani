@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T03:22:08.600442+00:00",
+  "generatedAt": "2026-12-02T12:39:39.519138+00:00",
   "title": "Design System: Mani",
   "extensions": {
     "colorMeta": {
@@ -227,6 +227,20 @@
           "oklch(84% 0.0606 21.08)",
           "oklch(95% 0.0606 21.08)"
         ]
+      },
+      "terracota-selecao": {
+        "role": "secondary",
+        "displayName": "Terracota da seleção central",
+        "tonalRamp": [
+          "oklch(15% 0.1396 37.08)",
+          "oklch(26% 0.1396 37.08)",
+          "oklch(38% 0.1396 37.08)",
+          "oklch(49% 0.1396 37.08)",
+          "oklch(61% 0.1396 37.08)",
+          "oklch(72% 0.1396 37.08)",
+          "oklch(84% 0.1396 37.08)",
+          "oklch(95% 0.1396 37.08)"
+        ]
       }
     },
     "typographyMeta": {
@@ -251,17 +265,38 @@
         "purpose": "Papel extraído de Texto em apps/web/src/ui.tsx; fontes locais em App.tsx."
       }
     },
-    "shadows": [],
-    "motion": [
+    "shadows": [
       {
-        "name": "service-shortcut-press",
-        "value": "scale(0.97), 90ms",
-        "purpose": "AtalhoServico ao pressionar, apenas sem redução de movimento; fonte ui.tsx."
+        "name": "light-standard",
+        "value": "0 5px 16px rgba(52,40,63,.12), 0 1px 2px rgba(52,40,63,.12)",
+        "purpose": "relevo(escuro, forte) em efeitos.ts; standard"
       },
       {
-        "name": "service-shortcut-release",
-        "value": "scale(1), 160ms",
-        "purpose": "AtalhoServico ao soltar, apenas sem redução de movimento; fonte ui.tsx."
+        "name": "light-strong",
+        "value": "0 10px 24px rgba(52,40,63,.12), 0 1px 2px rgba(52,40,63,.12)",
+        "purpose": "relevo(escuro, forte) em efeitos.ts; strong"
+      },
+      {
+        "name": "dark-standard",
+        "value": "0 5px 16px rgba(0,0,0,.30), 0 1px 2px rgba(0,0,0,.30)",
+        "purpose": "relevo(escuro, forte) em efeitos.ts; standard"
+      },
+      {
+        "name": "dark-strong",
+        "value": "0 10px 24px rgba(0,0,0,.30), 0 1px 2px rgba(0,0,0,.30)",
+        "purpose": "relevo(escuro, forte) em efeitos.ts; strong"
+      }
+    ],
+    "motion": [
+      {
+        "name": "press",
+        "value": "scale(0.965) translateY(2px), 90ms, ease-out cubic",
+        "purpose": "usePressao em efeitos.ts; reduzido mantém escala1/Y0."
+      },
+      {
+        "name": "release",
+        "value": "scale(1) translateY(0), 180ms, ease-out cubic",
+        "purpose": "Retorno compartilhado de usePressao."
       }
     ],
     "breakpoints": [
@@ -283,12 +318,37 @@
       "mascot": "apps/web/src/Mascote.web.tsx",
       "authority": "PRODUCT.md: Brand Commitments",
       "tonalRampStatus": "Rampas sintetizadas em OKLCH para inspeção do painel; não são tokens implementados.",
-      "motionBehavior": "Mascote: loop silencioso, pausa fora da área visível e poster em movimento reduzido ou erro. Loader: estático em movimento reduzido ou fora da web. AtalhoServico: escala 0.97 com 90ms de entrada e 160ms de retorno, respeitando redução de movimento; fonte ui.tsx.",
+      "motionBehavior": "efeitos.ts: usePressao escala1→.965 e Y0→2,90ms pressionar/180ms soltar, Easing.out(Easing.cubic); movimento reduzido mantém transformação neutra. Mascote/loader conservam alternativas estáticas.",
       "previewStates": "Hover sem alteração e foco nativo nos snippets não estabelecem estados customizados no app.",
       "guide": "apps/web/src/GuiaScreens.tsx: tela própria, sem overlay de chat; respostas locais de sessão",
-      "navigationSymbol": "Navigation.tsx: SimboloMani usa marca/fundo-claro|fundo-escuro/simbolo.png. Centro: símbolo fundo-escuro 36px em círculo ameixa fixo 54px nos dois temas. Lateral: versão conforme tema. Silhueta da mascote rejeitada para navegação.",
+      "navigationSymbol": "Navigation.tsx: central60px/símbolo40px; inativa ameixa+asset fundo-escuro; ativa terracota #B95335+asset mono-branca. Dock normal no fluxo, max680/r28, ícones em área60px para linha de base comum.",
       "voice": "docs/VOZ-DA-MANI.md e apps/web/src/voz.ts: acolhedora, direta, adulta; história como lenda com fonte Fiocruz; clareza antes da marca em urgência."
-    }
+    },
+    "nativeElevation": {
+      "source": "apps/web/src/efeitos.ts",
+      "shadowColor": "#180F21",
+      "standard": {
+        "shadowOffset": {
+          "width": 0,
+          "height": 3
+        },
+        "shadowRadius": 9,
+        "elevation": 3
+      },
+      "strong": {
+        "shadowOffset": {
+          "width": 0,
+          "height": 7
+        },
+        "shadowRadius": 15,
+        "elevation": 7
+      },
+      "shadowOpacity": {
+        "light": 0.12,
+        "dark": 0.32
+      }
+    },
+    "reviewStatus": "Refinamento atual em confirmação de recapturas após quatro pontos de revisão; sem novo ship. Parecer ship anterior não se transfere à mudança."
   },
   "components": [
     {
@@ -326,9 +386,9 @@
     {
       "name": "Navegação global",
       "kind": "nav",
-      "description": "Barra mobile Início/Locais/Mani/Buscar/Perfil; Salvos em Perfil. Preview textual sem substituir a símbolo oficial de mandioca no app. Fonte: Navigation.tsx.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"Principal\"><button class=\"ds-tab\" aria-current=\"page\">Início</button><button class=\"ds-tab\">Locais</button><button class=\"ds-tab\"><span class=\"ds-search\">Mani</span></button><button class=\"ds-tab\">Buscar</button><button class=\"ds-tab\">Perfil</button></nav>",
-      "css": ".ds-nav{display:flex;max-width:920px;background:#FFFCF6;border-top:1px solid #DBD1C6;padding:8px 0}.ds-tab{flex:1;min-height:58px;border:0;border-radius:12px;background:transparent;color:#665970;font:12px Rubik,sans-serif}.ds-tab[aria-current]{background:#E6EBDD;color:#34283F;font-weight:700}.ds-search{display:inline-flex;width:54px;height:54px;border-radius:27px;background:#34283F;color:#FAF5EA;align-items:center;justify-content:center}.ds-tab:hover{cursor:pointer}.ds-tab:focus-visible{outline:auto}.ds-tab:active{opacity:.7}"
+      "description": "Dock mobile no fluxo normal, cinco áreas, ícones com área60 e rótulos na mesma linha de base. Central textual é preview; app usa símbolo oficial conforme estado. Fonte Navigation.tsx.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Principal\"><button class=\"ds-tab\"><span class=\"ds-icon\"><span class=\"ds-glyph\"></span></span><span>Início</span></button><button class=\"ds-tab\"><span class=\"ds-icon\"><span class=\"ds-glyph\"></span></span><span>Locais</span></button><button class=\"ds-tab\" aria-current=\"page\"><span class=\"ds-icon\"><span class=\"ds-search\">M</span></span><span>Mani</span></button><button class=\"ds-tab\"><span class=\"ds-icon\"><span class=\"ds-glyph\"></span></span><span>Buscar</span></button><button class=\"ds-tab\"><span class=\"ds-icon\"><span class=\"ds-glyph\"></span></span><span>Perfil</span></button></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;max-width:680px;padding:8px 6px;border-radius:28px;background:#FFFCF6;box-shadow:0 10px 24px rgba(52,40,63,.12),0 1px 2px rgba(52,40,63,.12)}.ds-tab{flex:1;min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:0;background:transparent;color:#665970;font:13px/17px Rubik,sans-serif}.ds-icon{height:60px;display:flex;align-items:center;justify-content:center}.ds-search{display:flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:30px;background:#34283F;color:#FAF5EA}.ds-tab[aria-current]{color:#34283F;font-weight:700}.ds-tab[aria-current] .ds-search{background:#B95335;color:white}.ds-tab:hover{cursor:pointer}.ds-tab:focus-visible{outline:auto}.ds-tab:active{transform:scale(.965) translateY(2px);transition:transform 90ms ease-out}@media(prefers-reduced-motion:reduce){.ds-tab:active{transform:none;transition:none}}"
     },
     {
       "name": "Recipiente de estado vazio",
@@ -351,6 +411,20 @@
       "description": "Estrutura de MenuLateral em Navigation.tsx; preview textual preserva ausência de dependência de ícones.",
       "html": "<nav class=\"ds-sidebar\" aria-label=\"Menu lateral\"><strong>Mani</strong><span>Cuidado que cria raízes.</span><button aria-current=\"page\">Início</button><button>Locais</button><button>Fale com a Mani</button><button>Buscar</button><button>Vacinação</button><button>Contatos</button><button>Perfil</button></nav>",
       "css": ".ds-sidebar{width:232px;padding:20px;display:grid;gap:8px;background:#FFFCF6;color:#34283F;border-right:1px solid #DBD1C6;font:16px Rubik,sans-serif}.ds-sidebar span{font-size:13px;color:#665970}.ds-sidebar button{min-height:52px;padding:14px;border:0;border-radius:14px;background:transparent;color:#34283F;text-align:left;font:16px Rubik,sans-serif}.ds-sidebar button[aria-current],.ds-sidebar button:active{background:#E6EBDD}.ds-sidebar button:hover{cursor:pointer}.ds-sidebar button:focus-visible{outline:auto}"
+    },
+    {
+      "name": "Compositor do guia",
+      "kind": "input",
+      "description": "GuiaScreens.tsx: superfície em fluxo normal, max880, r24 e envio48. Preview sem envio real.",
+      "html": "<div class=\"ds-composer\"><textarea aria-label=\"Mensagem para a Mani\" placeholder=\"Conte com a Mani…\"></textarea><button aria-label=\"Enviar mensagem\">Enviar</button></div>",
+      "css": ".ds-composer{display:flex;align-items:flex-end;gap:10px;max-width:880px;padding:8px;border-radius:24px;background:#FFFCF6;box-shadow:0 10px 24px rgba(52,40,63,.12),0 1px 2px rgba(52,40,63,.12)}.ds-composer textarea{flex:1;min-width:0;min-height:48px;max-height:120px;padding:12px;border:0;background:transparent;color:#34283F;font:17px Rubik,sans-serif}.ds-composer button{width:48px;height:48px;border:0;border-radius:24px;background:#34283F;color:#FAF5EA;font:11px Rubik,sans-serif}.ds-composer button:hover{cursor:pointer}.ds-composer :focus-visible{outline:auto}.ds-composer button:active{transform:scale(.965) translateY(2px)}@media(prefers-reduced-motion:reduce){.ds-composer button:active{transform:none}}"
+    },
+    {
+      "name": "Atalho de serviço",
+      "kind": "card",
+      "description": "ui.tsx AtalhoServico: superfície elevada, padding20/min156; preview não substitui ícone original.",
+      "html": "<button class=\"ds-shortcut\"><span class=\"ds-shortcut-icon\" aria-hidden=\"true\"></span><strong>Remédios</strong><span>Consulte o elenco e as farmácias participantes.</span></button>",
+      "css": ".ds-shortcut{display:flex;flex-direction:column;gap:10px;min-height:156px;padding:20px;border:0;border-radius:16px;background:#FFFCF6;color:#34283F;text-align:left;font:14px/21px Rubik,sans-serif;box-shadow:0 5px 16px rgba(52,40,63,.12),0 1px 2px rgba(52,40,63,.12);transition:transform 180ms ease-out}.ds-shortcut-icon{width:48px;height:48px;border-radius:24px;background:#34283F;box-shadow:0 5px 16px rgba(52,40,63,.12),0 1px 2px rgba(52,40,63,.12)}.ds-shortcut strong{font-size:16px;line-height:23px}.ds-shortcut:hover{cursor:pointer}.ds-shortcut:focus-visible{outline:auto}.ds-shortcut:active{background:#E6EBDD;transform:scale(.965) translateY(2px);transition-duration:90ms}@media(prefers-reduced-motion:reduce){.ds-shortcut,.ds-shortcut:active{transform:none;transition:none}}"
     }
   ],
   "narrative": {
@@ -359,7 +433,7 @@
     "keyCharacteristics": [
       "Papel e ameixa na interface clara; papéis semânticos próprios no escuro.",
       "Rubik local, hierarquia curta e texto de leitura amplo.",
-      "Controles arredondados e profundidade por tons e divisórias.",
+      "Controles arredondados, camadas tonais e relevo físico compartilhado.",
       "Navegação lateral no desktop, cinco abas mobile e movimento com alternativa estática."
     ],
     "rules": [
@@ -374,8 +448,8 @@
         "section": "layout"
       },
       {
-        "name": "Camadas Tonais",
-        "body": "Reutilizar os papéis de superfície, suave e linha para separar controles desta base. Fonte: `Campo`, `Linha`, `Vazio` e `BarraInferior`.",
+        "name": "Relevo com Pressão",
+        "body": "Nos controles que usam `usePressao`, pressionar reduz escala para 0,965 e desloca 2px para baixo em 90ms; soltar retorna em 180ms com saída cúbica. Redução de movimento mantém transformações neutras. Fonte: `efeitos.ts`, com usos em `Navigation.tsx`, `ui.tsx` e `GuiaScreens.tsx`.",
         "section": "elevation"
       }
     ],
