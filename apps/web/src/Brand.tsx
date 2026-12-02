@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { AccessibilityInfo, Image, Platform, Text, View } from 'react-native';
 
 export function Marca({ escuro }: { escuro: boolean }) {
-  return <Image accessibilityLabel="Mani" source={escuro ? require('../assets/brand/marca/fundo-escuro/mani.png') : require('../assets/brand/marca/fundo-claro/mani.png')} style={{ width: 150, height: 54 }} resizeMode="contain" />;
+  return <Image accessibilityLabel="Mani" source={escuro ? require('../assets/brand/marca/fundo-escuro/mani.png') : require('../assets/brand/marca/fundo-claro/mani.png')} style={{ width: 200, height: 72 }} resizeMode="contain" />;
 }
 export function AssinaturaMarca({escuro}:{escuro:boolean}) {
-  return <View style={{gap:2,alignItems:'flex-start'}}><Marca escuro={escuro}/><Text style={{fontFamily:'ManiTexto',fontSize:13,lineHeight:19,color:escuro?'#D6C8DD':'#665970'}}>Cuidado que cria raízes.</Text></View>;
+  return <View style={{alignItems:'flex-start'}}><Marca escuro={escuro}/><Text style={{marginLeft:70,marginTop:-10,fontFamily:'ManiTexto',fontSize:11,lineHeight:16,color:escuro?'#D6C8DD':'#665970'}}>Cuidado que cria raízes.</Text></View>;
 }
 
 export function CarregandoMarca({ escuro = false }: { escuro?: boolean }) {
