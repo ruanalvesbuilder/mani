@@ -22,6 +22,8 @@ No Perfil, **Sobre a Mani** apresenta propósito, história, serviços e uso off
 
 No Perfil, **Letra grande** amplia os textos e campos; **Mais contraste** reforça a leitura nos temas claro e escuro. Preferências ficam no dispositivo. [Alcance, capturas e testes de legibilidade](docs/PREFERENCIAS-DE-LEITURA.md).
 
+Na web, **Fontes → Versão do aplicativo** permite verificar uma nova versão publicada. A rotina procura novidades com conexão e página aberta, sem recarregar a conversa automaticamente. Você pode adiar e reabrir depois. [Verificação diária, cache e limites](docs/VERIFICACAO-DE-VERSAO.md).
+
 Uma base **Expo (React Native) + TypeScript** para navegador, Android e iOS. Backend na **Mula sem Cabeça** (projeto 06); datasets preparados e validados em Python. O Android já tem bundle exportável, mas ainda não tem APK/AAB assinado nem homologação em aparelho físico.
 
 No celular, cinco abas: **Início · Locais · Mani · Buscar · Perfil**; Salvos fica em Perfil. Na web a partir de 1000px, um menu lateral substitui o rodapé. A Mani central abre um guia local de serviços, em tela própria, sem chat flutuante. A consulta não exige cadastro. Identidade Mani Colheita aprovada: logo, mascote, Rubik e paleta ameixa/terracota/folha/papel. A assinatura proposta, já aplicada na interface para avaliação, é **“Cuidado que cria raízes.”**

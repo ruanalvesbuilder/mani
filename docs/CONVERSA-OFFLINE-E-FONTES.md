@@ -24,7 +24,7 @@ A interface web precisa ser aberta inicialmente com conexão. Consultar/baixar u
 
 O atualizador GitHub já tem rotina diária. Ele confere e atualiza os arquivos do repositório; **não publica automaticamente a prévia ou uma VPS**. A exportação é um snapshot. Operação automática completa exige destino de implantação, credenciais de servidor, verificação da versão publicada e rollback. Sem internet ou com o aplicativo fechado, não há garantia de download diário no dispositivo.
 
-Próxima evolução: verificação diária de nova versão quando o app estiver aberto/conectado, aviso de atualização, preservação da cópia anterior em falha e escolha dos pacotes salvos. Atualização agendada de conteúdo no servidor e atualização recebida no aparelho devem ter datas e estados separados. Não anunciar essa evolução como já implementada.
+A [verificação de versão com conexão](VERIFICACAO-DE-VERSAO.md) foi implementada na web: checagem explícita diária com página aberta, aviso, adiamento e reabertura por ação da pessoa, preservando uma interface anterior e os pacotes regionais em falha. Isso não publica o servidor nem garante download com o app fechado. Continuam no roadmap a publicação automática no destino de hospedagem, gestão/sincronização nativa e ampliação dos pacotes salvos. Atualização de conteúdo no servidor e versão recebida no aparelho têm datas e estados separados.
 
 ## Modelo de linguagem leve: proposta
 

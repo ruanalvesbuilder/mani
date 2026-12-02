@@ -62,7 +62,7 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
 
 Visão confirmada: utilidade pública de saúde para população geral, navegador e celular. Novos módulos em docs/ROADMAP.md. Repositório permanece privado.
 
-Estado técnico da candidata: tipagem + 16 TS, 31 Python e 75 E2E aprovados; conferência visual local; web e bundle Android exportados. Os três ciclos permanecem abertos para aparelho físico, revisão de saúde, acessibilidade, APK/AAB assinado, backend e integrações autorizadas. Consultar docs/VOZ-DA-MANI.md e docs/CANDIDATA.md. Inventário de 480 dependências e 38 avisos de fontes com hashes registrados; revisar lacunas de jimp-compact e tr46 antes de distribuição pública.
+Estado técnico da candidata: tipagem + 16 TS, 31 Python e 79 E2E aprovados; conferência visual local; web e bundle Android exportados. Os três ciclos permanecem abertos para aparelho físico, revisão de saúde, acessibilidade, APK/AAB assinado, backend e integrações autorizadas. Consultar docs/VOZ-DA-MANI.md e docs/CANDIDATA.md. Inventário de 480 dependências e 38 avisos de fontes com hashes registrados; revisar lacunas de jimp-compact e tr46 antes de distribuição pública.
 
 Recuperação de mapas: endereço/contato preservados, recarga explícita e estados sem promessa de disponibilidade; 67 E2E aprovados localmente. Perfil distingue versão do catálogo das datas de cada fonte. Detalhes em docs/MAPAS-E-RECUPERACAO.md.
 
@@ -73,3 +73,5 @@ Contraste forçado web: seleção/foco com cores de sistema, bordas e controle d
 structured-headers 0.4.1 substituído por 0.5.0 apenas no Expo CLI 58.1.22, com aviso integral e três testes de compatibilidade executados em ambos os jobs da CI. Reavaliar ao atualizar o CLI. Restam duas lacunas; ver docs/CONTROLE-DE-AVISOS.md.
 
 Decisões do mantenedor em 02/12/2026: código próprio AGPL-3.0-only e missão de compartilhar melhorias; avisos de terceiros preservados. Comparação experimental de painel/caixa em /comparar-chat é autorizada e mantém a conversa em memória; não substitui o formato principal sem escolha. Superfícies de vidro solicitadas pelo mantenedor, com fallback sólido em leitura reforçada/cores forçadas e movimento reduzido. Sobre a Mani explica missão, fontes e offline. Docker/Compose da web testado localmente; VPS/HTTPS externo ainda pendentes.
+
+Verificação web de versão: checagem explícita de 24h com página aberta/conectada, manual em Fontes, aviso adiável e reabertura por ação da pessoa; conversa não recarrega sozinha. Cache mantém atual+uma interface anterior e preserva namespace regional; instalação incompleta é recuperável. Cinco testes Node e quatro E2E de ciclo do worker; detalhes em docs/VERIFICACAO-DE-VERSAO.md. Não é deploy automático nem atualização garantida com app fechado/offline.
