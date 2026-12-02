@@ -5,15 +5,20 @@ Repositório: `ruanalvesbuilder/mani` (privado até o lançamento) · Licença: 
 Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
 
 ## Leia antes de qualquer coisa
-- `README.md` desta pasta: visão, v1 (escopo fechado), roadmap em 3 ciclos, stack, passo a passo, riscos.
+- `README.md` desta pasta: visão, escopo autorizado, roadmap em 3 ciclos, stack, passo a passo, riscos.
 - Backend: Mula sem Cabeça + datasets em Python.
 
 ## Regras
 - Seguir o **passo a passo** do README na ordem; um ciclo termina com teste prático antes do próximo.
-- **Escopo da v1 fechado.** Ideia nova vai para a seção de roadmap, não para o código da v1.
+- **Escopo ampliado explicitamente pelo mantenedor em 01/12/2026:** rede nacional 27 UFs, farmácias, guia local, vacinação/campanhas, contatos e navegação responsiva. Ideias além desta autorização vão ao roadmap; não inventar integração ou estoque.
 - Segurança e LGPD desde o início: nenhuma chave no app/front nem no repositório (só `.env`, ignorado pelo Git); dados pessoais anonimizados.
 - App em **Expo (React Native) + TypeScript**; testes automatizados nas regras principais.
-- Commits pequenos e descritivos, em português.
+- Commits pequenos e descritivos, em português; atualizar o GitHub ao concluir mudanças autorizadas e explicar trabalho, validações e pendências ao mantenedor.
+- Guia Mani determinístico local, sem LLM, diagnóstico ou tratamento; sem chat flutuante. Conversa só na sessão.
+- Mobile: Início/Locais/Mani/Buscar/Perfil; Salvos em Perfil. Web: menu lateral a partir de 1000px. Preservar kit Colheita, Rubik e contraste por tema. O ícone de Mani é o símbolo oficial de mandioca em marca/fundo-claro|fundo-escuro/simbolo.png; não reutilizar a silhueta da mascote rejeitada como ícone de navegação.
+- Campanhas mensais: mês automático com escolha manual, fontes oficiais e limites de conscientização. Contatos via tel:, sem SMS ou despacho integrado.
+- Não declarar atualização diária ou deploy ativos antes de confirmar workflow na branch padrão/main, execução e URL publicada. Nunca incluir segredos no repositório.
+- Consultar docs/ECOSSISTEMA-MIT.md antes de aproveitar projetos; pesquisa não significa código incorporado, e cada material mantém sua licença.
 - Ao terminar um passo, atualizar a seção **Estado** abaixo.
 
 ## Estado
@@ -23,18 +28,23 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
   - [x] Recorte de 8 unidades oficiais de soro de MT, com fonte e página
   - [x] Validador, busca tolerante e adaptador API testados
   - [x] Coordenadas cadastrais das 8 unidades cruzadas com o CNES
-  - [ ] Conferência integral de MT, validação de campo, Anvisa, RENAME e farmácias
+  - [x] Rede nacional: 27.538 farmácias, 51.629 unidades CNES/SUS, 27 UFs e 9.475 farmácias com coordenadas
+  - [ ] Conferência integral de MT, amostras nacionais, validação de campo, Anvisa e RENAME
   - [ ] Revisão de fontes/licenças e teste prático dos dados
 - [ ] Ciclo 2 — produto (telas antecipadas por autorização do usuário em 01/12/2026)
   - [x] Expo + TypeScript, cinco abas, busca, fichas, telefone e rota externa
-  - [x] 192 fixo, salvos locais, fontes e privacidade
-  - [x] Pedido automático de localização, proximidade até 50 km e busca sem permissão
+  - [x] 192 prioritário, salvos em Perfil, fontes e privacidade
+  - [x] Menu lateral desktop e cinco abas mobile com Mani central
+  - [x] Guia local determinístico, contatos tel:, RSS vacinação e campanhas mensais
+  - [x] Pedido automático de localização, ordenação por proximidade e busca sem permissão
   - [x] Exportação web, cache offline e bundle Android
   - [ ] Homologação em Android físico simples e acessibilidade
   - [x] Identidade Colheita, Rubik, ícone e mascote; animação web com fallback
   - [ ] Pacote regional e sincronização pela Mula
 - [ ] Ciclo 3 — lançamento
   - [x] Roadmap de expansão e checklist de publicação
-  - [ ] Backend hospedado, revisão final, distribuição Android e publicação
+  - [x] Workflow de atualização preparado para 06:00 Cuiabá
+  - [ ] Confirmar workflow em main, execução e atualização publicada
+  - [ ] Backend hospedado, revisão final, distribuição Android assinada e publicação
 
 Visão confirmada: utilidade pública de saúde para população geral, navegador e celular. Novos módulos em docs/ROADMAP.md. Repositório permanece privado.

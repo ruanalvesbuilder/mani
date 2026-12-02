@@ -9,7 +9,7 @@ adaptive
 Expo (React Native) + TypeScript; dados públicos preparados em Python; SQLite offline; backend na Mula sem Cabeça.
 
 ## Users
-População em geral, com foco em uso simples no celular. Piloto em Mato Grosso. Inclui pessoas em áreas rurais e com conexão limitada.
+População em geral, com foco em uso simples no celular. Rede geral e farmácias nas 27 UFs; piloto de referências de soro em Mato Grosso. Inclui pessoas em áreas rurais e com conexão limitada.
 
 ## Product Purpose
 Reunir serviços públicos de saúde em um único aplicativo: descobrir o serviço, entender acesso e documentos e localizar a fonte oficial. O usuário confirmou essa visão em 01/12/2026.
@@ -18,13 +18,13 @@ Reunir serviços públicos de saúde em um único aplicativo: descobrir o servi�
 Consulta no celular, inclusive sem internet após carregar a base. Não pressupor conta gov.br ou integração autorizada para consultar dados pessoais.
 
 ## Capabilities and Constraints
-V1: Soro e Remédio. Expansão planejada para vacinação, sangue, órgãos, atendimento e direitos. Fonte oficial e data em toda informação. Nunca afirmar estoque em tempo real a partir de uma lista. Dados pessoais de saúde não são armazenados. Telas podem ser desenvolvidas agora, conforme autorização do usuário, mas ciclos só encerram com validação prática.
+Escopo ampliado explicitamente pelo mantenedor em 01/12/2026: Soro e Remédio, rede nacional CNES/SUS e farmácias participantes, guia automático local, vacinação/campanhas e contatos. Sangue, órgãos, integrações pessoais e direitos completos seguem no roadmap. O guia é determinístico, sem LLM, diagnóstico ou tratamento, em tela própria sem overlay de chat; conversa apenas na sessão. Fonte oficial e data em toda informação. Nunca afirmar estoque em tempo real a partir de uma lista. Dados pessoais de saúde não são armazenados. Telas podem ser desenvolvidas agora, conforme autorização do usuário, mas ciclos só encerram com validação prática.
 
 ## Brand Commitments
-Mani, folclore brasileiro, consulta gratuita, português simples. Licença MIT; repositório privado até lançamento. Kit Colheita aprovado: ameixa #34283F, terracota #B95335, folha #607F69 e papel #FAF5EA; versões claras/escura da marca, tipografia Rubik e mascote originais. Contraste dos controles deve adaptar os tons sem redesenhar os arquivos da marca.
+Mani, folclore brasileiro, consulta gratuita, português simples. Licença MIT; repositório privado até lançamento. Kit Colheita aprovado: ameixa #34283F, terracota #B95335, folha #607F69 e papel #FAF5EA; versões claras/escura da marca, tipografia Rubik e mascote originais. Contraste dos controles deve adaptar os tons sem redesenhar os arquivos da marca. Assinatura proposta e aplicada para avaliação: “Cuidado que cria raízes.” Mobile: Início, Locais, Mani, Buscar, Perfil; Salvos em Perfil. Web desktop: menu lateral a partir de 1000px.
 
 ## Evidence on Hand
-README.md, documentos dos módulos e contrato em docs/DADOS.md. Importados 41 itens reais do elenco Farmácia Popular de 31/08/2026 e um recorte de 8 unidades de soro de MT em 7 municípios. PDFs oficiais preservados com SHA-256 em data/fontes. As oito unidades foram cruzadas pelo código CNES com coordenadas cadastrais oficiais. Sem validação de campo, estoque atual, marcas Anvisa ou base de farmácias. Identidade oficial fornecida em Mani_Kit_Colheita.zip, preservada em apps/web/assets/brand e aprovada em 01/12/2026.
+README.md, documentos dos módulos e contrato em docs/DADOS.md. Importados 41 itens reais do elenco Farmácia Popular de 31/08/2026 e um recorte de 8 unidades de soro de MT em 7 municípios. PDFs oficiais preservados com SHA-256 em data/fontes. As oito unidades foram cruzadas pelo código CNES com coordenadas cadastrais oficiais. Rede nacional importada: 27.538 farmácias, 51.629 unidades CNES/SUS nas 27 UFs e 9.475 farmácias com coordenadas cruzadas. Sem validação de campo, estoque atual, marcas Anvisa ou RENAME. RSS oficial de vacinação e 32 campanhas de conscientização nos 12 meses importadas da PortosRio, com fonte e limites. Workflow diário preparado para 06:00 Cuiabá, ainda dependendo de confirmação em main e execução; implantação em trabalho. Identidade oficial fornecida em Mani_Kit_Colheita.zip, preservada em apps/web/assets/brand e aprovada em 01/12/2026.
 
 ## Product Principles
 - Acesso simples antes de cadastro.
@@ -36,4 +36,4 @@ README.md, documentos dos módulos e contrato em docs/DADOS.md. Importados 41 it
 Botões grandes, texto legível, leitura por tecnologia assistiva e uso sem conceder localização.
 
 ## Localização
-Solicitar a permissão automaticamente ao entrar em Início, Locais ou Soro, uma vez por sessão. Ordenar pela posição recebida, mostrar raio de 50 km por padrão e distinguir ausência na base de ausência de atendimento. Oferecer município sem permissão. Não persistir a posição nem enviá-la ao backend.
+Solicitar a permissão automaticamente ao entrar em Início, Locais ou Soro, uma vez por sessão. Na rede nacional, sugerir município/UF e ordenar registros com coordenadas pela posição recebida. No módulo Soro, mostrar as oito referências MT ordenadas pela distância, sem filtro padrão de 50 km. Quando não houver referência até 50 km, avisar e oferecer pronto atendimento local, sem recomendar deslocamento distante. Distinguir ausência na base de ausência de atendimento. Oferecer município sem permissão. Não persistir a posição nem enviá-la ao backend.

@@ -14,7 +14,7 @@ O projeto continua com **3 ciclos por entrega**: base → produto → lançament
 
 Em 01/12/2026, o usuário autorizou antecipar telas e funções enquanto a base ainda é ampliada. Isso não encerra os ciclos 1 ou 2 nem substitui os testes práticos.
 
-## Entrega 1 — Soro e Remédio
+## Entrega atual — ampliação nacional autorizada
 
 - [x] Monorepo, Expo + TypeScript e scripts em Python.
 - [x] 41 itens importados do elenco Farmácia Popular de 31/08/2026, com fonte preservada.
@@ -27,24 +27,32 @@ Em 01/12/2026, o usuário autorizou antecipar telas e funções enquanto a base 
 - [x] Cache da versão web exportada; dados incluídos no pacote Android.
 - [x] Adaptador de consulta somente leitura para `/soro` e `/remedio`, ainda sem serviço publicado.
 - [x] Cruzar as oito unidades do piloto com coordenadas cadastrais do CNES e ordenar proximidade.
-- [x] Solicitar localização automaticamente, tratar negativa/falha e mostrar raio de 50 km.
+- [x] Solicitar localização automaticamente, tratar negativa/falha e ordenar referências; em Soro, avisar se nenhuma está até 50 km sem filtrar por padrão.
 - [ ] Conferir integralmente MT, validar dados em campo e cruzar malha estadual.
-- [ ] Importar e validar farmácias credenciadas e registros Anvisa para nomes comerciais.
+- [x] Importar 27.538 farmácias participantes e 51.629 unidades CNES/SUS nas 27 UFs; cruzar coordenadas de 9.475 farmácias.
+- [ ] Conferir amostras por UF, alterações de cadastro e regras de acesso com serviços locais.
+- [ ] Cruzar registros Anvisa para nomes comerciais, concentração e apresentação sem inferir equivalência clínica.
 - [ ] Incorporar RENAME com distinção entre presença na lista, componente de assistência e acesso real.
 - [ ] Sincronizar bases regionais pelo backend Mula; atualização do conteúdo separada da atualização do app.
 - [ ] Testar 30 receitas reais anonimizadas com apoio farmacêutico. As 30 consultas automatizadas atuais são sintéticas.
 - [ ] Teste offline e de acessibilidade em celular Android físico simples.
 - [x] Aplicar kit Colheita, Rubik, ícone, mascote e animação web com redução de movimento; fallback estático nativo.
-- [ ] Ampliar para outros estados após validar o piloto.
+- [x] Ampliar a rede geral e farmácias para 27 UFs, por autorização explícita do mantenedor em 01/12/2026.
+- [ ] Ampliar especificamente as referências de soro além das oito unidades MT, com conferência por fonte estadual.
+- [x] Guia local determinístico em tela própria, sem LLM ou diagnóstico; navegação mobile Início/Locais/Mani/Buscar/Perfil e lateral desktop.
+- [x] Notícias de vacinação por RSS oficial e contatos por tel:.
+- [x] Seleção automática do mês atual, seletor de 12 meses e 32 temas de conscientização importados da PortosRio, com fonte e limites de oferta local.
+- [ ] Revisar vigência e contexto editorial dos temas mensais antes de divulgação; a seleção não cobre todas as campanhas brasileiras.
+- [ ] Confirmar workflow diário na branch padrão e primeira execução; acompanhar falhas e versão publicada. Configurado para 06:00 Cuiabá, sem operação em produção atestada.
 - [ ] Hospedagem, pacote Android assinado e publicação. Nenhuma publicação foi feita nesta etapa.
 
 ## Expansão priorizada
 
 | Entrega | Módulos | Primeira capacidade útil | Dependências e limites |
 | --- | --- | --- | --- |
-| 2 | Vacinação e sangue | Calendários e campanhas oficiais, postos e hemocentros, documentos e acesso ao Hemovida | Confirmar fontes locais, horários e escopo de agendamento; carteira pessoal permanece no canal oficial |
+| 2 | Vacinação e sangue | Notícias oficiais e localização CNES já disponíveis; completar calendários, campanhas, hemocentros e documentos de acesso | Confirmar fontes locais, horários e escopo de agendamento; carteira pessoal permanece no canal oficial |
 | 3 | Órgãos, tecidos e medula | Explicar como acessar os serviços, localizar centrais e abrir consulta oficial de transplantes | Histórico, inscrição e posição na lista não são dados abertos; integração pessoal exige autorização formal e arquitetura específica |
-| 4 | UBS, UPA e atenção básica | Encontrar o tipo certo de unidade, telefone, endereço e documentos | CNES identifica cadastro; não comprova atendimento naquele momento, fila, especialidade disponível ou unidade aberta |
+| 4 | UBS, UPA e atenção básica | Rede CNES já consultável; conferir tipos, contatos e documentos por território | CNES identifica cadastro; não comprova atendimento naquele momento, fila, especialidade disponível ou unidade aberta |
 | 5 | Direitos e acesso | Guias de documentos, saúde bucal, dignidade menstrual, reabilitação e serviços por público | Revisão por programa e território; não afirmar elegibilidade definitiva sem verificar as regras |
 | 6 | Rede local e operação | Parcerias com municípios, confirmação por unidades e atualização comunitária moderada | Toda contribuição passa por revisão; estoque/horário só aparecem como confirmados com origem, responsável e validade |
 
@@ -81,6 +89,17 @@ Consulta em 01/12/2026:
 - [Hemovida](https://www.gov.br/pt-br/servicos/consultar-o-guia-hemovida-para-obter-as-regras-para-doacao-de-sangue): serviço oficial de doação de sangue.
 - [Guia Transplantes](https://www.gov.br/pt-br/servicos/consultar-no-guia-transplantes-as-informacoes-sobre-a-sua-posicao-na-fila-de-espera): acompanhamento pessoal no Meu SUS Digital.
 - [Consulta ao Sistema Nacional de Transplantes](https://www.gov.br/pt-br/servicos/consultar-posicao-em-lista-de-espera-transplante-de-orgaos-e-corneas): canais e requisitos oficiais.
-- [Dados abertos de estabelecimentos de saúde](https://www.gov.br/saude/pt-br/acesso-a-informacao/sic/dados-em-transparencia-ativa/seidigi): referência oficial para o levantamento do CNES; integração ainda não implementada.
+- [Dados abertos de estabelecimentos de saúde](https://www.gov.br/saude/pt-br/acesso-a-informacao/sic/dados-em-transparencia-ativa/seidigi): referência oficial do cadastro CNES, já usado no recorte nacional; não é integração com dados pessoais.
 
 Não foi identificada nesta pesquisa uma API pública que autorize terceiros a ler a carteira pessoal ou a posição individual de transplantes. Ausência de identificação não prova inexistência: requer análise técnica e contato institucional na etapa de integração.
+
+## Próximas entregas verificáveis
+
+1. Homologar a rede nacional e o guia em celular simples: negativa de localização, cidades homônimas, coordenadas ausentes, teclado, leitor de tela, texto ampliado e claro/escuro.
+2. Concluir operação de atualização com comparação de versões, alertas de falha, rollback e conferência editorial de campanhas; confirmar workflow em main e implantação antes de chamar o serviço de ativo.
+3. Versionar pacotes regionais pela Mula: tamanho e data visíveis, download explícito, hash, atualização e recuperação offline; testar Android físico e gerar APK/AAB assinado.
+4. Conferir Anvisa e RENAME com profissional farmacêutico, distinguindo registro sanitário, apresentação, elenco, componente e acesso real.
+5. Entregar sangue e hemocentros com fontes locais, requisitos revisados e caminho oficial; desenvolver órgãos/tecidos/medula sem expor lista individual. Qualquer dado pessoal exige autorização formal, consentimento quando aplicável, autenticação, auditoria, minimização e responsabilidade definidas.
+6. Abrir correções comunitárias moderadas com origem, revisão e data, sem publicação automática de alegações clínicas ou de estoque. Revisar licenças e atribuições a cada incorporação.
+
+O [estudo do ecossistema](ECOSSISTEMA-MIT.md) prioriza referências para acessibilidade, testes e qualidade CNES; é pesquisa, não código incorporado. Avaliar cada candidato pelo ganho concreto, compatibilidade e licença da revisão escolhida, preservando avisos e contribuindo correções quando possível.

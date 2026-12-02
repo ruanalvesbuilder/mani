@@ -11,12 +11,17 @@ Os ciclos permanecem abertos até a homologação prática. Esta lista não ates
 - [ ] Conferir integralmente MT com apoio dos serviços de saúde.
 - [x] Coordenadas cadastrais CNES das oito unidades do piloto.
 - [ ] Validação de campo, malha estadual e tipos exatos de atendimento.
-- [ ] Farmácias credenciadas, RENAME e marcas Anvisa integradas.
+- [x] Farmácias PFPB e recorte CNES/SUS importados nas 27 UFs.
+- [ ] Homologar amostras por UF, coordenadas e contatos; validar atualização e redistribuição.
+- [ ] RENAME e marcas Anvisa integradas com revisão farmacêutica.
 - [ ] Homologar 30 receitas reais anonimizadas com apoio farmacêutico.
 
 ## Ciclo 2 — produto
 
-- [x] Cinco abas, busca, fichas, telefone, rota externa, fontes, privacidade e salvos.
+- [x] Cinco abas mobile Início/Locais/Mani/Buscar/Perfil; Salvos em Perfil e lateral na web a partir de 1000px.
+- [x] Rede nacional, fichas, telefone, rota externa, fontes, privacidade, guia local sem LLM e contatos.
+- [x] Notícias RSS de vacinação e seleção mensal de campanhas de conscientização.
+- [ ] Revisar cobertura, data e linguagem dos conteúdos de campanhas; não sugerir oferta local.
 - [x] Exportação de bundles web e Android.
 - [ ] Homologar teclado, leitor de tela e zoom de texto.
 - [ ] Android físico simples: área segura, voltar, localização negada, fonte ampliada, claro/escuro, ligação e salvos.
@@ -30,7 +35,10 @@ Os ciclos permanecem abertos até a homologação prática. Esta lista não ates
 
 - [ ] Montar `/soro` e `/remedio` na Mula e testar sincronização remota.
 - [ ] Domínio, HTTPS, cabeçalhos e reescrita de rotas na hospedagem escolhida.
-- [ ] Responsável, frequência e alerta de falhas para cada atualização de dados.
+- [x] Workflow preparado para atualização diária 06:00 Cuiabá (10:00 UTC), com validação antes de registrar dados.
+- [ ] Confirmar workflow na branch padrão/main, primeira execução e permissões; somente então declarar atualização diária ativa.
+- [ ] Confirmar deploy após atualização de dados, responsável, alerta de falhas e rollback.
+- [ ] Verificar que clientes antigos/offline exibem a data efetiva da base e limites de atualização.
 - [ ] Revisar privacidade e registros técnicos do provedor.
 - [ ] Build Android assinado e distribuição. Exportação JS não é APK/AAB.
 - [ ] Prints e vídeo finais, com limites de cobertura declarados.
@@ -43,6 +51,10 @@ Os ciclos permanecem abertos até a homologação prática. Esta lista não ates
 npm ci
 python -m pip install -r scripts/requirements.txt
 python scripts/importar_farmacia.py
+python scripts/importar_rede.py --baixar
+python scripts/atualizar_campanhas.py
+python scripts/importar_calendario.py
+python scripts/validar_rede.py
 python scripts/validar_dados.py --exigir-dados
 python -m unittest discover -s tests -v
 npm run check
@@ -56,3 +68,9 @@ npm audit
 Web: `apps/web/dist`. Bundle Android: `apps/web/dist-android`. Preview: `npm run preview`, em `http://127.0.0.1:4173`.
 
 A hospedagem precisa servir `index.html` nas rotas do aplicativo e preservar arquivos estáticos. `_headers` e `_redirects` são gerados para provedores compatíveis; outros exigem configuração equivalente. Service worker requer HTTPS em produção. Mapas e portais externos exigem internet; ligações dependem do dispositivo.
+
+## Situação desta entrega
+
+Hospedagem e publicação estão em trabalho; configuração de workflow não comprova operação em produção. A matriz final de E2E e o deploy precisam ser concluídos e registrados pelo responsável da entrega. Este checklist não declara testes pendentes como aprovados.
+
+Antes de abrir o repositório, revisar dados, histórico e atribuições conforme [ECOSSISTEMA-MIT.md](ECOSSISTEMA-MIT.md). Nenhum projeto pesquisado ali foi automaticamente incorporado.

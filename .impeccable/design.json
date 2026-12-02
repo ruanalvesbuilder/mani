@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T23:05:36.561116+00:00",
+  "generatedAt": "2026-12-02T03:09:10.448462+00:00",
   "title": "Design System: Mani",
   "extensions": {
     "colorMeta": {
@@ -252,19 +252,41 @@
       }
     },
     "shadows": [],
-    "motion": [],
-    "breakpoints": [],
+    "motion": [
+      {
+        "name": "service-shortcut-press",
+        "value": "scale(0.97), 90ms",
+        "purpose": "AtalhoServico ao pressionar, apenas sem redução de movimento; fonte ui.tsx."
+      },
+      {
+        "name": "service-shortcut-release",
+        "value": "scale(1), 160ms",
+        "purpose": "AtalhoServico ao soltar, apenas sem redução de movimento; fonte ui.tsx."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "desktop-navigation",
+        "value": "1000px"
+      },
+      {
+        "name": "network-detail",
+        "value": "1100px"
+      }
+    ],
     "evidence": {
       "palette": "apps/web/src/context.tsx",
       "typeAndControls": "apps/web/src/ui.tsx",
       "fonts": "apps/web/App.tsx",
-      "navigation": "apps/web/src/Navigation.tsx",
+      "navigation": "apps/web/src/Navigation.tsx: 1000px desktop; apps/web/src/RedeScreens.tsx: 1100px lista/detalhe",
       "brand": "apps/web/src/Brand.tsx",
       "mascot": "apps/web/src/Mascote.web.tsx",
       "authority": "PRODUCT.md: Brand Commitments",
       "tonalRampStatus": "Rampas sintetizadas em OKLCH para inspeção do painel; não são tokens implementados.",
-      "motionBehavior": "Mascote: loop silencioso, pausa fora da área visível e poster em movimento reduzido ou erro. Loader: estático em movimento reduzido ou fora da web. Não há duração/easing compartilhado extraível.",
-      "previewStates": "Hover sem alteração e foco nativo nos snippets não estabelecem estados customizados no app."
+      "motionBehavior": "Mascote: loop silencioso, pausa fora da área visível e poster em movimento reduzido ou erro. Loader: estático em movimento reduzido ou fora da web. AtalhoServico: escala 0.97 com 90ms de entrada e 160ms de retorno, respeitando redução de movimento; fonte ui.tsx.",
+      "previewStates": "Hover sem alteração e foco nativo nos snippets não estabelecem estados customizados no app.",
+      "guide": "apps/web/src/GuiaScreens.tsx: tela própria, sem overlay de chat; respostas locais de sessão",
+      "navigationSymbol": "Navigation.tsx: SimboloMani usa marca/fundo-claro|fundo-escuro/simbolo.png. Centro: símbolo fundo-escuro 36px em círculo ameixa fixo 54px nos dois temas. Lateral: versão conforme tema. Silhueta da mascote rejeitada para navegação."
     }
   },
   "components": [
@@ -303,9 +325,9 @@
     {
       "name": "Navegação global",
       "kind": "nav",
-      "description": "Cinco posições e busca central; preview textual dos estados sem dependência Ionicons. Fonte: Navigation.tsx, BarraInferior.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"Principal\"><button class=\"ds-tab\" aria-current=\"page\">Início</button><button class=\"ds-tab\">Locais</button><button class=\"ds-tab\"><span class=\"ds-search\">Buscar</span></button><button class=\"ds-tab\">Salvos</button><button class=\"ds-tab\">Perfil</button></nav>",
-      "css": ".ds-nav{display:flex;max-width:920px;background:#FFFCF6;border-top:1px solid #DBD1C6;padding:8px 0}.ds-tab{flex:1;min-height:58px;border:0;border-radius:12px;background:transparent;color:#665970;font:12px Rubik,sans-serif}.ds-tab[aria-current]{background:#E6EBDD;color:#34283F;font-weight:700}.ds-search{display:inline-flex;min-width:52px;min-height:36px;border-radius:16px;background:#34283F;color:#FAF5EA;align-items:center;justify-content:center}.ds-tab:hover{cursor:pointer}.ds-tab:focus-visible{outline:auto}.ds-tab:active{opacity:.7}"
+      "description": "Barra mobile Início/Locais/Mani/Buscar/Perfil; Salvos em Perfil. Preview textual sem substituir a símbolo oficial de mandioca no app. Fonte: Navigation.tsx.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Principal\"><button class=\"ds-tab\" aria-current=\"page\">Início</button><button class=\"ds-tab\">Locais</button><button class=\"ds-tab\"><span class=\"ds-search\">Mani</span></button><button class=\"ds-tab\">Buscar</button><button class=\"ds-tab\">Perfil</button></nav>",
+      "css": ".ds-nav{display:flex;max-width:920px;background:#FFFCF6;border-top:1px solid #DBD1C6;padding:8px 0}.ds-tab{flex:1;min-height:58px;border:0;border-radius:12px;background:transparent;color:#665970;font:12px Rubik,sans-serif}.ds-tab[aria-current]{background:#E6EBDD;color:#34283F;font-weight:700}.ds-search{display:inline-flex;width:54px;height:54px;border-radius:27px;background:#34283F;color:#FAF5EA;align-items:center;justify-content:center}.ds-tab:hover{cursor:pointer}.ds-tab:focus-visible{outline:auto}.ds-tab:active{opacity:.7}"
     },
     {
       "name": "Recipiente de estado vazio",
@@ -314,16 +336,30 @@
       "description": "Vazio de ui.tsx; informação sem elevação.",
       "html": "<section class=\"ds-empty\"><h2 class=\"ds-empty-title\">Nenhum resultado</h2><p class=\"ds-empty-text\">Tente outro nome para consultar a base.</p></section>",
       "css": ".ds-empty{background:#FFFCF6;color:#34283F;border-radius:16px;padding:24px;display:grid;gap:12px;font-family:Rubik,sans-serif}.ds-empty-title{margin:0;font-size:23px;line-height:30px;font-weight:700}.ds-empty-text{margin:0;font-size:17px;line-height:26px;color:#665970}"
+    },
+    {
+      "name": "Filtro de tipo",
+      "kind": "chip",
+      "description": "Cápsulas de EscolherTipo em RedeScreens.tsx.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"true\">UBS</button> <button class=\"ds-chip\" aria-pressed=\"false\">Hospitais</button>",
+      "css": ".ds-chip{background:#E6EBDD;color:#34283F;min-height:48px;padding:12px 16px;border:0;border-radius:24px;font:700 16px/23px Rubik,sans-serif}.ds-chip[aria-pressed=\"true\"]{background:#34283F;color:#FAF5EA}.ds-chip:hover{cursor:pointer}.ds-chip:focus-visible{outline:auto}"
+    },
+    {
+      "name": "Menu lateral desktop",
+      "kind": "nav",
+      "description": "Estrutura de MenuLateral em Navigation.tsx; preview textual preserva ausência de dependência de ícones.",
+      "html": "<nav class=\"ds-sidebar\" aria-label=\"Menu lateral\"><strong>Mani</strong><span>Cuidado que cria raízes.</span><button aria-current=\"page\">Início</button><button>Locais</button><button>Fale com a Mani</button><button>Buscar</button><button>Vacinação</button><button>Contatos</button><button>Perfil</button></nav>",
+      "css": ".ds-sidebar{width:232px;padding:20px;display:grid;gap:8px;background:#FFFCF6;color:#34283F;border-right:1px solid #DBD1C6;font:16px Rubik,sans-serif}.ds-sidebar span{font-size:13px;color:#665970}.ds-sidebar button{min-height:52px;padding:14px;border:0;border-radius:14px;background:transparent;color:#34283F;text-align:left;font:16px Rubik,sans-serif}.ds-sidebar button[aria-current],.ds-sidebar button:active{background:#E6EBDD}.ds-sidebar button:hover{cursor:pointer}.ds-sidebar button:focus-visible{outline:auto}"
     }
   ],
   "narrative": {
     "northStar": "Colheita",
-    "overview": "O kit Colheita aprovado pelo mantenedor dá à Mani uma presença brasileira e acolhedora: papel quente, ameixa, Rubik e o mascote original. A interface usa essa identidade em controles simples e sinalização legível para consulta no celular e no navegador. Fonte: `PRODUCT.md`, Brand Commitments; `apps/web/App.tsx`, OWN-WORLD e carregamento de fontes; `apps/web/src/Brand.tsx`.\n\nA marca é autoridade do usuário. O registro descreve a implementação atual; o comentário FIRST VIEWPORT ainda diz “marca provisória”, mas a implementação já usa os arquivos oficiais. A composição de uma primeira tela e o seed bba2d1d2 não são regras para todas as superfícies. Fontes: contrato em `apps/web/App.tsx` e `apps/web/src/Brand.tsx`.",
+    "overview": "O kit Colheita aprovado pelo mantenedor dá à Mani uma presença brasileira e acolhedora: papel quente, ameixa, Rubik e o mascote original. A interface usa essa identidade em controles simples e sinalização legível para consulta no celular e no navegador. Fonte: `PRODUCT.md`, Brand Commitments; `apps/web/App.tsx`, OWN-WORLD e carregamento de fontes; `apps/web/src/Brand.tsx`.\n\nA marca é autoridade do usuário. O registro descreve a implementação atual e usa os arquivos oficiais fornecidos pelo mantenedor. A composição de uma primeira tela e o seed bba2d1d2 não são regras para todas as superfícies. Fontes: contrato em `apps/web/App.tsx` e `apps/web/src/Brand.tsx`.",
     "keyCharacteristics": [
       "Papel e ameixa na interface clara; papéis semânticos próprios no escuro.",
       "Rubik local, hierarquia curta e texto de leitura amplo.",
       "Controles arredondados e profundidade por tons e divisórias.",
-      "Cinco abas persistentes e movimento com alternativa estática."
+      "Navegação lateral no desktop, cinco abas mobile e movimento com alternativa estática."
     ],
     "rules": [
       {
@@ -333,7 +369,7 @@
       },
       {
         "name": "Cinco Abas",
-        "body": "Preservar Início, Locais, Buscar, Salvos e Perfil, nessa ordem, com Buscar no centro; a barra permanece também nas fichas. Fonte: `Navigation.tsx`, barra fora do Stack, e solicitação do usuário registrada no contrato FORM de `App.tsx`.",
+        "body": "Preservar Início, Locais, Mani, Buscar e Perfil no celular, com o símbolo oficial de mandioca central; Salvos pertence a Perfil. Na web a partir de 1000px, usar a lateral. A navegação permanece nas fichas. Fonte: `Navigation.tsx`, `screens.tsx` e decisão atual do mantenedor registrada em `PRODUCT.md`.",
         "section": "layout"
       },
       {
@@ -344,13 +380,14 @@
     ],
     "dos": [
       "Do usar os pares semânticos completos de cada tema. Fonte: `context.tsx`.",
-      "Do manter cinco abas e a busca central acessíveis também nas fichas. Fonte: `Navigation.tsx` e contrato FORM.",
-      "Do preservar proporção dos assets oficiais e alternativa estática para movimento. Fontes: `Brand.tsx`, `Mascote.web.tsx`."
+      "Do manter Mani central e Salvos em Perfil no celular, com lateral equivalente no desktop. Fonte: `Navigation.tsx` e `PRODUCT.md`.",
+      "Do preservar proporção dos assets oficiais e alternativa estática para movimento. A assinatura textual proposta “Cuidado que cria raízes.” já é aplicada por `AssinaturaMarca`; mantê-la identificada como proposta enquanto estiver em avaliação. Fontes: `Brand.tsx`, `Mascote.web.tsx` e `PRODUCT.md`."
     ],
     "donts": [
       "Don't substituir os assets Colheita por uma identidade provisória. Fonte: `PRODUCT.md`, Brand Commitments, e `Brand.tsx`.",
       "Don't promover medidas isoladas do logo, mascote ou mensagem flutuante a uma escala global. Fonte: propriedades locais em `Brand.tsx`, `Mascote.web.tsx` e `Navigation.tsx`.",
-      "Don't tratar estados de hover, foco ou erro ausentes como padrões já implementados. Fonte: `ui.tsx`."
+      "Don't tratar estados de hover, foco ou erro ausentes como padrões já implementados. Fonte: `ui.tsx`.",
+      "Don't converter o guia em chat flutuante ou sobrepor o acesso à navegação. Fonte: `GuiaScreens.tsx` e decisão do mantenedor em `PRODUCT.md`."
     ]
   }
 }

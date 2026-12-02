@@ -1,52 +1,46 @@
 # Navegação da Mani
 
-Decisão de 01/12/2026, adaptada ao prompt do mantenedor sobre a Lei de Jakob. Base única Expo + React Native + TypeScript, com React Navigation.
+Decisão atual do mantenedor: navegação adaptada ao contexto, na mesma base Expo + React Native + TypeScript. O guia ocupa uma tela própria; não há chat de assistência sobreposto ao conteúdo.
 
-| Ordem | Aba | Ícone Ionicons | Conteúdo |
-| --- | --- | --- | --- |
-| 1 | Início | `home-outline` / `home` | Necessidades principais, Farmácia Popular, entrada de Soro, região e emergência |
-| 2 | Locais | `location-outline` / `location` | Unidades cadastradas, município e localização opcional |
-| 3 | Buscar | `search` com destaque | Busca de medicamentos; centro reservado à ação principal de consulta |
-| 4 | Salvos | `bookmark-outline` / `bookmark` | Unidades públicas salvas no próprio dispositivo |
-| 5 | Perfil | `person-outline` / `person` | Região, fontes, privacidade, aparência do sistema e sobre o projeto; sem conta obrigatória |
+## Celular e web abaixo de 1000px
 
-## Adaptação da ação central
+| Ordem | Aba | Conteúdo |
+| --- | --- | --- |
+| 1 | Início | Necessidades, Farmácia Popular, Soro, vacinação/campanhas e emergência |
+| 2 | Locais | Rede CNES/SUS das 27 UFs, farmácias e filtros por UF, município, tipo, nome/bairro |
+| 3 | Mani | Símbolo oficial de mandioca central; guia automático local de serviços |
+| 4 | Buscar | Princípio ativo, apresentação, documentos e caminho para farmácias participantes |
+| 5 | Perfil | Salvos, região, fontes, privacidade, contatos, vacinação/campanhas e sobre |
 
-A v1 não cria posts ou registros de saúde. Por isso, o centro usa uma lupa e o rótulo Buscar, e não um “+” que levaria a uma função inexistente. Uma futura contribuição de dados deve ser uma tarefa explícita e moderada, não uma publicação automática.
+Salvos permanece disponível em Perfil e preserva o armazenamento local. Não exige conta. As cinco abas persistem nas fichas, com retorno pelo cabeçalho.
+
+## Web a partir de 1000px
+
+Menu lateral de 232px substitui o rodapé, com marca/assinatura, Início, Locais, Fale com a Mani e Buscar; acessos secundários, SAMU e Perfil ficam no mesmo menu. A coluna principal cresce com limite de conteúdo de 1160px. Em telas de rede a partir de 1100px, lista e detalhe/mapa aparecem lado a lado; abaixo disso, tocar um resultado abre sua ficha. A lista mostra até 30 resultados, pedindo refinamento de filtros quando necessário.
+
+## Guia Mani
+
+`GuiaScreens.tsx` e `guia-domain.ts` implementam respostas determinísticas locais a palavras e cidades reconhecidas. Não há LLM, diagnóstico, prescrição ou avaliação clínica. A conversa vive apenas na sessão, com até 20 trocas em memória e ação para limpar. Não enviar CPF, receita ou dados pessoais. Situações reconhecidas como urgentes priorizam ligação ao 192 e busca de pronto atendimento, sem mandar aguardar a conversa. Soro continua rotulado como piloto MT.
+
+O campo de mensagem fica no fluxo da própria tela, junto à área de conversa; o símbolo central abre essa tela, sem overlay flutuante. Mensagens transitórias de operação são avisos do aplicativo e não um segundo chat.
 
 ## Telas secundárias
 
-- Ficha da unidade: dentro de Locais, Soro ou Salvos, com voltar no topo.
-- Ficha do medicamento e documentos: dentro da busca.
-- Soro e primeiros cuidados: entrada clara no Início; 192 permanece visível dentro do módulo e na ficha.
-- Fontes, privacidade e sobre/roadmap: dentro de Perfil, sem ocupar outras abas.
-- Vacinação e doações: links oficiais na página Sobre; módulos completos ainda não estão implementados.
+- Rede e Farmácias: UF, município, filtros, fonte/data, ficha, telefone quando informado e rota externa. A falta de coordenadas leva ao endereço; não cria um ponto fictício.
+- Soro e ficha de referência: oito unidades MT, prioridade de 192 e limite explícito de cobertura/estoque.
+- Vacinação: notícias oficiais com trechos expansíveis, fonte e unidades de imunização/UBS; não confirma doses ou agenda local.
+- Campanhas (`/campanhas`): mês atual selecionado automaticamente; seletor de 12 meses e retorno ao mês atual. Seleção de conscientização importada da PortosRio, com link ao calendário do Ministério da Saúde; não é agenda municipal nem lista completa de campanhas brasileiras.
+- Contatos: 192, 190, 193, 199, 180, 100, 136 e 0800 722 6001 por `tel:`. Nenhum SMS, despacho ou solicitação de emergência é enviado pela Mani.
+- Fontes, privacidade, sobre e salvos: reunidos em Perfil.
 
-## Pontos inesperados corrigidos
+## Localização e atualização
 
-Não havia interface anterior publicada para auditar. A proposta inicial desta sessão foi ajustada:
+Pedido automático uma vez por sessão; a posição é efêmera e não vai ao backend. Negativa/falha mantém a busca manual. A rede nacional sugere município/UF pela proximidade e aceita troca manual. Distância cadastral em linha reta não equivale a rota. Soro mostra as oito referências ordenadas, sem filtro padrão de 50km; quando nenhuma está até essa distância, avisa e oferece pronto atendimento local. Esse aviso não descreve toda a rede nacional.
 
-| Proposta ou risco | Correção aplicada | Motivo |
-| --- | --- | --- |
-| Sobre como última aba | Perfil como última aba; Sobre fica dentro dela | Respeita o padrão solicitado e agrupa preferências |
-| Busca como segunda aba, sem destaque | Buscar no centro | Prioriza a principal tarefa da Mani |
-| Botão “+” sem criação no produto | Lupa central e rótulo Buscar | O símbolo comunica a função real |
-| Perfil sugerindo cadastro obrigatório | Texto explícito de acesso sem conta | Saúde pública pode ser consultada sem identificação |
-| Localização como condição para continuar | Campo de município sempre disponível | Permissão negada não bloqueia a consulta |
-| Lista de referência sugerindo estoque | Aviso e fonte na lista e na ficha | Cadastro oficial não é confirmação de disponibilidade |
-| Atualizar sugerindo sincronização inexistente | Mensagem explica releitura da base instalada | Atualização remota depende da Mula |
+Atualizar relê salvos e invalida pacotes em memória. A web tenta a versão em `/dados/rede/{UF}.json`, com fallback para o pacote incluído/cache; o nativo lê o asset empacotado. Isso não equivale à sincronização versionada pela Mula, ainda pendente. A publicação diária depende de workflow na branch padrão e implantação confirmados.
 
-## Gestos e comportamento
+## Gestos e acessibilidade
 
-- As cinco abas ficam fixas no rodapé das telas principais, com ícone, rótulo, estado ativo e área segura. Nas fichas, a barra também permanece visível, com a pilha de navegação e o botão de voltar no topo.
-- O retorno pela borda é nativo no iOS. No Android, a navegação participa do botão/gesto Voltar do sistema; depende das configurações de gestos do aparelho. No navegador, um gesto a partir dos primeiros 24 px da borda esquerda volta à tela anterior.
-- O botão Voltar e o histórico do navegador continuam disponíveis; nenhum gesto é o único caminho.
-- `RefreshControl` atende as listas no Android/iOS. Na web, a disponibilidade do gesto depende do navegador; Perfil → Fontes também oferece Conferir base instalada.
-- A atualização atual relê preferências e informa a versão instalada. Não há promessa de estoque ou sincronização remota.
-- Os controles têm alvos de pelo menos 48 pontos e texto que acompanha a fonte do sistema.
+O retorno nativo e o botão Voltar continuam disponíveis. Na web, gesto da borda esquerda pode voltar; nunca é o único caminho. Abas têm rótulo e seleção acessíveis; campos têm rótulos visíveis. Teclado, foco, texto ampliado, leitor de tela, áreas seguras e gestos precisam de homologação no Android físico simples. Não declarar acessibilidade completa com base apenas no código.
 
-Implementação: `apps/web/src/Navigation.tsx` (abas e pilha), `apps/web/src/ui.tsx` (listas e atualização) e `apps/web/src/screens.tsx` (fluxos). Gestos nativos e área segura ainda precisam de homologação em aparelho físico.
-
-## Atualização de localização
-
-Pedido automático ao entrar em Início, Locais ou Soro, uma vez por sessão. Em Locais, permissão concedida mostra primeiro os resultados até 50 km; troca de cidade e atualização de posição são alternativas abaixo da lista. Com negativa/falha, a busca manual fica em destaque. A posição é efêmera. O pedido repetido só ocorre por ação explícita. Resultado vazio por raio não sugere ausência de atendimento.
+Implementação: `Navigation.tsx`, `RedeScreens.tsx`, `GuiaScreens.tsx`, `CalendarioScreen.tsx`, `ui.tsx` e `screens.tsx` em `apps/web/src`.

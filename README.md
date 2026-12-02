@@ -8,14 +8,19 @@ Aplicativo gratuito e independente de utilidade pública: encontrar serviços de
 
 Uma base **Expo (React Native) + TypeScript** para navegador, Android e iOS. Backend na **Mula sem Cabeça** (projeto 06); datasets preparados e validados em Python. O Android já tem bundle exportável, mas ainda não tem APK/AAB assinado nem homologação em aparelho físico.
 
-Navegação familiar com cinco abas: **Início · Locais · Buscar · Salvos · Perfil**. Buscar ocupa o centro por ser a ação principal. A consulta não exige cadastro. Identidade Mani Colheita fornecida e aprovada pelo mantenedor: logo, mascote, Rubik e paleta ameixa/terracota/folha/papel.
+No celular, cinco abas: **Início · Locais · Mani · Buscar · Perfil**; Salvos fica em Perfil. Na web a partir de 1000px, um menu lateral substitui o rodapé. A Mani central abre um guia local de serviços, em tela própria, sem chat flutuante. A consulta não exige cadastro. Identidade Mani Colheita aprovada: logo, mascote, Rubik e paleta ameixa/terracota/folha/papel. A assinatura proposta, já aplicada na interface para avaliação, é **“Cuidado que cria raízes.”**
 
-## Versão 1 — Soro e Remédio
+## Entrega atual — rede nacional e guia de serviços
+
+O mantenedor ampliou explicitamente o escopo em 01/12/2026: além de Soro e Remédio, a Mani consulta a rede pública e farmácias nas **27 UFs**, oferece guia automático, vacinação e contatos. Os três ciclos continuam exigindo validação prática.
 
 | Módulo | Implementado | Limites atuais |
 | --- | --- | --- |
 | Soro | Localização automática, proximidade, filtro por acidente/município, ficha, telefone, rota e 192 fixo | Recorte de 8 unidades em 7 municípios de MT; coordenadas cadastrais CNES; estoque não confirmado; referências para lagarta pendentes |
-| Remédio | Busca tolerante, apresentação, fonte e documentos para retirada | 41 itens do elenco Farmácia Popular; sem marcas comerciais verificadas, RENAME ou base local de farmácias |
+| Remédio | Busca tolerante, apresentação, fonte, documentos e acesso às farmácias participantes | 41 itens do elenco Farmácia Popular; marcas Anvisa e RENAME pendentes |
+| Rede nacional | 27.538 farmácias PFPB e 51.629 unidades CNES/SUS; filtros por UF, município, tipo, nome/bairro e fichas com mapa/rota | 9.475 farmácias têm coordenadas cruzadas com CNES; as demais usam endereço. Cadastro não confirma disponibilidade |
+| Mani | Guia determinístico local com caminhos para serviços, medicamentos, vacinação e contatos | Sem LLM, diagnóstico ou tratamento; conversa apenas na sessão, sem envio para modelo externo |
+| Vacinação, campanhas e contatos | Notícias oficiais, unidades de imunização, 32 temas de conscientização nos 12 meses e números públicos por ligação | Notícia não confirma campanha local ou dose; ligação depende do dispositivo, sem despacho ou SMS |
 | Comum | Salvos locais, fontes, privacidade, claro/escuro e cache web | Sem sincronização remota; precisa homologar Android físico |
 
 Uma lista de referência **não confirma estoque, atendimento naquele momento ou horário de funcionamento**. Uma busca sem resultado **não significa ausência de cobertura pelo SUS**.
@@ -52,6 +57,10 @@ Abra `http://127.0.0.1:4173`. No celular físico, o servidor de desenvolvimento 
 ```sh
 npm run check
 python scripts/importar_farmacia.py
+python scripts/importar_rede.py --baixar
+python scripts/atualizar_campanhas.py
+python scripts/importar_calendario.py
+python scripts/validar_rede.py
 python scripts/validar_dados.py --exigir-dados
 python -m unittest discover -s tests -v
 npx playwright install chromium
@@ -65,7 +74,13 @@ A exportação Android é JavaScript + assets, não um instalador assinado. O bu
 
 Os catálogos públicos vêm junto com o pacote. Salvos usam SQLite no aplicativo nativo e armazenamento local na web. Não persistimos buscas, localização, receitas ou prontuários.
 
-A web exportada instala um service worker: o primeiro acesso e a conclusão do cache precisam de internet. Depois, a base pode reabrir offline. Mapas externos, PDFs e serviços oficiais continuam precisando de conexão. Atualizar relê os salvos e confere a base instalada; sincronização de novos datasets pela Mula ainda está pendente.
+A web exportada instala um service worker: o primeiro acesso e a conclusão do cache precisam de internet. Depois, a base pode reabrir offline. Os pacotes da rede são separados por UF; a consulta depende do carregamento do pacote disponível. Mapas externos, PDFs e portais continuam precisando de conexão. Atualizar relê os salvos e invalida a versão em memória para consultar novamente o pacote disponível. Sincronização versionada pela Mula e gestão de download offline regional ainda estão pendentes; não há promessa de atualização instantânea de um cliente desconectado.
+
+`scripts/atualizar_bases.py` baixa PFPB/CNES/IBGE, importa notícias de vacinação e valida os resultados; uma queda superior a 20% na contagem exige revisão. O workflow `.github/workflows/atualizar-bases.yml` está configurado para 10:00 UTC (**06:00 em Cuiabá**) e execução manual. A operação diária em produção depende de confirmar o arquivo na branch padrão/main e observar execução bem-sucedida; ainda não está atestada. Publicação da web também continua em trabalho.
+
+Campanhas seleciona o mês atual automaticamente, oferece os 12 meses e retorno ao atual. Os 32 temas são uma seleção importada da publicação PortosRio, com fonte e link ao calendário da Saúde; não representam todas as campanhas brasileiras, agenda municipal ou confirmação de atendimento.
+
+Contatos disponíveis: **192, 190, 193, 199, 180, 100, 136 e 0800 722 6001**, com descrição e fonte. Os botões usam `tel:`; a Mani não recebe emergências nem envia pedidos de atendimento.
 
 ## Estrutura
 
@@ -82,8 +97,8 @@ Todo resultado mostra fonte e data. O botão **192** tem prioridade no módulo S
 
 Carteira de vacinação, histórico e lista pessoal de transplantes permanecem no canal oficial; não coletamos senha gov.br. Integrações pessoais futuras dependem de autorização e arquitetura própria de proteção de dados.
 
-Veja [fontes e limites](docs/FONTES.md), [contrato de dados](docs/DADOS.md), [navegação](docs/NAVEGACAO.md) e [como contribuir](CONTRIBUTING.md). A licença MIT vale para o código; fontes externas mantêm suas condições de uso.
+Veja [fontes e limites](docs/FONTES.md), [contrato de dados](docs/DADOS.md), [navegação](docs/NAVEGACAO.md), [ecossistema de projetos e licenças](docs/ECOSSISTEMA-MIT.md) e [como contribuir](CONTRIBUTING.md). O estudo do ecossistema não significa incorporação de código de terceiros. A licença MIT vale para o código próprio; fontes e materiais externos mantêm suas condições de uso.
 
 ## Localização automática
 
-Ao entrar no Início, em Locais ou Soro, a Mani solicita localização uma vez por sessão. Com permissão, Locais mostra referências até 50 km ordenadas pela distância em linha reta. Fora da cobertura, informa a ausência e permite ver toda a base. Negar ou não conseguir localizar não bloqueia a busca por município. Coordenadas do usuário ficam só na memória; não são enviadas ao backend nem gravadas. As posições das unidades vêm do CNES, não de geocodificação aproximada de cidades.
+Ao entrar no Início, em Locais ou Soro, a Mani solicita localização uma vez por sessão. Na rede nacional, sugere município/UF e permite alteração manual; distâncias em linha reta aparecem apenas para registros com coordenadas cadastrais. A referência municipal não representa o ponto de uma farmácia. Soro mostra as oito referências MT ordenadas, sem filtro padrão de 50 km; se nenhuma estiver até essa distância, avisa e oferece pronto atendimento local. Negar ou não conseguir localizar não bloqueia a consulta por município. Coordenadas do usuário ficam só na memória, sem envio ao backend ou gravação.
