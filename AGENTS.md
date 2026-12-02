@@ -47,6 +47,7 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
   - [x] Checklist Antes de sair no elenco PFPB, por medicamento/fralda/absorvente, com fonte/data e representação específica; unificação com destino e teste prático pendentes
   - [x] Identidade Colheita, Rubik, ícone e mascote; animação web com fallback
   - [ ] Pacote regional e sincronização pela Mula
+  - [x] Gestão web por UF com tamanho/versão/data, verificação SHA-256, remoção e cache separado; gestão nativa/Mula e homologação prática pendentes
 - [ ] Ciclo 3 — lançamento
   - [x] Galeria real mobile/desktop, sprint de apresentação e perfil de prontidão VPS/Android/iOS documentados em 02/12/2026
   - [x] Roadmap de expansão e checklist de publicação
@@ -58,4 +59,4 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
 
 Visão confirmada: utilidade pública de saúde para população geral, navegador e celular. Novos módulos em docs/ROADMAP.md. Repositório permanece privado.
 
-Estado técnico da candidata: tipagem + 10 TS, 31 Python e 33 E2E aprovados; revisão visual ship; web e bundle Android exportados. Os três ciclos permanecem abertos para aparelho físico, revisão de saúde, acessibilidade, APK/AAB assinado, backend e integrações autorizadas. Consultar docs/VOZ-DA-MANI.md e docs/CANDIDATA.md. Inventário de 479 dependências e 38 avisos de fontes com hashes registrados; revisar lacunas de jimp-compact, structured-headers e tr46 antes de distribuição pública.
+Estado técnico da candidata: tipagem + 10 TS, 31 Python e 39 E2E aprovados; revisão visual ship; web e bundle Android exportados. Os três ciclos permanecem abertos para aparelho físico, revisão de saúde, acessibilidade, APK/AAB assinado, backend e integrações autorizadas. Consultar docs/VOZ-DA-MANI.md e docs/CANDIDATA.md. Inventário de 479 dependências e 38 avisos de fontes com hashes registrados; revisar lacunas de jimp-compact, structured-headers e tr46 antes de distribuição pública.

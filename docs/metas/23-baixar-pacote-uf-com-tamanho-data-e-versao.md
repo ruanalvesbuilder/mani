@@ -5,7 +5,7 @@ Registro de decisão; não declara funcionalidade nova entregue.
 - **Ideia original resumida:** Baixar pacote UF com tamanho, data e versão.
 - **Encaixe:** próxima entrega.
 - **Problema que resolve:** Pacote incluído não deixa claro o que está disponível sem rede.
-- **Estado atual real:** Parcial — próxima entrega. Existem 27 pacotes e metadados de tamanho/hash; faltam gestão explícita de download, versão, espaço, atualização, remoção e recuperação offline homologada. Mula e distribuição versionada continuam pendentes.
+- **Estado atual real:** Parcial — gestão explícita na web com tamanho/data/versão, download/atualização/remoção, hash e preservação de cópia anterior testados. Cache regional separado da interface. Falta homologação prática, variações de navegador/espaço e gestão nativa/Mula. Ver docs/PACOTES-OFFLINE.md.
 - **Prioridade:** Próxima entrega.
 - **Escopo aceito:** Gerenciar download por UF com tamanho, data, versão/hash, remoção e recuperação.
 - **Fica fora:** Prometer mapa offline ou sincronização Mula que não existe.

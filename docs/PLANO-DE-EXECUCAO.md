@@ -114,7 +114,7 @@ Um ciclo só fecha depois de seu teste prático registrado, com versão, cenári
 | 20 | 6 | Parcial: 32 temas | E | Fonte/data/limites mantidos ao compartilhar |
 | 21 | 6 | Parcial: canais oficiais | E | Fonte e território revistos, sem garantia de elegibilidade |
 | 22 | 6 | Roadmap | E | Definições simples revisadas sem mudar significado técnico |
-| 23 | 2 | Parcial: pacotes/hash | B | Conteúdo offline prometido testado, versão/tamanho e recuperação claros |
+| 23 | 2 | Parcial: gestão web por UF e recuperação testadas | B | Homologação prática e gestão nativa; cache, versão/tamanho e remoção explícitos |
 | 24 | 2 | Parcial: cache/exportação | B | Instalação se oferecida, reabertura e atualização testadas |
 | 25 | 1 | Parcial: fonte/data | B | Selo com critério, evidência e distinção entre origem e verificação |
 | 26 | 1 | Parcial: hashes/commits | B | Versão efetiva, data e limite GitHub/snapshot transparentes |
