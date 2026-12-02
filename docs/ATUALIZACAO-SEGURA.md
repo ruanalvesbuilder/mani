@@ -25,3 +25,7 @@ Na tela Fontes e atualização, a pessoa consulta o momento em UTC, o resumo da 
 Foram simulados: falha de fonte, perda de cobertura acima do limite, erro de validação no fim da sequência, histórico corrompido, reordenação sem mudança cadastral e retenção de 30 registros. A atualização real de 02/12/2026 terminou validada e sem mudanças cadastrais em relação à base anterior usada no teste. Nenhum histórico anterior foi inventado ou reconstruído a partir de suposições.
 
 Rodar: `python -m unittest discover -s tests -v`. O teste de navegador de transparência verifica contagens, fuso, expansão e leitura do histórico. A conferência de campo, as condições de redistribuição e a revisão profissional continuam pendentes no plano; esta etapa não encerra Base por si só.
+# Conferência independente de origem
+
+O atualizador agora inclui [amostragem documental nacional](AMOSTRA-NACIONAL.md), identificação dos arquivos de origem por hash e downloads com substituição somente após conclusão. O relatório entra na recuperação de saídas e no commit validado; diferenças de endereço entre PFPB e CNES permanecem sinalizadas, sem confirmação de campo.
+

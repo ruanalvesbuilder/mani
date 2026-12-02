@@ -31,6 +31,7 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
   - [x] Recuperação das saídas em falhas do atualizador e histórico agregado de diferenças; testes de perda de cobertura e falha tardia
   - [x] Coordenadas cadastrais das 8 unidades cruzadas com o CNES
   - [x] Rede nacional nas 27 UFs; contagens e hashes vigentes em data/rede-metadata.json
+  - [x] Amostra documental independente em 27 UFs, hashes dos arquivos de origem e relatório recuperável em caso de falha; não equivale a validação de campo
   - [ ] Conferência integral de MT, amostras nacionais, validação de campo, Anvisa e RENAME
   - [ ] Revisão de fontes/licenças e teste prático dos dados
 - [ ] Ciclo 2 — produto (telas antecipadas por autorização do usuário em 01/12/2026)
