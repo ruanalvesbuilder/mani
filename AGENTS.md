@@ -44,6 +44,7 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
   - [ ] Homologação em Android físico simples e acessibilidade
   - [x] Hierarquia acessível de títulos e fluxo busca/ficha somente por teclado testado na web mobile e desktop; homologação assistiva completa pendente
   - [x] Compartilhamento explícito de fichas da rede nacional com fonte/data, rota e alternativa textual; envio entre aparelhos e fichas soro/medicamento pendentes
+  - [x] Checklist Antes de sair no elenco PFPB, por medicamento/fralda/absorvente, com fonte/data e representação específica; unificação com destino e teste prático pendentes
   - [x] Identidade Colheita, Rubik, ícone e mascote; animação web com fallback
   - [ ] Pacote regional e sincronização pela Mula
 - [ ] Ciclo 3 — lançamento

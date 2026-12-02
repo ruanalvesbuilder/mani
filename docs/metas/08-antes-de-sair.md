@@ -5,7 +5,7 @@ Registro de decisão; não declara funcionalidade nova entregue.
 - **Ideia original resumida:** “Antes de sair”.
 - **Encaixe:** próxima entrega.
 - **Problema que resolve:** Ir à unidade sem documento ou sem confirmar atendimento desperdiça deslocamento.
-- **Estado atual real:** Parcial — próxima entrega. Fichas já reúnem endereço, telefone, fonte e alguns documentos. Consolidar checklist por serviço com regras oficiais e aviso para confirmar atendimento, sem atrasar urgência.
+- **Estado atual real:** Parcial — checklist interativo nas fichas do elenco Farmácia Popular, separado para medicamentos, fraldas e absorventes. Documentos e representação conferidos documentalmente na fonte em 02/12/2026; marcação só na sessão. Endereço/contato continuam na ficha da farmácia escolhida. Falta unificar medicamento e destino, ampliar os demais serviços e homologar com pessoas reais.
 - **Prioridade:** Próxima entrega.
 - **Escopo aceito:** Checklist por serviço reunindo documentos, endereço, contato e fonte.
 - **Fica fora:** Checklist que adie emergência ou generalize regra de retirada.

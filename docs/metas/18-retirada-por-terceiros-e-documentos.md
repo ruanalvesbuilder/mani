@@ -5,7 +5,7 @@ Registro de decisão; não declara funcionalidade nova entregue.
 - **Ideia original resumida:** Retirada por terceiros e documentos.
 - **Encaixe:** núcleo principal.
 - **Problema que resolve:** Retirada por terceiros tem exigências que variam por programa e situação.
-- **Estado atual real:** Parcial. Documentos básicos estão nas fichas; representação e exceções exigem fonte oficial atual por programa. Revisar antes de entregar checklist de terceiros.
+- **Estado atual real:** Parcial. As fichas de medicamentos/fraldas do PFPB mostram orientação expansível para representante de paciente acamado ou impossibilitado, com fonte e data de 02/12/2026. Não é aplicada automaticamente aos absorventes. Falta revisão humana e homologação prática, além de regras dos outros programas.
 - **Prioridade:** Núcleo contínuo.
 - **Escopo aceito:** Documentos e regras de representação identificados por serviço.
 - **Fica fora:** Afirmar que qualquer acompanhante pode retirar medicamento.

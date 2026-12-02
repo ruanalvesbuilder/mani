@@ -99,7 +99,7 @@ Um ciclo só fecha depois de seu teste prático registrado, com versão, cenári
 | 5 | 5 | Parcial: guia existente | B | Encaminhamento sem diagnóstico, urgência e fallback seguros |
 | 6 | 4 | Parcial: texto da ficha nacional | E | Compartilhamento explícito de ficha pública sem dados pessoais; homologar entre aparelhos e ampliar tipos |
 | 7 | 4 | Roadmap | E | URL estável, impressão legível e QR testado |
-| 8 | 4 | Parcial: dados dispersos | B | Checklist exposto fiel às regras do serviço e sem atrasar urgência |
+| 8 | 4 | Parcial: checklist PFPB por item | B | Checklist fiel às regras; unificar destino e homologar; sem atrasar urgência |
 | 9 | 3 | Roadmap | E | Iniciar/parar leitura e compatibilidade com leitor de tela |
 | 10 | 3 | Parcial: temas/texto | B | Leitura, foco e reflow homologados; controles adicionais podem evoluir |
 | 11 | 6 | Roadmap | E | Sem coleta desnecessária e regras de representação conferidas |
@@ -109,7 +109,7 @@ Um ciclo só fecha depois de seu teste prático registrado, com versão, cenári
 | 15 | 5 | Roadmap | E | Tela simples validada sem triagem ou atraso de atendimento |
 | 16 | 6 | Roadmap | P | Escopo revisado, texto efêmero e nenhuma inferência de prescrição |
 | 17 | 6 | Parcial: elenco/regras | B | Gratuidade e requisitos atuais conferidos, sem desconto presumido |
-| 18 | 6 | Parcial: documentos | B | Regra oficial de terceiros para o programa exibido |
+| 18 | 6 | Parcial: representação PFPB conferida documentalmente | B | Revisão humana e teste prático das regras e exceções do programa exibido |
 | 19 | 6 | Roadmap | P | Calendário oficial vigente e revisão profissional por público |
 | 20 | 6 | Parcial: 32 temas | E | Fonte/data/limites mantidos ao compartilhar |
 | 21 | 6 | Parcial: canais oficiais | E | Fonte e território revistos, sem garantia de elegibilidade |
