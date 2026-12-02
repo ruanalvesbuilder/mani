@@ -14,7 +14,7 @@ export function Texto({ children, tipo = 'body', cor }: React.PropsWithChildren<
 export function Botao({ titulo, onPress, icone, tonal = false, perigo = false, disabled = false, expandido }: { titulo: string; onPress: () => void; icone?: IconeNome; tonal?: boolean; perigo?: boolean; disabled?: boolean; expandido?:boolean }) {
   const { cores,escuro } = useMani(); const fundo = perigo ? cores.perigo : tonal ? cores.suave : cores.primario;
   const cor = tonal ? cores.texto : perigo ? cores.superficie : cores.branco;
-  return <Pressable accessibilityRole="button" accessibilityLabel={titulo} accessibilityState={{ disabled,expanded:expandido }} disabled={disabled} onPress={onPress} style={({ pressed }) => [s.botao, !disabled&&!tonal&&relevo(escuro), { backgroundColor: fundo, opacity: disabled ? .5 : pressed ? .85 : 1,transform:[{translateY:pressed?1:0}] }]}>
+  return <Pressable accessibilityRole="button" accessibilityLabel={titulo} accessibilityState={{ disabled,expanded:expandido }} aria-expanded={expandido} disabled={disabled} onPress={onPress} style={({ pressed }) => [s.botao, !disabled&&!tonal&&relevo(escuro), { backgroundColor: fundo, opacity: disabled ? .5 : pressed ? .85 : 1,transform:[{translateY:pressed?1:0}] }]}>
     {icone && <Icone nome={icone} cor={cor} tamanho={20} />}<Texto tipo="label" cor={cor}>{titulo}</Texto>
   </Pressable>;
 }
