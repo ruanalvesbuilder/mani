@@ -30,7 +30,7 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
   - [x] Validador, busca tolerante e adaptador API testados
   - [x] Recuperação das saídas em falhas do atualizador e histórico agregado de diferenças; testes de perda de cobertura e falha tardia
   - [x] Coordenadas cadastrais das 8 unidades cruzadas com o CNES
-  - [x] Rede nacional: 27.538 farmácias, 51.629 unidades CNES/SUS, 27 UFs e 9.475 farmácias com coordenadas
+  - [x] Rede nacional nas 27 UFs; contagens e hashes vigentes em data/rede-metadata.json
   - [ ] Conferência integral de MT, amostras nacionais, validação de campo, Anvisa e RENAME
   - [ ] Revisão de fontes/licenças e teste prático dos dados
 - [ ] Ciclo 2 — produto (telas antecipadas por autorização do usuário em 01/12/2026)
@@ -52,4 +52,4 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
 
 Visão confirmada: utilidade pública de saúde para população geral, navegador e celular. Novos módulos em docs/ROADMAP.md. Repositório permanece privado.
 
-Estado técnico da candidata: tipagem + 8 TS, 14 Python e 22 E2E aprovados; revisão visual ship; web e bundle Android exportados. Os três ciclos permanecem abertos para aparelho físico, revisão de saúde, acessibilidade, APK/AAB assinado, backend e integrações autorizadas. Consultar docs/VOZ-DA-MANI.md e docs/CANDIDATA.md. Inventário de 479 dependências e 38 avisos de fontes com hashes registrados; revisar lacunas de jimp-compact, structured-headers e tr46 antes de distribuição pública.
+Estado técnico da candidata: tipagem + 9 TS, 21 Python e 25 E2E aprovados; revisão visual ship; web e bundle Android exportados. Os três ciclos permanecem abertos para aparelho físico, revisão de saúde, acessibilidade, APK/AAB assinado, backend e integrações autorizadas. Consultar docs/VOZ-DA-MANI.md e docs/CANDIDATA.md. Inventário de 479 dependências e 38 avisos de fontes com hashes registrados; revisar lacunas de jimp-compact, structured-headers e tr46 antes de distribuição pública.

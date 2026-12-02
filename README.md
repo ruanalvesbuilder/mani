@@ -107,7 +107,7 @@ Ao entrar no Início, em Locais ou Soro, a Mani solicita localização uma vez p
 
 ## Candidata técnica e voz da Mani
 
-A [situação da candidata](docs/CANDIDATA.md) separa validação técnica de lançamento público: TypeScript, 8 testes TS, 14 Python e 22 E2E aprovados; exportação web e bundle Android gerados. Revisão visual independente: ship após três correções. Android físico, revisão profissional de saúde, acessibilidade e APK/AAB assinado continuam pendentes. A primeira CI de push/PR main passou, assim como a primeira execução do atualizador diário.
+A [situação da candidata](docs/CANDIDATA.md) separa validação técnica de lançamento público: TypeScript, 9 testes TS, 21 Python e 25 E2E aprovados; exportação web e bundle Android gerados. [Evidências por revisão](docs/ENTREGA-2026-12-02.md), incluindo a revisão visual independente e o novo histórico das bases. Android físico, revisão profissional de saúde, acessibilidade e APK/AAB assinado continuam pendentes. A CI de push/PR main e o atualizador diário foram verificados no GitHub.
 
 A [voz e história da Mani](docs/VOZ-DA-MANI.md) orientam a personagem acolhedora, direta e adulta. A origem da mandioca é apresentada como lenda, com referência Fiocruz; o guia local responde também a saudações e à história, sem autoridade clínica.
 
