@@ -1,6 +1,45 @@
 import { expect, test } from '@playwright/test';
 import redeMetadata from '../../data/rede-metadata.json';
 import { readFileSync } from 'node:fs';
+import type { Route } from '@playwright/test';
+
+test('ficha mantém endereço e contato quando o mapa fica offline',async({page,context},info)=>{
+ const local=JSON.parse(readFileSync('data/rede/MT.mani','utf-8')).farmacias.find((f:{telefone:string|null})=>f.telefone);
+ await page.goto(`/local/MT/${local.id}`,{waitUntil:'domcontentloaded'});
+ await expect(page.getByRole('heading',{level:1,name:local.nome,exact:true})).toBeVisible();
+ await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
+ await context.setOffline(true);
+ await expect(page.getByText('O navegador informa falta de conexão.',{exact:false})).toBeVisible();
+ await expect(page.locator('iframe')).toHaveCount(0);
+ await expect(page.getByText(local.endereco,{exact:false}).first()).toBeVisible();
+ await expect(page.getByRole('button',{name:`Ligar: ${local.telefone}`,exact:true})).toBeEnabled();
+ await page.reload();
+ await expect(page.getByText('O navegador informa falta de conexão.',{exact:false})).toBeVisible();
+ await page.screenshot({path:`artifacts/mapa-offline-${info.project.name}.png`,fullPage:true});
+ await context.setOffline(false);
+ await expect(page.locator('iframe')).toHaveCount(1);
+});
+
+test('mapa lento pode ser recarregado sem afirmar sucesso do provedor',async({page})=>{
+ await page.clock.install();
+ const pedidos:Route[]=[];
+ await page.route(/https:\/\/(www\.google\.com\/maps|www\.openstreetmap\.org\/export\/embed\.html)/,route=>{pedidos.push(route);});
+ const local=JSON.parse(readFileSync('data/rede/MT.mani','utf-8')).farmacias[0];
+ try{
+   await page.goto(`/local/MT/${local.id}`,{waitUntil:'domcontentloaded'});
+   const mapa=page.getByTitle(`Mapa de ${local.nome}`,{exact:true});
+   await mapa.scrollIntoViewIfNeeded();
+   await expect.poll(()=>pedidos.length).toBeGreaterThanOrEqual(1);
+   await page.clock.fastForward(12100);
+   await expect(page.getByText('Ainda não recebemos o carregamento do mapa.',{exact:false})).toBeVisible();
+   await page.getByRole('button',{name:'Tentar carregar mapa novamente',exact:true}).click();
+   await expect.poll(()=>pedidos.length).toBeGreaterThanOrEqual(2);
+   await pedidos[1].fulfill({status:503,contentType:'text/html',body:'<p>Provedor de mapa indisponível no teste.</p>'});
+   await expect(page.getByText('Se o mapa não aparecer, tente novamente ou continue pelo endereço da ficha.',{exact:true})).toBeVisible();
+   await expect(page.getByRole('button',{name:'Traçar rota',exact:true})).toBeEnabled();
+   await expect(page.getByText(local.endereco,{exact:false}).first()).toBeVisible();
+ }finally{for(const pedido of pedidos)try{await pedido.abort();}catch{/* Pedido já finalizado ou cancelado pela recarga. */}}
+});
 
 test('preferências ampliam leitura, mudam contraste e persistem juntas',async({page})=>{
  await page.emulateMedia({colorScheme:'light'});
@@ -510,7 +549,10 @@ test('dock e abertura mantêm ações legíveis em telas pequenas',async({page},
 });
 
 test('transparência acompanha as contagens da base publicada',async({page},info)=>{
- await page.goto('/fontes');
+ await page.goto('/perfil');
+ await expect(page.getByText('Datas e cobertura de cada fonte',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:/Fontes e atualização/}).click();
+ await expect(page.getByText('O identificador do catálogo local,',{exact:false})).toContainText('não é uma data única');
  await expect(page.getByText(`${redeMetadata.totais.unidades.toLocaleString('pt-BR')} unidades`,{exact:false})).toBeVisible();
  await expect(page.getByText(`${redeMetadata.totais.farmacias_com_coordenadas.toLocaleString('pt-BR')} farmácias têm coordenadas`,{exact:false})).toBeVisible();
  await expect(page.getByText('Como esta base foi atualizada',{exact:true})).toBeVisible();
