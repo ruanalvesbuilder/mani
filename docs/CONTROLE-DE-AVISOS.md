@@ -22,4 +22,6 @@ Evidências reproduzíveis: `npm explain structured-headers`, `npm ls tr46 whatw
 
 ## Validação desta entrega
 
-Checagem local aprovada: 479 pacotes e as três lacunas conhecidas, inalteradas. Em teste negativo, anexar texto sintético ao aviso causou falha e não sobrescreveu o arquivo; corromper temporariamente o manifesto também causou falha. Os bytes originais foram restaurados e a checagem passou novamente. Os 31 testes Python passaram. O resultado do novo job no GitHub deve ser conferido antes de afirmar que a reprodução na nuvem está aprovada.
+Checagem local aprovada: 479 pacotes e as três lacunas conhecidas, inalteradas. Em teste negativo, anexar texto sintético ao aviso causou falha e não sobrescreveu o arquivo; corromper temporariamente o manifesto também causou falha. Os bytes originais foram restaurados e a checagem passou novamente. Os 31 testes Python passaram.
+
+Os dois cenários negativos foram automatizados em `node --test tests/avisos-cli.test.mjs`: usam mutações temporárias e restauram os bytes em `finally`. Executar em checkout isolado, sem um gerador concorrente. O [job Windows da revisão 6048036](https://github.com/ruanalvesbuilder/mani/actions/runs/46898894060/job/143522709449) concluiu a instalação limpa, conferência e os dois testes com sucesso. As três lacunas conhecidas permanecem abertas; o controle não é aprovação de distribuição.
