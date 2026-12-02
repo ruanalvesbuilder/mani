@@ -16,6 +16,8 @@ Capturas da versão web exportada em 02/12/2026, com navegação adaptada a celu
 
 ## Plataforma
 
+No Perfil, **Letra grande** amplia os textos e campos; **Mais contraste** reforça a leitura nos temas claro e escuro. Preferências ficam no dispositivo. [Alcance, capturas e testes de legibilidade](docs/PREFERENCIAS-DE-LEITURA.md).
+
 Uma base **Expo (React Native) + TypeScript** para navegador, Android e iOS. Backend na **Mula sem Cabeça** (projeto 06); datasets preparados e validados em Python. O Android já tem bundle exportável, mas ainda não tem APK/AAB assinado nem homologação em aparelho físico.
 
 No celular, cinco abas: **Início · Locais · Mani · Buscar · Perfil**; Salvos fica em Perfil. Na web a partir de 1000px, um menu lateral substitui o rodapé. A Mani central abre um guia local de serviços, em tela própria, sem chat flutuante. A consulta não exige cadastro. Identidade Mani Colheita aprovada: logo, mascote, Rubik e paleta ameixa/terracota/folha/papel. A assinatura proposta, já aplicada na interface para avaliação, é **“Cuidado que cria raízes.”**
@@ -123,7 +125,7 @@ Ao entrar no Início, em Locais ou Soro, a Mani solicita localização uma vez p
 
 ## Candidata técnica e voz da Mani
 
-A [situação da candidata](docs/CANDIDATA.md) separa validação técnica de lançamento público: TypeScript, 13 testes TS, 31 Python e 49 E2E aprovados; exportação web e bundle Android gerados. [Evidências por revisão](docs/ENTREGA-2026-12-02.md), incluindo a revisão visual independente e o novo histórico das bases. Android físico, revisão profissional de saúde, acessibilidade e APK/AAB assinado continuam pendentes. A CI de push/PR main e o atualizador diário foram verificados no GitHub.
+A [situação da candidata](docs/CANDIDATA.md) separa validação técnica de lançamento público: TypeScript, 15 testes TS, 31 Python e 57 E2E aprovados; exportação web e bundle Android gerados. [Evidências por revisão](docs/ENTREGA-2026-12-02.md), incluindo a revisão visual independente e o novo histórico das bases. Android físico, revisão profissional de saúde, acessibilidade e APK/AAB assinado continuam pendentes. A CI de push/PR main e o atualizador diário foram verificados no GitHub.
 
 A [voz e história da Mani](docs/VOZ-DA-MANI.md) orientam a personagem acolhedora, direta e adulta. A origem da mandioca é apresentada como lenda, com referência Fiocruz; o guia local responde também a saudações e à história, sem autoridade clínica.
 

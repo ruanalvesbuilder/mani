@@ -10,6 +10,8 @@ Já existem verificações de movimento reduzido, estados de seleção, recusa d
 
 ## Ainda necessário antes do lançamento
 
+Letra grande e contraste reforçado agora podem ser ligados no Perfil e persistidos localmente. A revisão inclui layouts de 320 px e menu lateral em janela baixa, com testes de persistência e falha de armazenamento. [Implementação, alcance e limites das preferências](PREFERENCIAS-DE-LEITURA.md).
+
 A leitura opcional de resumos das fichas foi implementada com comandos de iniciar/parar e cancelamento ao sair; ver [método e evidências](LEITURA-EM-VOZ.md). Testes de controle da síntese não substituem homologação com leitor de tela ou escuta em aparelho.
 
 - Uso acompanhado com leitor de tela real: TalkBack, VoiceOver e leitor de desktop; conferir anúncios, ordem e retorno de foco após navegar.

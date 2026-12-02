@@ -5,7 +5,7 @@ Registro de decisão; não declara funcionalidade nova entregue.
 - **Ideia original resumida:** Letra grande e alto contraste.
 - **Encaixe:** próxima entrega.
 - **Problema que resolve:** Texto e controles podem se tornar inutilizáveis com ampliação ou contraste insuficiente.
-- **Estado atual real:** Parcial — próxima entrega. Base tem texto legível e temas claro/escuro; controles específicos e homologação não estão concluídos. Testar ampliação, reflow, foco, rótulos e contraste em aparelho simples.
+- **Estado atual real:** Parcial — Perfil tem Letra grande e Mais contraste, com preferências locais na web/SQLite, adaptação de campos/navegação e mensagens sem sobrepor o dock. Testes cobrem persistência, falha de gravação, 320 px e menu em janela baixa. Faltam zoom real, tamanhos extremos do sistema e homologação assistiva/física. Ver docs/PREFERENCIAS-DE-LEITURA.md.
 - **Prioridade:** Próxima entrega.
 - **Escopo aceito:** Ampliação e contraste sobre os temas existentes, com reflow e foco legível.
 - **Fica fora:** Declarar acessibilidade completa pela presença de tema escuro.

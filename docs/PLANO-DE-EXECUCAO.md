@@ -101,7 +101,7 @@ Um ciclo só fecha depois de seu teste prático registrado, com versão, cenári
 | 7 | 4 | Roadmap | E | URL estável, impressão legível e QR testado |
 | 8 | 4 | Parcial: item e farmácia vinculados ao checklist PFPB | B | Homologar preparo, fontes e exceções na prática; ampliar serviços; sem atrasar urgência |
 | 9 | 3 | Parcial: resumos por voz nas fichas | E | Iniciar/parar testados na web; homologar áudio e compatibilidade assistiva física; expandir guia |
-| 10 | 3 | Parcial: temas/texto | B | Leitura, foco e reflow homologados; controles adicionais podem evoluir |
+| 10 | 3 | Parcial: controles de leitura e persistência implementados | B | Homologar zoom real, extremos do sistema e leitor de tela em aparelho |
 | 11 | 6 | Roadmap | E | Sem coleta desnecessária e regras de representação conferidas |
 | 12 | 5 | Parcial: primeiros cuidados | P/B | Revisão clínica do texto exposto e funcionamento offline seguro |
 | 13 | 5 | Roadmap | P | Parceiro clínico/fonte regional; sem escolha automática de soro |
@@ -138,7 +138,7 @@ Podem esperar: voz de busca, QR/cartazes, API hospedada se o catálogo estático
 
 ## Próxima rodada concreta
 
-Progresso de 02/12/2026: compartilhamento da ficha e preparo, checklist PFPB vinculado à farmácia escolhida, leitura opcional por voz, histórico e gestão web por UF já têm implementações parciais e testes documentados. A próxima continuidade deve conferir legibilidade com texto ampliado e navegação assistiva/teclado nos fluxos completos e avançar na homologação prática. Não contar as implementações parciais como encerramento das metas 6, 8, 9, 10, 23 e 26.
+Progresso de 02/12/2026: compartilhamento da ficha e preparo, checklist PFPB vinculado à farmácia, voz, preferências de leitura, histórico e gestão web por UF têm implementações parciais e testes documentados. A próxima continuidade deve conferir zoom real, navegação assistiva/teclado nos fluxos completos, recuperação de mapas externos e homologação prática. Não contar as implementações parciais como encerramento das metas 6, 8, 9, 10, 23 e 26.
 
 Publicação web em VPS e distribuição Android/iOS têm etapas próprias no [perfil de prontidão](PRONTIDAO.md). Exportação web ou bundle JavaScript não equivalem a instalador assinado ou aprovação nas lojas. A [sprint de apresentação](SPRINT-2026-12-02.md) registra telas reais para o GitHub.
 
