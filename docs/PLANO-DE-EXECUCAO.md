@@ -147,3 +147,5 @@ Começar pela revisão de acessibilidade e protótipo verificável de **Antes de
 Essa antecipação de produto é autorizada e não altera a ordem de fechamento: primeiro registrar o teste prático da Base (entregas 1–2), depois homologar Produto (3–6) e por fim Lançamento (7–8). Recursos opcionais podem ser retirados do recorte de lançamento com pendência registrada; recursos inseguros não entram silenciosamente. Atualizar Estado de AGENTS ao concluir cada passo e levar entregas validadas à main em commits pequenos e descritivos em português.
 
 Rodada posterior: recuperação de mapas externos implementada com nova tentativa, alternativa textual e testes de demora, resposta 503 e falta de conexão em celular/desktop. [Evidências](MAPAS-E-RECUPERACAO.md). Seguem pendentes zoom real, revisão assistiva e homologação prática.
+
+Conferência posterior: zoom real do Chromium em 200% e 400% validado no percurso busca → checklist por teclado. Corrigida marcação por espaço na web. Os demais fluxos ampliados, contraste forçado e leitores de tela seguem pendentes; ver [método e limites](ZOOM-E-TECLADO.md).

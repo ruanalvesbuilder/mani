@@ -136,3 +136,5 @@ Atribuições: [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt), [inventário 
 O [plano de execução das 37 metas](docs/PLANO-DE-EXECUCAO.md) organiza Base, Produto e Lançamento em oito entregas, preserva o que já existe e define testes práticos para fechar cada ciclo. A próxima rodada prepara acessibilidade e Antes de sair/compartilhar enquanto conclui transparência e pacotes regionais; a antecipação de telas não encerra a Base. Traduções com parceiros e extensões clínicas podem ficar fora do MVP seguro em português. Planejamento não significa 37 funcionalidades concluídas.
 
 Recuperação de mapas externos, alternativas sem conexão e limites dos eventos de carregamento: [evidências e capturas](docs/MAPAS-E-RECUPERACAO.md).
+
+[Zoom real e teclado](docs/ZOOM-E-TECLADO.md): busca e checklist conferidos em 200% e 400% no Chromium desktop; marcação web funciona com barra de espaço.

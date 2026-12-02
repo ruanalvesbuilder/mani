@@ -23,4 +23,4 @@ O menu lateral pode rolar em janela baixa. O dock compacto oferece mais largura 
 
 ## Homologação ainda necessária
 
-Testes não certificam conformidade WCAG. Faltam zoom real do navegador, tamanhos extremos do sistema, demais navegadores, contraste forçado do sistema e uso em aparelhos reais com TalkBack/VoiceOver. Estados de mapas/provedores externos não são certificados pela paleta do aplicativo. A meta 10 permanece parcial e o Ciclo 2 continua aberto.
+Testes não certificam conformidade WCAG. A rodada posterior conferiu [zoom real de 200% e 400% no Chromium](ZOOM-E-TECLADO.md) no percurso de busca e checklist. Faltam os demais fluxos com zoom, tamanhos extremos do sistema, demais navegadores, contraste forçado do sistema e uso em aparelhos reais com TalkBack/VoiceOver. Estados de mapas/provedores externos não são certificados pela paleta do aplicativo. A meta 10 permanece parcial e o Ciclo 2 continua aberto.
