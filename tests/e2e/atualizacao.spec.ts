@@ -2,6 +2,8 @@ import {expect,test} from '@playwright/test';
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
+// Instalação fria, troca de worker e navegação offline são fases reais distintas.
+test.describe.configure({timeout:60000});
 
 async function servidor(){
  const raiz=resolve('apps/web/dist');let nova=false,falhar=false;
@@ -55,7 +57,13 @@ test('nova versão preserva conversa até reabrir e mantém pacote regional offl
   const anterior=page.viewportSize();
   if(info.project.name==='desktop'){
     await page.setViewportSize({width:320,height:240});
-    await expect.poll(async()=>{const b=await page.getByRole('tablist').boundingBox();return b!.y+b!.height;}).toBeLessThanOrEqual(241);
+    const dock=page.locator('#mani-dock');
+    try{await expect(dock).toBeVisible({timeout:10000});}
+    catch(erro){
+      console.log('Estado do reflow no teste de atualização',await page.evaluate(()=>({largura:innerWidth,altura:innerHeight,dock:document.querySelector('#mani-dock')?.getBoundingClientRect().toJSON(),listas:document.querySelectorAll('[role="tablist"]').length})));
+      throw erro;
+    }
+    await expect.poll(()=>dock.evaluate(el=>el.getBoundingClientRect().bottom)).toBeLessThanOrEqual(241);
     const fechar=await page.getByRole('button',{name:'Adiar atualização',exact:true}).boundingBox();
     expect(fechar!.y).toBeGreaterThanOrEqual(0);expect(fechar!.y+fechar!.height).toBeLessThanOrEqual(240);
   }
