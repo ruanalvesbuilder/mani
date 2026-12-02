@@ -50,6 +50,7 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
 - [ ] Ciclo 3 — lançamento
   - [x] Galeria real mobile/desktop, sprint de apresentação e perfil de prontidão VPS/Android/iOS documentados em 02/12/2026
   - [x] Roadmap de expansão e checklist de publicação
+  - [x] Checagem sem escrita do inventário/avisos e job Windows de referência; lacunas de licença conhecidas permanecem abertas
   - [x] Workflow de atualização preparado para 06:00 Cuiabá
   - [x] Workflow em main e primeira execução diária bem-sucedida; atualiza somente o GitHub
   - [x] CI push/PR main aprovada e prévia privada publicada; conferir revisão publicada antes de anunciar nova implantação

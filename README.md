@@ -103,6 +103,8 @@ Contatos disponíveis: **192, 190, 193, 199, 180, 100, 136 e 0800 722 6001**, co
 
 ## Fontes, privacidade e cuidado
 
+Para conferir se os avisos correspondem às dependências instaladas no ambiente Windows de referência: `npm run avisos:conferir`. Ao atualizar dependências, use `npm run avisos:gerar` e revise o diff. [Escopo da checagem e lacunas ainda abertas](docs/CONTROLE-DE-AVISOS.md).
+
 Todo resultado mostra fonte e data. O botão **192** tem prioridade no módulo Soro. “Não é orientação médica” aparece em todas as telas. A Mani é independente e não se apresenta como órgão governamental.
 
 Carteira de vacinação, histórico e lista pessoal de transplantes permanecem no canal oficial; não coletamos senha gov.br. Integrações pessoais futuras dependem de autorização e arquitetura própria de proteção de dados.
