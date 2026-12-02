@@ -7,6 +7,7 @@
     "apps/web"
   ],
   "scripts": {
+    "test:expo": "node --test tests/expo-headers.test.mjs",
     "start": "npm run start --workspace @mani/app",
     "web": "npm run web --workspace @mani/app",
     "typecheck": "npm run typecheck --workspace @mani/app",
@@ -19,6 +20,9 @@
     "avisos:conferir": "node scripts/gerar_avisos.mjs --check"
   },
   "overrides": {
+    "@expo/cli@58.1.22": {
+      "structured-headers": "0.5.0"
+    },
     "@expo/fingerprint": {
       "minimatch": "^11.0.8"
     }
