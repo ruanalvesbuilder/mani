@@ -29,4 +29,18 @@ class RedeNacionalTest(unittest.TestCase):
         self.assertTrue(all(f['longitude'] is None for f in sem))
         self.assertTrue(all('estoque' not in f for f in pacote['farmacias']))
 
+    def test_calendario_tem_os_12_meses_e_contatos_sao_acionaveis(self):
+        calendario=json.loads((ROOT/'data/calendario.json').read_text(encoding='utf-8'))
+        self.assertEqual({c['mes'] for c in calendario['campanhas']},set(range(1,13)))
+        titulos={c['titulo'] for c in calendario['campanhas']}
+        self.assertTrue({'Janeiro Branco','Fevereiro Roxo','Setembro Amarelo'}<=titulos)
+        self.assertTrue(all(not t.startswith('Janeiro Janeiro') for t in titulos))
+        for c in calendario['campanhas']:
+            self.assertTrue(c['fonte'].startswith('https://portosrio.gov.br/'))
+        contatos=json.loads((ROOT/'data/contatos.json').read_text(encoding='utf-8'))
+        por_id={c['id']:c for c in contatos}
+        self.assertEqual(por_id['samu']['numero'],'192')
+        self.assertEqual(por_id['policia']['numero'],'190')
+        self.assertTrue(all(c['fonte'].startswith('https://') for c in contatos))
+
 if __name__=='__main__':unittest.main()

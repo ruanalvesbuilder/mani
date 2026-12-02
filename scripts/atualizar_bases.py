@@ -20,6 +20,7 @@ def atualizar():
         if novo['totais'][tipo]<anterior['totais'][tipo]*.8:
             raise ValueError('Queda superior a 20% em '+tipo+'; revisão obrigatória antes de publicar.')
     rodar('scripts/atualizar_campanhas.py')
+    rodar('scripts/importar_calendario.py')
     rodar('scripts/validar_rede.py')
     rodar('scripts/validar_dados.py','--exigir-dados')
     status=dict(verificado_em=datetime.now(timezone.utc).isoformat(),resultado='validado',fontes=novo['fontes'],totais=novo['totais'],observacao='PFPB, CNES e notícias de vacinação. Estoque não é confirmado; referências de soro continuam no piloto MT.')

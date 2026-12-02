@@ -22,8 +22,8 @@ test('início, cinco abas, busca com erro e documento de retirada', async ({ pag
 });
 
 test('unidade salva persiste após recarregar e pode ser removida', async ({ page }) => {
-  await page.goto('/locais');
-  await page.getByRole('textbox', { name: 'Município', exact: true }).fill('Rondonópolis');
+  await page.goto('/soro');
+  await page.getByRole('textbox', { name: 'Filtrar por município', exact: true }).fill('Rondonópolis');
   await page.getByRole('button', { name: /Santa Casa de Rondonópolis/ }).click();
   await page.getByRole('button', { name: 'Salvar unidade neste dispositivo', exact: true }).click();
   await page.goto('/salvos');
@@ -74,14 +74,11 @@ test('localização automática mostra referências próximas sem digitar a cida
   await page.goto('/');
   await expect(page.getByRole('button', { name: /CIATOX/ })).toBeVisible();
   await page.getByRole('tab', { name: 'Locais', exact: true }).click();
-  await expect(page.getByText('Localização ativada', { exact: true })).toBeVisible();
-  await expect(page.getByText('2 unidades até 50 km', { exact: true })).toBeVisible();
+  await expect(page.getByRole('combobox', {name:'Estado'})).toHaveValue('MT');
+  await expect(page.getByRole('textbox', {name:'Município',exact:true})).toHaveValue('Cuiabá');
   const unidades = page.getByRole('button').filter({ hasText: /km em linha reta/ });
-  await expect(unidades.first()).toContainText('CIATOX');
-  await expect(unidades.first()).toContainText('0 km em linha reta');
+  await expect(unidades.first()).toBeVisible();
   await page.screenshot({ path: `artifacts/mani-${info.project.name}-locais-proximos.png`, fullPage: true });
-  await page.getByRole('button', { name: 'Ver toda a base', exact: true }).click();
-  await expect(page.getByText('8 unidades na base', { exact: true })).toBeVisible();
   await expect.poll(() => page.evaluate(() => Object.keys(localStorage).filter(k => /localiza|latitude|longitude/.test(k)))).toEqual([]);
 });
 
@@ -95,17 +92,68 @@ test('permissão negada não bloqueia busca e não repete pedido ao trocar abas'
   await page.goto('/');
   await expect.poll(() => page.evaluate(() => (window as any).__pedidosLocalizacao)).toBe(1);
   await page.getByRole('tab', { name: 'Locais', exact: true }).click();
-  await expect(page.getByText('Você pode continuar sem localização')).toBeVisible();
+  await expect(page.getByRole('button',{name:'Usar minha localização',exact:true})).toBeVisible();
   await page.getByRole('textbox', { name: 'Município', exact: true }).fill('Rondonópolis');
-  await expect(page.getByText('2 unidades na base', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button').filter({hasText:/Rondonópolis/}).first()).toBeVisible();
   await expect.poll(() => page.evaluate(() => (window as any).__pedidosLocalizacao)).toBe(1);
 });
 
-test('fora da cobertura não apresenta referências distantes como próximas', async ({ page, context }) => {
+test('localização em São Paulo seleciona a base paulista, preservando piloto de soro', async ({ page, context }) => {
   await context.grantPermissions(['geolocation']);
   await context.setGeolocation({ latitude: -23.55, longitude: -46.63 });
   await page.goto('/locais');
+  await expect(page.getByRole('combobox',{name:'Estado'})).toHaveValue('SP');
+  await expect(page.getByText(/unidades cadastradas/).first()).toBeVisible();
+  await page.goto('/soro');
   await expect(page.getByText('Ainda não temos referências até 50 km', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Ver toda a base', exact: true }).click();
-  await expect(page.getByText('8 unidades na base', { exact: true })).toBeVisible();
+});
+
+test('chat central deixa conteúdo livre e oferece acesso interno à rede',async({page},info)=>{
+ await page.goto('/');
+ const abas=page.getByRole('tab');
+ await expect(abas).toHaveCount(5);
+ for(const [i,nome] of ['Início','Locais','Mani','Buscar','Perfil'].entries())await expect(abas.nth(i)).toHaveAttribute('aria-label',nome);
+ await page.getByRole('tab',{name:'Mani',exact:true}).click();
+ await page.getByRole('textbox',{name:'Mensagem para a Mani'}).fill('Fui picado por escorpião em Cuiabá MT');
+ await page.getByRole('button',{name:'Enviar mensagem'}).click();
+ await expect(page.getByText('Se houve picada',{exact:false})).toBeVisible();
+ await page.screenshot({path:`artifacts/mani-${info.project.name}-chat-final.png`});
+ await page.getByRole('button',{name:'Ver pronto atendimento',exact:true}).click();
+ await expect(page.getByRole('textbox',{name:'Município',exact:true})).toHaveValue('Cuiabá');
+ await expect(page.getByRole('combobox',{name:'Estado'})).toHaveValue('MT');
+ await expect(page.getByRole('tab')).toHaveCount(5);
+});
+
+test('medicamento abre farmácias, endereço e mapa dentro da Mani',async({page,context},info)=>{
+ await page.goto('/medicamento/pfpb-losartana-potassica-50mg');
+ await page.getByRole('button',{name:'Encontrar farmácias na minha região',exact:true}).click();
+ await page.getByRole('combobox',{name:'Estado'}).selectOption('MT');
+ await page.getByRole('textbox',{name:'Município',exact:true}).fill('Rondonópolis');
+ await expect(page.getByText(/farmácias participantes/).last()).toBeVisible();
+ if(info.project.name==='desktop'){
+   await expect(page.locator('iframe')).toHaveCount(1);
+   await page.getByRole('button',{name:'Ver ficha completa',exact:true}).click();
+ }else await page.getByRole('button').filter({hasText:/Rondonópolis ·/i}).first().click();
+ await expect(page.getByRole('button',{name:'Traçar rota',exact:true})).toBeVisible();
+ await expect(page.locator('iframe:visible')).toHaveAttribute('src',/openstreetmap.org|google.com\/maps/);
+ await expect(page.getByText(/Participante na lista consultada/)).toBeVisible();
+ expect(context.pages()).toHaveLength(1);
+ await page.screenshot({path:`artifacts/mani-${info.project.name}-farmacia-final.png`,fullPage:true});
+});
+
+test('campanhas selecionam o mês e emergência está no Perfil',async({page},info)=>{
+ await page.goto('/campanhas');
+ await expect(page.getByRole('combobox',{name:'Mês das campanhas'})).toHaveValue(String(new Date().getMonth()+1));
+ await page.getByRole('combobox',{name:'Mês das campanhas'}).selectOption('1');
+ await expect(page.getByText('Janeiro Branco',{exact:true})).toBeVisible();
+ await page.getByRole('combobox',{name:'Mês das campanhas'}).selectOption('2');
+ await expect(page.getByText('Fevereiro Roxo',{exact:true})).toBeVisible();
+ await page.getByRole('combobox',{name:'Mês das campanhas'}).selectOption('9');
+ await expect(page.getByText('Setembro Amarelo',{exact:true})).toBeVisible();
+ await page.screenshot({path:`artifacts/mani-${info.project.name}-campanhas-final.png`});
+ await page.getByRole('tab',{name:'Perfil',exact:true}).click();
+ await page.getByRole('button',{name:/Emergência e contatos/}).click();
+ await expect(page.getByRole('button',{name:'Ligar 192',exact:true})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Ligar 190',exact:true})).toBeVisible();
+ await expect(page.getByText('Não há envio de SMS integrado.',{exact:false})).toBeVisible();
 });

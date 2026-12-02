@@ -1,0 +1,200 @@
+{
+  "consultado_em": "2026-12-01",
+  "fonte": "https://portosrio.gov.br/pt-br/node/4305",
+  "calendario_oficial": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/c/calendario/saude",
+  "observacao": "Campanhas de conscientização, não agenda municipal nem confirmação de serviços. Cores podem ter mais de uma associação.",
+  "campanhas": [
+    {
+      "mes": 1,
+      "titulo": "Janeiro Branco",
+      "tema": "Conscientização sobre os cuidados com a Saúde Mental",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 1,
+      "titulo": "Janeiro Roxo",
+      "tema": "Combate à Hanseníase",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 2,
+      "titulo": "Fevereiro Laranja",
+      "tema": "Conscientização da Leucemia",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 2,
+      "titulo": "Fevereiro Roxo",
+      "tema": "Conscientização da Lúpus, do Mal de Alzheimer e da Fibromialgia",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 3,
+      "titulo": "Março Azul-Marinho",
+      "tema": "Prevenção ao Câncer Colorretal",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 3,
+      "titulo": "Março Lilás",
+      "tema": "Prevenção e Combate ao Câncer de Colo de Útero",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 3,
+      "titulo": "Março Amarelo",
+      "tema": "Conscientização sobre Endometriose",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 4,
+      "titulo": "Abril Azul",
+      "tema": "Conscientização sobre o Autismo",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 4,
+      "titulo": "Abril Verde",
+      "tema": "Segurança e Saúde no Trabalho",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 5,
+      "titulo": "Maio Roxo",
+      "tema": "Conscientização das doenças Inflamatórias Intestinais (DIIs)",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 5,
+      "titulo": "Maio Amarelo",
+      "tema": "Conscientização de Segurança no Trânsito",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 5,
+      "titulo": "Maio Vermelho",
+      "tema": "Prevenção da Hepatite",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 5,
+      "titulo": "Maio Fruta-Cor",
+      "tema": "Apoio à Saúde Mental Materna",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 6,
+      "titulo": "Junho Laranja",
+      "tema": "Prevenção da Anemia",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 6,
+      "titulo": "Junho Vermelho",
+      "tema": "Conscientização para a Doação de Sangue",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 6,
+      "titulo": "Junho Verde",
+      "tema": "Conscientização Ambiental",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 7,
+      "titulo": "Julho Amarelo",
+      "tema": "Combate às Hepatites Virais",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 7,
+      "titulo": "Julho Verde",
+      "tema": "Prevenção do Câncer de Cabeça e Pescoço",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 8,
+      "titulo": "Agosto Dourado",
+      "tema": "Conscientização do Aleitamento Materno",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 8,
+      "titulo": "Agosto Lilás",
+      "tema": "Fim da Violência Contra a Mulher",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 8,
+      "titulo": "Agosto Verde Claro",
+      "tema": "Conscientização sobre os Linfomas",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 9,
+      "titulo": "Setembro Verde",
+      "tema": "Conscientização e ao incentivo à Doação de Órgãos",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 9,
+      "titulo": "Setembro Vermelho",
+      "tema": "Conscientização sobre Saúde do Coração",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 9,
+      "titulo": "Setembro Dourado",
+      "tema": "Conscientização sobre o Câncer Infanto-juvenil",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 9,
+      "titulo": "Setembro Amarelo",
+      "tema": "Prevenção ao Suicídio",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 10,
+      "titulo": "Outubro Rosa",
+      "tema": "Conscientização sobre o Câncer de Mama",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 10,
+      "titulo": "Outubro Verde",
+      "tema": "Combate à sífilis e sífilis congênita",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 11,
+      "titulo": "Novembro Azul",
+      "tema": "Combate a Diabetes",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 11,
+      "titulo": "Novembro Azul",
+      "tema": "Conscientização sobre o Câncer de Próstata",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 11,
+      "titulo": "Novembro Roxo",
+      "tema": "Conscientização sobre a prematuridade",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 12,
+      "titulo": "Dezembro Vermelho",
+      "tema": "Prevenção ao HIV/Aids",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    },
+    {
+      "mes": 12,
+      "titulo": "Dezembro Laranja",
+      "tema": "Conscientização sobre o Câncer de Pele",
+      "fonte": "https://portosrio.gov.br/pt-br/node/4305"
+    }
+  ]
+}

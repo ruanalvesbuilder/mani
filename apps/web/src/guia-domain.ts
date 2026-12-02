@@ -1,0 +1,33 @@
+import { medicamentos } from './catalog';
+import { normalizar } from './domain';
+import { redeMetadata } from './rede-domain';
+
+export type AcaoGuia = { titulo: string; destino: 'soro'|'rede'|'farmacias'|'buscar'|'vacinas'|'contatos'|'ligar'; valor?: string; uf?: string; municipio?: string };
+export type RespostaGuia = { texto: string; urgente?: boolean; acoes: AcaoGuia[] };
+export function detectarCidade(texto: string) {
+  const t=normalizar(texto);
+  const candidatas=redeMetadata.cidades.filter(c=>{const nome=normalizar(c.municipio);return t===nome||t.includes(`em ${nome}`)||t.includes(`cidade de ${nome}`);});
+  candidatas.sort((a,b)=>b.municipio.length-a.municipio.length);
+  const primeira=candidatas[0];
+  if(!primeira)return undefined;
+  const mesma=candidatas.filter(c=>normalizar(c.municipio)===normalizar(primeira.municipio));
+  const comUF=mesma.find(c=>new RegExp(`\\b${c.uf?.toLowerCase()}\\b`).test(t));
+  return comUF??(mesma.length===1?primeira:undefined);
+}
+export function responderGuia(texto: string): RespostaGuia {
+  const t=normalizar(texto),cidade=detectarCidade(texto);
+  const regiao=cidade?{uf:cidade.uf??undefined,municipio:cidade.municipio}:{};
+  if(/\b(cobra|cobras|escorpiao|escorpioes|aranha|aranhas|lagarta|lagartas)\b|picad[oa]|mordid[oa]/.test(t))return {
+    urgente:true,texto:`Se houve picada ou acidente com animal peçonhento, procure atendimento imediatamente. Ligue 192 para orientação de urgência. Não espere uma conversa aqui para buscar ajuda.${cidade?` Posso mostrar serviços cadastrados em ${cidade.municipio}, ${cidade.uf}.`:' Permita sua localização ou informe cidade e estado para encontrar serviços.'} A equipe de saúde é quem avalia a necessidade e o tipo de soro.`,
+    acoes:[{titulo:'Ligar SAMU 192',destino:'ligar',valor:'192'},{titulo:'Disque-Intoxicação',destino:'ligar',valor:'08007226001'},{titulo:'Ver pronto atendimento',destino:'rede',valor:'urgencia',...regiao},{titulo:'Referências de soro (piloto MT)',destino:'soro'}],
+  };
+  if(/emergencia|ambulancia|socorro|falta de ar|dor no peito|desmai|convuls/.test(t))return {urgente:true,texto:'Se há uma emergência ou risco imediato, ligue para o SAMU 192. A central orienta a situação e o atendimento. A Mani ajuda a localizar serviços, mas não faz avaliação clínica.',acoes:[{titulo:'Ligar SAMU 192',destino:'ligar',valor:'192'},{titulo:'Ver pronto atendimento',destino:'rede',valor:'urgencia',...regiao},{titulo:'Contatos rápidos',destino:'contatos'}]};
+  if(/vacin|imuniza|campanha/.test(t))return {texto:'Posso mostrar as atualizações oficiais de vacinação aqui na Mani e localizar unidades cadastradas. Campanhas, públicos e disponibilidade podem variar por município; confirme a orientação com a sala de vacinação.',acoes:[{titulo:'Vacinação e campanhas',destino:'vacinas'},{titulo:'Localizar unidades',destino:'rede',valor:'imunizacao',...regiao}]};
+  const palavras=t.split(' ').filter(p=>p.length>=5);
+  const ignorar=new Set(['cloridrato','maleato','brometo','besilato','dipropionato','acetato','sulfato','humana','regular','potassica','sodio']);
+  const encontrado=palavras.find(p=>!ignorar.has(p)&&medicamentos.some(m=>normalizar(m.principio_ativo).split(' ').includes(p)));
+  if(encontrado||/remedio|medicamento|farmacia|drogaria|gratuit/.test(t))return {texto:encontrado?`Encontrei ${encontrado} no elenco consultado do Farmácia Popular. Abra a busca para conferir a concentração e apresentação da receita. Também posso mostrar farmácias participantes na região; a lista não confirma estoque.`:'Posso consultar o elenco Farmácia Popular e encontrar farmácias participantes. Diga o princípio ativo que aparece na receita. Não encontrar um item nessa lista não significa que ele não seja coberto por outro programa do SUS.',acoes:[{titulo:encontrado?`Buscar ${encontrado}`:'Buscar medicamento',destino:'buscar',valor:encontrado},{titulo:'Encontrar farmácias',destino:'farmacias',...regiao}]};
+  if(/contato|telefone|numero/.test(t))return {texto:'Aqui estão os contatos rápidos. Em urgência médica, priorize o SAMU 192. Informações administrativas e ouvidoria usam canais diferentes.',acoes:[{titulo:'Abrir contatos',destino:'contatos'},{titulo:'Ligar SAMU 192',destino:'ligar',valor:'192'}]};
+  if(cidade)return {texto:`Encontrei ${cidade.municipio}, ${cidade.uf}. O que você precisa encontrar nessa região?`,acoes:[{titulo:'Farmácias participantes',destino:'farmacias',...regiao},{titulo:'Unidades do SUS',destino:'rede',...regiao},{titulo:'Pronto atendimento',destino:'rede',valor:'urgencia',...regiao}]};
+  return {texto:'Eu ajudo a encontrar serviços públicos de saúde. Você pode escrever “farmácias em Cuiabá MT”, “preciso de vacina” ou dizer que houve um acidente com escorpião. Sou um guia automático de acesso a serviços; não faço diagnóstico nem indico tratamento.',acoes:[{titulo:'Buscar remédio',destino:'buscar'},{titulo:'Encontrar atendimento',destino:'rede'},{titulo:'Vacinação',destino:'vacinas'},{titulo:'Contatos rápidos',destino:'contatos'}]};
+}

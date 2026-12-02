@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { AccessibilityInfo, ActivityIndicator, Animated, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useMani } from './context';
 
@@ -20,11 +20,18 @@ export function Botao({ titulo, onPress, icone, tonal = false, perigo = false, d
 export function Campo({ valor, mudar, placeholder, label }: { valor: string; mudar: (v: string) => void; placeholder: string; label: string }) {
   const { cores } = useMani(); return <View style={{ gap: 8 }}><Texto tipo="label">{label}</Texto><View style={[s.campo, { borderColor: cores.linha, backgroundColor: cores.superficie }]}><Icone nome="search-outline" tamanho={21} /><TextInput accessibilityLabel={label} placeholder={placeholder} placeholderTextColor={cores.secundario} value={valor} onChangeText={mudar} style={[s.input, { color: cores.texto }]} autoCorrect={false} maxLength={100} /></View></View>;
 }
+export function AtalhoServico({titulo,detalhe,icone,onPress}:{titulo:string;detalhe:string;icone:IconeNome;onPress:()=>void}) {
+  const {cores}=useMani(),escala=useRef(new Animated.Value(1)).current,reduzir=useRef(true);
+  useEffect(()=>{void AccessibilityInfo.isReduceMotionEnabled().then(v=>{reduzir.current=v;});const sub=AccessibilityInfo.addEventListener('reduceMotionChanged',v=>{reduzir.current=v;});return()=>sub.remove();},[]);
+  const animar=(valor:number)=>{if(!reduzir.current)Animated.timing(escala,{toValue:valor,duration:valor===1?160:90,useNativeDriver:true}).start();};
+  return <Animated.View style={{flexGrow:1,flexBasis:150,transform:[{scale:escala}]}}><Pressable accessibilityRole="button" accessibilityLabel={titulo} onPress={onPress} onPressIn={()=>animar(.97)} onPressOut={()=>animar(1)} style={({pressed})=>({minHeight:150,padding:18,borderRadius:16,backgroundColor:pressed?cores.suave:cores.superficie,gap:10})}><View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}><View style={{width:48,height:48,borderRadius:24,backgroundColor:cores.suave,justifyContent:'center',alignItems:'center'}}><Icone nome={icone} tamanho={26}/></View><Icone nome="arrow-forward-outline" tamanho={18} cor={cores.secundario}/></View><Texto tipo="label">{titulo}</Texto><Texto tipo="small" cor={cores.secundario}>{detalhe}</Texto></Pressable></Animated.View>;
+}
 export function Pagina({ children, atualizar = false }: React.PropsWithChildren<{ atualizar?: boolean }>) {
+  const { width } = useWindowDimensions();
   const { cores, atualizar: reler } = useMani(); const [carregando, setCarregando] = useState(false);
   const refresh = async () => { setCarregando(true); await reler(); setCarregando(false); };
   return <ScrollView style={{ flex: 1, backgroundColor: cores.fundo }} keyboardShouldPersistTaps="handled" contentContainerStyle={s.conteudo} refreshControl={atualizar ? <RefreshControl refreshing={carregando} onRefresh={refresh} tintColor={cores.primario} /> : undefined}>
-    <View style={s.miolo}>{children}<View style={[s.aviso, { borderTopColor: cores.linha }]}><Texto tipo="small" cor={cores.secundario}>Não é orientação médica. Em uma emergência, ligue 192. Mani é um projeto independente.</Texto></View></View>
+    <View style={[s.miolo,{maxWidth:width>=1000?1160:920}]}>{children}<View style={[s.aviso, { borderTopColor: cores.linha }]}><Texto tipo="small" cor={cores.secundario}>Não é orientação médica. Em uma emergência, ligue 192. Mani é um projeto independente.</Texto></View></View>
   </ScrollView>;
 }
 export function Linha({ titulo, detalhe, icone, onPress }: { titulo: string; detalhe: string; icone: IconeNome; onPress: () => void }) {

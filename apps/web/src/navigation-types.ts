@@ -1,5 +1,5 @@
 import { NavigatorScreenParams } from '@react-navigation/native';
-export type TabParams = { Inicio: undefined; Locais: undefined; Buscar: undefined; Salvos: undefined; Perfil: undefined };
+export type TabParams = { Inicio: undefined; Locais: undefined; Mani: undefined; Buscar: { consulta?: string } | undefined; Salvos: undefined; Perfil: undefined };
 export type RootParams = {
   Principal: NavigatorScreenParams<TabParams> | undefined;
   Soro: undefined;
@@ -8,4 +8,10 @@ export type RootParams = {
   Fontes: undefined;
   Privacidade: undefined;
   Expansao: undefined;
+  Farmacias: { medicamentoId?: string; uf?: string; municipio?: string } | undefined;
+  Rede: { tipo?: string; uf?: string; municipio?: string } | undefined;
+  LocalRede: { uf: string; id: string };
+  Contatos: undefined;
+  Vacinas: undefined;
+  Campanhas: undefined;
 };

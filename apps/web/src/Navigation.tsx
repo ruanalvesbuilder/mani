@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { PanResponder, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, PanResponder, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { createNavigationContainerRef, DarkTheme, DefaultTheme, NavigationContainer, StackActions } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -8,6 +8,10 @@ import { RootParams, TabParams } from './navigation-types';
 import { Buscar, Expansao, Fontes, Inicio, Locais, MedicamentoDetalhe, Perfil, Privacidade, Salvos, Soro, UnidadeDetalhe } from './screens';
 import { useMani } from './context';
 import { Icone, IconeNome } from './ui';
+import { Farmacias, LocaisBrasil, FichaRede } from './RedeScreens';
+import { GuiaMani, ContatosRapidos, Vacinacao } from './GuiaScreens';
+import { AssinaturaMarca } from './Brand';
+import { CalendarioSaude } from './CalendarioScreen';
 
 const Tabs = createBottomTabNavigator<TabParams>();
 const Stack = createNativeStackNavigator<RootParams>();
@@ -15,30 +19,53 @@ const ref = createNavigationContainerRef<RootParams>();
 const icones: Record<keyof TabParams, [IconeNome, IconeNome]> = {
   Inicio: ['home-outline', 'home'], Locais: ['location-outline', 'location'],
   Buscar: ['search-outline', 'search'], Salvos: ['bookmark-outline', 'bookmark'],
+  Mani: ['chatbubble-ellipses-outline','chatbubble-ellipses'],
   Perfil: ['person-outline', 'person'],
 };
-const abaDaFicha: Record<string, keyof TabParams> = { Medicamento: 'Buscar', Unidade: 'Locais', Soro: 'Inicio', Fontes: 'Perfil', Privacidade: 'Perfil', Expansao: 'Perfil' };
+const abasVisiveis: (keyof TabParams)[] = ['Inicio','Locais','Mani','Buscar','Perfil'];
+const abaDaFicha: Record<string, keyof TabParams> = { Medicamento: 'Buscar', Unidade: 'Locais', Soro: 'Inicio', Fontes: 'Perfil', Privacidade: 'Perfil', Expansao: 'Perfil', Rede:'Locais', Farmacias:'Locais', LocalRede:'Locais', Mani:'Inicio', Contatos:'Inicio', Vacinas:'Inicio' };
 
 function Abas() {
   return <Tabs.Navigator tabBar={() => null} screenOptions={{ headerShown: false }}>
     <Tabs.Screen name="Inicio" component={Inicio} options={{ title: 'Início' }} />
-    <Tabs.Screen name="Locais" component={Locais} options={{ title: 'Locais' }} />
+    <Tabs.Screen name="Locais" component={LocaisBrasil} options={{ title: 'Locais' }} />
+    <Tabs.Screen name="Mani" component={GuiaMani} options={{ title: 'Fale com a Mani' }} />
     <Tabs.Screen name="Buscar" component={Buscar} options={{ title: 'Buscar' }} />
     <Tabs.Screen name="Salvos" component={Salvos} options={{ title: 'Salvos' }} />
     <Tabs.Screen name="Perfil" component={Perfil} options={{ title: 'Perfil' }} />
   </Tabs.Navigator>;
 }
 
+function MenuLateral({ativa}:{ativa:keyof TabParams}) {
+  const {cores,escuro,abrir}=useMani();
+  const ir=(nome:keyof TabParams)=>{if(ref.isReady())ref.dispatch(StackActions.popTo('Principal',{screen:nome}));};
+  return <View accessibilityLabel="Menu lateral" style={{width:232,backgroundColor:cores.superficie,borderRightWidth:1,borderColor:cores.linha,padding:20,gap:24}}>
+    <View style={{paddingVertical:12}}><AssinaturaMarca escuro={escuro}/></View>
+    <View accessibilityRole="tablist" style={{gap:8}}>{abasVisiveis.filter(n=>n!=='Perfil').map(nome=><Pressable key={nome} accessibilityRole="tab" accessibilityLabel={nome==='Inicio'?'Início':nome} aria-selected={ativa===nome} onPress={()=>ir(nome)} style={({pressed})=>({minHeight:52,padding:14,borderRadius:14,gap:12,flexDirection:'row',alignItems:'center',backgroundColor:ativa===nome||pressed?cores.suave:'transparent'})}>{nome==='Mani'?<SimboloMani escuro={escuro}/>:<Icone nome={icones[nome][ativa===nome?1:0]}/>}<Text style={{fontFamily:ativa===nome?'ManiTitulo':'ManiTexto',fontSize:16,color:cores.texto}}>{nome==='Inicio'?'Início':nome==='Mani'?'Fale com a Mani':nome}</Text></Pressable>)}</View>
+    <View style={{borderTopWidth:1,borderColor:cores.linha,paddingTop:16,gap:8}}>{[
+      {nome:'Vacinação',icone:'medkit-outline',tela:'Vacinas'},
+      {nome:'Campanhas',icone:'calendar-outline',tela:'Campanhas'},
+      {nome:'Contatos',icone:'call-outline',tela:'Contatos'},
+    ].map(a=><Pressable key={a.tela} accessibilityRole="button" accessibilityLabel={a.nome} onPress={()=>ref.navigate(a.tela as 'Vacinas'|'Contatos'|'Campanhas')} style={{minHeight:50,padding:12,flexDirection:'row',alignItems:'center',gap:12}}><Icone nome={a.icone as IconeNome}/><Text style={{fontFamily:'ManiTexto',fontSize:15,color:cores.texto}}>{a.nome}</Text></Pressable>)}</View>
+    <View style={{flex:1}}/>
+    <Pressable accessibilityRole="button" accessibilityLabel="Ligar SAMU 192" onPress={()=>abrir('tel:192')} style={{padding:14,minHeight:50,borderRadius:14,backgroundColor:cores.perigoFundo,flexDirection:'row',alignItems:'center',gap:10}}><Icone nome="call" cor={cores.perigo}/><Text style={{fontFamily:'ManiTitulo',color:cores.perigo}}>SAMU 192</Text></Pressable>
+    <Pressable accessibilityRole="tab" accessibilityLabel="Perfil" aria-selected={ativa==='Perfil'} onPress={()=>ir('Perfil')} style={{padding:14,minHeight:50,borderRadius:14,backgroundColor:ativa==='Perfil'?cores.suave:'transparent',flexDirection:'row',gap:12}}><Icone nome="person-outline"/><Text style={{fontFamily:'ManiTexto',color:cores.texto}}>Perfil</Text></Pressable>
+  </View>;
+}
+
+function SimboloMani({escuro,tamanho=32}:{escuro:boolean;tamanho?:number}) {
+  return <Image accessible={false} source={escuro?require('../assets/brand/marca/fundo-escuro/simbolo.png'):require('../assets/brand/marca/fundo-claro/simbolo.png')} style={{width:tamanho,height:tamanho}} resizeMode="contain"/>;
+}
 function BarraInferior({ ativa }: { ativa: keyof TabParams }) {
   const { cores } = useMani(), insets = useSafeAreaInsets();
   return <View style={{ backgroundColor: cores.superficie, borderTopWidth: 1, borderTopColor: cores.linha, paddingBottom: Math.max(insets.bottom, 8), paddingTop: 8 }}>
     <View accessibilityRole="tablist" style={{ flexDirection: 'row', width: '100%', maxWidth: 920, alignSelf: 'center' }}>
-      {(Object.keys(icones) as (keyof TabParams)[]).map(nome => {
+      {abasVisiveis.map(nome => {
         const selecionada = ativa === nome, titulo = nome === 'Inicio' ? 'Início' : nome;
         return <Pressable key={nome} accessibilityRole="tab" accessibilityLabel={titulo} accessibilityState={{ selected: selecionada }} aria-selected={selecionada} onPress={() => {
           if (ref.isReady()) ref.dispatch(StackActions.popTo('Principal', { screen: nome }));
         }} style={({ pressed }) => [{ flex: 1, minHeight: 58, gap: 4, alignItems: 'center', justifyContent: 'center', borderRadius: 12, backgroundColor: selecionada ? cores.suave : 'transparent', opacity: pressed ? .7 : 1 }]}>
-          {nome === 'Buscar' ? <View style={[estilos.central, { backgroundColor: cores.primario }]}><Icone nome="search" cor={cores.branco} tamanho={25} /></View> : <Icone nome={icones[nome][selecionada ? 1 : 0]} cor={selecionada ? cores.primario : cores.secundario} />}
+          {nome === 'Mani' ? <View style={[estilos.central, { backgroundColor: '#34283F' }]}><SimboloMani escuro tamanho={36}/></View> : <Icone nome={icones[nome][selecionada ? 1 : 0]} cor={selecionada ? cores.primario : cores.secundario} />}
           <Text style={{ color: selecionada ? cores.primario : cores.secundario, fontSize: 12, fontFamily: selecionada ? 'ManiTitulo' : 'ManiTexto' }}>{titulo}</Text>
         </Pressable>;
       })}
@@ -49,25 +76,32 @@ function BarraInferior({ ativa }: { ativa: keyof TabParams }) {
 export function Navigation() {
   const { cores, escuro, mensagem, avisar } = useMani();
   const [ativa, setAtiva] = useState<keyof TabParams>('Inicio');
+  const {width}=useWindowDimensions();
+  const desktop=Platform.OS==='web'&&width>=1000;
+  const [telaAtual,setTelaAtual]=useState('Principal');
   const gesto = useMemo(() => PanResponder.create({
     onMoveShouldSetPanResponder: (_e, g) => Platform.OS === 'web' && g.x0 < 24 && g.dx > 24 && Math.abs(g.dy) < 16 && ref.canGoBack(),
     onPanResponderRelease: (_e, g) => { if (g.dx > 64 && Math.abs(g.dy) < 40 && ref.canGoBack()) ref.goBack(); },
   }), []);
   const base = escuro ? DarkTheme : DefaultTheme;
-  return <View style={{ flex: 1, backgroundColor: cores.fundo }} {...gesto.panHandlers}>
+  return <View style={{ flex: 1, backgroundColor: cores.fundo,flexDirection:desktop?'row':'column' }} {...gesto.panHandlers}>
+    {desktop&&<MenuLateral ativa={ativa}/>}
+    <View style={{flex:1,minWidth:0}}>
     <NavigationContainer ref={ref} onReady={() => {
       const estado = ref.getRootState();
+      setTelaAtual(estado?.routes[estado.index]?.name??'Principal');
       const principal = estado?.routes.find(r => r.name === 'Principal');
       const aba = principal?.state?.routes[principal.state.index ?? 0]?.name;
-      if (aba && aba in icones) setAtiva(aba as keyof TabParams);
+      if (aba && aba in icones) setAtiva(aba==='Salvos'?'Perfil':aba as keyof TabParams);
       else if (estado) setAtiva(abaDaFicha[estado.routes[estado.index]?.name] ?? 'Inicio');
     }} onStateChange={estado => {
+      setTelaAtual(estado?.routes[estado.index]?.name??'Principal');
       const principal = estado?.routes.find(r => r.name === 'Principal');
       const aba = principal?.state?.routes[principal.state.index ?? 0]?.name;
-      if (aba && aba in icones) setAtiva(aba as keyof TabParams);
+      if (aba && aba in icones) setAtiva(aba==='Salvos'?'Perfil':aba as keyof TabParams);
       else if (estado) setAtiva(abaDaFicha[estado.routes[estado.index]?.name] ?? 'Inicio');
     }} theme={{ ...base, colors: { ...base.colors, primary: cores.primario, background: cores.fundo, card: cores.superficie, text: cores.texto, border: cores.linha } }} linking={{
-      prefixes: ['mani://'], config: { screens: { Principal: { screens: { Inicio: '', Locais: 'locais', Buscar: 'buscar', Salvos: 'salvos', Perfil: 'perfil' } }, Soro: 'soro', Medicamento: 'medicamento/:id', Unidade: 'unidade/:id', Fontes: 'fontes', Privacidade: 'privacidade', Expansao: 'sobre' } },
+      prefixes: ['mani://'], config: { screens: { Principal: { screens: { Inicio: '', Locais: 'locais', Mani:'mani', Buscar: 'buscar', Salvos: 'salvos', Perfil: 'perfil' } }, Soro: 'soro', Medicamento: 'medicamento/:id', Unidade: 'unidade/:id', Fontes: 'fontes', Privacidade: 'privacidade', Expansao: 'sobre',Farmacias:'farmacias',Rede:'rede',LocalRede:'local/:uf/:id',Contatos:'contatos',Vacinas:'vacinas',Campanhas:'campanhas' } },
     }}>
       <Stack.Navigator screenOptions={{ headerShadowVisible: false, headerTintColor: cores.primario, headerStyle: { backgroundColor: cores.fundo }, headerTitleStyle: { fontFamily: 'ManiTitulo' }, headerBackButtonDisplayMode: 'minimal', gestureEnabled: true, contentStyle: { backgroundColor: cores.fundo } }}>
         <Stack.Screen name="Principal" component={Abas} options={{ headerShown: false }} />
@@ -77,14 +111,21 @@ export function Navigation() {
         <Stack.Screen name="Fontes" component={Fontes} options={{ title: 'Fontes e atualização' }} />
         <Stack.Screen name="Privacidade" component={Privacidade} options={{ title: 'Privacidade' }} />
         <Stack.Screen name="Expansao" component={Expansao} options={{ title: 'Sobre a Mani' }} />
+        <Stack.Screen name="Farmacias" component={Farmacias} options={{title:'Farmácias participantes'}}/>
+        <Stack.Screen name="Rede" component={LocaisBrasil} options={{title:'Rede de saúde'}}/>
+        <Stack.Screen name="LocalRede" component={FichaRede} options={{title:'Ficha do local'}}/>
+        <Stack.Screen name="Contatos" component={ContatosRapidos} options={{title:'Contatos rápidos'}}/>
+        <Stack.Screen name="Vacinas" component={Vacinacao} options={{title:'Vacinação e campanhas'}}/>
+        <Stack.Screen name="Campanhas" component={CalendarioSaude} options={{title:'Campanhas do mês'}}/>
       </Stack.Navigator>
     </NavigationContainer>
-    <BarraInferior ativa={ativa} />
+    {!desktop&&<BarraInferior ativa={ativa} />}
     {!!mensagem && <View accessibilityLiveRegion="polite" style={[estilos.mensagem, { backgroundColor: cores.suave, borderColor: cores.linha }]}><Text style={{ color: cores.texto, fontSize: 15, lineHeight: 22, flex: 1 }}>{mensagem}</Text><Pressable onPress={() => avisar('')} accessibilityRole="button" accessibilityLabel="Fechar mensagem" style={estilos.fechar}><Icone nome="close-outline" tamanho={24} /></Pressable></View>}
+    </View>
   </View>;
 }
 const estilos = StyleSheet.create({
-  central: { minWidth: 52, minHeight: 36, borderRadius: 16, justifyContent: 'center', alignItems: 'center' },
+  central: { width: 54, height: 54, borderRadius: 27, justifyContent: 'center', alignItems: 'center' },
   mensagem: { position: 'absolute', bottom: 92, left: 16, right: 16, maxWidth: 640, alignSelf: 'center', padding: 16, borderRadius: 14, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 10 },
   fechar: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
 });
