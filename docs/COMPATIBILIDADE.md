@@ -32,3 +32,7 @@ O perfil iPhone do WebKit emula dimensões e entrada; não equivale a Safari em 
 A inspeção das capturas encontrou bordas nativas claras no checklist WebKit. O componente web agora mantém o checkbox nativo, com contorno adicional de 2px na cor secundária do tema e foco de 3px afastado do controle. Em cores forçadas, usa ButtonText e Highlight do sistema. Não altera a seleção por espaço, o clique no rótulo ou as marcações temporárias.
 
 A correção passou nos 12 cenários selecionados (oito Firefox/WebKit e quatro Chromium com cores forçadas claras/escuras). Os testes conferem contorno normal e foco, além da marcação; a inspeção visual confirmou o resultado mobile WebKit e desktop Chromium. Isso não certifica contraste de toda a interface nem substitui leitor de tela/aparelho físico.
+
+O contorno usa o token secundário: contraste calculado de 5,98:1 sobre o fundo claro e 9,97:1 sobre o escuro. O foco é distinguido também por espessura e afastamento. Em contraste forçado, as cores vêm do sistema, sem fixar esses valores.
+
+<img src="imagens/checklist-webkit.png" alt="Ficha no WebKit em perfil móvel: checklist nativo com contorno escuro e foco afastado" width="320">

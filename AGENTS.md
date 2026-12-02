@@ -77,3 +77,5 @@ Decisões do mantenedor em 02/12/2026: código próprio AGPL-3.0-only e missão 
 Verificação web de versão: checagem explícita de 24h com página aberta/conectada, manual em Fontes, aviso adiável e reabertura por ação da pessoa; conversa não recarrega sozinha. Cache mantém atual+uma interface anterior e preserva namespace regional; instalação incompleta é recuperável. Cinco testes Node e quatro E2E de ciclo do worker; detalhes em docs/VERIFICACAO-DE-VERSAO.md. Não é deploy automático nem atualização garantida com app fechado/offline.
 
 Compatibilidade selecionada: oito cenários Firefox/WebKit aprovados localmente, além de 79 Chromium; não equivale a aparelhos físicos. Ver docs/COMPATIBILIDADE.md.
+
+Checklist web com contorno de tema e foco separado, cores de sistema no contraste forçado; 12 cenários direcionados e CI completa com 87 E2E aprovados. Prévia/Docker local na revisão 84ff2d5; ver docs/COMPATIBILIDADE.md e docs/ENTREGA-2026-12-02.md. Homologação física/assistiva pendente.

@@ -57,3 +57,5 @@ Estado técnico da candidata: tipagem + 16 TS, 31 Python e 87 E2E aprovados; con
 Verificação web de versão implementada com página aberta/conectada, limite explícito de 24h, ação manual em Fontes e aviso adiável. Preserva conversa até reabrir e mantém cache anterior/regional. Não é deploy automático nem sincronização fechada/offline; ver docs/VERIFICACAO-DE-VERSAO.md e o Estado de AGENTS.md.
 
 Compatibilidade selecionada: oito cenários Firefox/WebKit aprovados localmente, além de 79 Chromium; não equivale a aparelhos físicos. Ver docs/COMPATIBILIDADE.md.
+
+Checklist web com contorno de tema e foco separado, cores de sistema no contraste forçado; 12 cenários direcionados e CI completa com 87 E2E aprovados. Prévia/Docker local na revisão 84ff2d5; ver docs/COMPATIBILIDADE.md e docs/ENTREGA-2026-12-02.md. Homologação física/assistiva pendente.
