@@ -24,6 +24,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run avisos:conferir
+      - run: node --test tests/avisos-cli.test.mjs
   verificar:
     runs-on: ubuntu-latest
     timeout-minutes: 15
