@@ -20,16 +20,17 @@ for(const fator of [2,4])test(`zoom real ${fator*100}% mantém busca e checklist
     args:[`--disable-extensions-except=${extensao}`,`--load-extension=${extensao}`],
   });
   try{
+    const baseURL=String(info.project.use.baseURL);
     const worker=contexto.serviceWorkers()[0]??await contexto.waitForEvent('serviceworker');
     const page=await contexto.newPage();
-    await page.goto('http://127.0.0.1:4173/buscar');
+    await page.goto(new URL('/buscar',baseURL).href);
     await expect(page.getByRole('heading',{level:1,name:/Encontre seu medicamento/})).toBeVisible();
-    const zoom=await worker.evaluate(async fator=>{
-      const abas=await chrome.tabs.query({url:'http://127.0.0.1:4173/*'});
+    const zoom=await worker.evaluate(async ({fator,url})=>{
+      const abas=await chrome.tabs.query({url});
       if(abas.length!==1)throw new Error('Esperada uma única aba da Mani no perfil de teste.');
       await chrome.tabs.setZoom(abas[0].id,fator);
       return chrome.tabs.getZoom(abas[0].id);
-    },fator);
+    },{fator,url:new URL(baseURL).origin+'/*'});
     expect(zoom).toBeCloseTo(fator);
     await expect.poll(()=>page.evaluate(()=>innerWidth)).toBe(1280/fator);
     const campo=page.getByRole('textbox',{name:'Nome ou princípio ativo'});

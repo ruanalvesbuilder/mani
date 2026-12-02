@@ -1,0 +1,46 @@
+{
+    admin off
+    auto_https off
+    persist_config off
+}
+
+(seguranca) {
+        header -Server
+        header {
+            X-Content-Type-Options nosniff
+            Referrer-Policy no-referrer
+            X-Frame-Options DENY
+            Permissions-Policy "geolocation=(self), camera=(), microphone=()"
+            Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'self'; frame-src https://www.openstreetmap.org https://www.google.com; worker-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+            Cache-Control no-cache
+        }
+}
+
+:8080 {
+    root * /srv
+    encode gzip
+    @metodo_negado not method GET HEAD
+    @interno path /_headers /_redirects /.*
+    @imutavel path_regexp hash ^/(assets/|_expo/).*[.-][a-f0-9]{32}[.]
+    @app path / /locais /mani /buscar /salvos /perfil /soro /fontes /privacidade /sobre /comparar-chat /farmacias /rede /contatos /vacinas /campanhas /medicamento/* /unidade/* /local/*
+
+    route {
+        import seguranca
+        header @imutavel Cache-Control "public, max-age=31536000, immutable"
+        respond @metodo_negado "Método não permitido" 405
+        respond @interno 404
+        respond /healthz "ok" 200
+        handle @app {
+            rewrite * /index.html
+            file_server
+        }
+        handle {
+            file_server
+        }
+    }
+    handle_errors {
+        import seguranca
+        respond "{err.status_text}" {err.status_code}
+    }
+}
+

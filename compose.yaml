@@ -1,0 +1,20 @@
+services:
+  web:
+    image: mani-web:${MANI_REVISAO:-local}
+    build:
+      context: .
+      args:
+        MANI_REVISAO: ${MANI_REVISAO:-local}
+    ports:
+      - "127.0.0.1:${MANI_PORTA:-8080}:8080"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m,uid=10001,gid=10001
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: 256m
+    cpus: 1.0
