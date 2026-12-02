@@ -11,6 +11,7 @@ import { FarmaciasDoMedicamento } from './RedeScreens';
 import { AssinaturaMarca } from './Brand';
 import { redeMetadata } from './rede-domain';
 import { FONTE_HISTORIA, HISTORIA_MANI } from './voz';
+import { TransparenciaBase } from './TransparenciaBase';
 import { Mascote } from './Mascote';
 import { useLocalizacaoAutomatica } from './LocalizacaoContext';
 
@@ -160,9 +161,10 @@ export function Perfil() {
 export function Fontes() {
   const { cores, atualizar } = useMani();
   return <Pagina atualizar><Texto tipo="title">Informação com origem.</Texto><Texto cor={cores.secundario}>Cada resultado mostra sua origem e data. Na web, atualizar consulta novamente o pacote regional publicado. Sem conexão, permanece a versão já carregada. O pacote nativo acompanha a versão instalada.</Texto>
+    <TransparenciaBase/>
     <Texto tipo="heading">Medicamentos e insumos</Texto><Texto>41 itens do elenco Farmácia Popular, atualizado em 31/08/2026. Farmácias participantes e unidades do SUS já podem ser consultadas por estado, cidade, nome ou bairro. Nomes comerciais e RENAME ainda não foram incorporados.</Texto><Fonte url={medicamentos[0].fonte} data={medicamentos[0].atualizado_em} />
     <Texto tipo="heading">Rede nacional</Texto><Texto>{`${redeMetadata.totais.farmacias.toLocaleString('pt-BR')} farmácias participantes e ${redeMetadata.totais.unidades.toLocaleString('pt-BR')} unidades com atendimento ao SUS no cadastro consultado, nas 27 UFs. ${redeMetadata.totais.farmacias_com_coordenadas.toLocaleString('pt-BR')} farmácias têm coordenadas cruzadas com o CNES; as demais usam busca pelo endereço no mapa. Não há informação de estoque em tempo real.`}</Texto><Fonte url={redeMetadata.fontes.farmacias} data={redeMetadata.farmacia_atualizado_em}/><Texto tipo="heading">Unidades de soro</Texto><Texto>8 unidades transcritas de uma lista oficial de Mato Grosso, em 7 municípios. Cobertura parcial. As oito unidades têm coordenadas cadastrais do CNES, com fonte na ficha. Nenhuma tem estoque confirmado.</Texto><Fonte url={FONTE_SORO} data="2026-07-03" />
-    <Texto tipo="small" cor={cores.secundario}>Fontes consultadas em 01/12/2026. A validade do conteúdo depende das atualizações dos órgãos responsáveis.</Texto><Botao titulo="Atualizar dados disponíveis" tonal icone="refresh-outline" onPress={atualizar} />
+    <Texto tipo="small" cor={cores.secundario}>Rede nacional consultada em {dataBrasileira(redeMetadata.consultado_em)}. Cada conjunto mantém sua própria referência. A validade do conteúdo depende das atualizações dos órgãos responsáveis.</Texto><Botao titulo="Atualizar dados disponíveis" tonal icone="refresh-outline" onPress={atualizar} />
   </Pagina>;
 }
 

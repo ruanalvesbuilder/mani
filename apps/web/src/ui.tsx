@@ -11,10 +11,10 @@ export function Icone({ nome, tamanho = 24, cor }: { nome: IconeNome; tamanho?: 
 export function Texto({ children, tipo = 'body', cor }: React.PropsWithChildren<{ tipo?: 'title' | 'heading' | 'body' | 'small' | 'label'; cor?: string }>) {
   const { cores } = useMani(); return <Text style={[s[tipo], { fontFamily: ['title', 'heading', 'label'].includes(tipo) ? 'ManiTitulo' : 'ManiTexto', color: cor ?? cores.texto }]}>{children}</Text>;
 }
-export function Botao({ titulo, onPress, icone, tonal = false, perigo = false, disabled = false }: { titulo: string; onPress: () => void; icone?: IconeNome; tonal?: boolean; perigo?: boolean; disabled?: boolean }) {
+export function Botao({ titulo, onPress, icone, tonal = false, perigo = false, disabled = false, expandido }: { titulo: string; onPress: () => void; icone?: IconeNome; tonal?: boolean; perigo?: boolean; disabled?: boolean; expandido?:boolean }) {
   const { cores,escuro } = useMani(); const fundo = perigo ? cores.perigo : tonal ? cores.suave : cores.primario;
   const cor = tonal ? cores.texto : perigo ? cores.superficie : cores.branco;
-  return <Pressable accessibilityRole="button" accessibilityLabel={titulo} accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} style={({ pressed }) => [s.botao, !disabled&&!tonal&&relevo(escuro), { backgroundColor: fundo, opacity: disabled ? .5 : pressed ? .85 : 1,transform:[{translateY:pressed?1:0}] }]}>
+  return <Pressable accessibilityRole="button" accessibilityLabel={titulo} accessibilityState={{ disabled,expanded:expandido }} disabled={disabled} onPress={onPress} style={({ pressed }) => [s.botao, !disabled&&!tonal&&relevo(escuro), { backgroundColor: fundo, opacity: disabled ? .5 : pressed ? .85 : 1,transform:[{translateY:pressed?1:0}] }]}>
     {icone && <Icone nome={icone} cor={cor} tamanho={20} />}<Texto tipo="label" cor={cor}>{titulo}</Texto>
   </Pressable>;
 }

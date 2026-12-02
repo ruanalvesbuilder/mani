@@ -188,8 +188,15 @@ test('dock e abertura mantêm ações legíveis em telas pequenas',async({page},
  await expect(page.getByText('Se houve picada',{exact:false})).toBeInViewport();
 });
 
-test('transparência acompanha as contagens da base publicada',async({page})=>{
+test('transparência acompanha as contagens da base publicada',async({page},info)=>{
  await page.goto('/fontes');
  await expect(page.getByText(`${redeMetadata.totais.unidades.toLocaleString('pt-BR')} unidades`,{exact:false})).toBeVisible();
  await expect(page.getByText(`${redeMetadata.totais.farmacias_com_coordenadas.toLocaleString('pt-BR')} farmácias têm coordenadas`,{exact:false})).toBeVisible();
+ await expect(page.getByText('Como esta base foi atualizada',{exact:true})).toBeVisible();
+ await expect(page.getByText('Última verificação automatizada:',{exact:false})).toContainText('UTC');
+ await expect(page.getByRole('button',{name:'Ver histórico de verificações',exact:true})).toHaveAttribute('aria-expanded','false');
+ await page.getByRole('button',{name:'Ver histórico de verificações',exact:true}).click();
+ await expect(page.getByRole('button',{name:'Ocultar verificações',exact:true})).toHaveAttribute('aria-expanded','true');
+ await expect(page.getByText('Histórico de verificações aprovadas',{exact:true})).toBeVisible();
+ await page.screenshot({path:`artifacts/transparencia-${info.project.name}.png`,fullPage:true});
 });
