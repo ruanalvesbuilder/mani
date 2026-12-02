@@ -117,3 +117,7 @@ Evidência técnica atual: tipagem, 8 TS, 14 Python e 22 E2E aprovados; revisão
 ## Plano das próximas entregas
 
 O [plano de execução das 37 metas](PLANO-DE-EXECUCAO.md) organiza Base, Produto e Lançamento em oito entregas, preserva o que já existe e define testes práticos para fechar cada ciclo. A próxima rodada prepara acessibilidade e Antes de sair/compartilhar enquanto conclui transparência e pacotes regionais; a antecipação de telas não encerra a Base. Traduções com parceiros e extensões clínicas podem ficar fora do MVP seguro em português. Planejamento não significa 37 funcionalidades concluídas.
+
+## Solicitações posteriores — comunidade, conversa e VPS
+
+O código próprio passa a AGPL-3.0-only por decisão do mantenedor; [missão e motivo](LICENCA-E-COMUNIDADE.md). Sobre e comparação funcional do chat, contexto local por região e acabamento de vidro foram implementados; a escolha do formato definitivo permanece em avaliação. [Conversa, offline, LLM opcional e novas fontes](CONVERSA-OFFLINE-E-FONTES.md) separa entregas das próximas etapas. O [Docker da web](DOCKER-VPS.md) foi preparado e testado localmente; domínio/HTTPS, VPS externa e publicação automática após a atualização diária seguem pendentes. Não altera os critérios práticos dos três ciclos.

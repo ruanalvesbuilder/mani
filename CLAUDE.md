@@ -1,7 +1,7 @@
 # Mani — instruções para agentes de IA (Claude Code, Antigravity, Cursor)
 
 App de saúde pública por módulos: soro antiveneno (offline) e remédio grátis pelo SUS/Farmácia Popular; depois vacina, UBS/UPA e direitos.
-Repositório: `ruanalvesbuilder/mani` (privado até o lançamento) · Licença: MIT © Ruan Alves.
+Repositório: `ruanalvesbuilder/mani` (privado até o lançamento) · Licença: AGPL-3.0-only © Ruan Alves.
 Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
 
 ## Leia antes de qualquer coisa
@@ -24,7 +24,7 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
 
 ## Estado
 - [ ] Ciclo 1 — base (em andamento)
-  - [x] Repositório privado MIT e estrutura inicial
+  - [x] Repositório privado e estrutura inicial (iniciado sob MIT; agora AGPL-3.0-only)
   - [x] Elenco Farmácia Popular: 41 itens, original e importação reproduzível
   - [x] Recorte de 8 unidades oficiais de soro de MT, com fonte e página
   - [x] Validador, busca tolerante e adaptador API testados
@@ -52,4 +52,4 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
 
 Visão confirmada: utilidade pública de saúde para população geral, navegador e celular. Novos módulos em docs/ROADMAP.md. Repositório permanece privado.
 
-Estado técnico da candidata: tipagem + 9 TS, 21 Python e 25 E2E aprovados; revisão visual ship; web e bundle Android exportados. Os três ciclos permanecem abertos para aparelho físico, revisão de saúde, acessibilidade, APK/AAB assinado, backend e integrações autorizadas. Consultar docs/VOZ-DA-MANI.md e docs/CANDIDATA.md. Inventário de 479 dependências e 38 avisos de fontes com hashes registrados; revisar lacunas de jimp-compact, structured-headers e tr46 antes de distribuição pública.
+Estado técnico da candidata: tipagem + 16 TS, 31 Python e 75 E2E aprovados; conferência visual local; web e bundle Android exportados. Os três ciclos permanecem abertos para aparelho físico, revisão de saúde, acessibilidade, APK/AAB assinado, backend e integrações autorizadas. Consultar docs/VOZ-DA-MANI.md e docs/CANDIDATA.md. Inventário de 480 dependências e 38 avisos de fontes com hashes registrados; revisar lacunas de jimp-compact e tr46 antes de distribuição pública.

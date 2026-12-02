@@ -212,3 +212,7 @@ Usar a marca oficial adequada ao fundo, com proporção preservada. Loader escol
 Estado do refinamento atual: revisão independente solicitou correções de seleção/linha de base, densidade da home, igualdade/visibilidade das sugestões e documentação. As correções e recapturas estão em confirmação; ainda não há novo parecer ship. O ship da candidata anterior não aprova automaticamente esta alteração.
 
 Não canonizados: dimensões isoladas de assets e posicionamento da mensagem, ausência de foco customizado. Ícones vêm da biblioteca Ionicons, com significados familiares. São detalhes locais ou limitações da implementação; não regras para novas superfícies.
+
+## Refinamento solicitado pelo mantenedor em 02/12/2026
+
+O mantenedor forneceu referências de superfícies de vidro para botões e cabeçalho. O acabamento em superficies.css preserva Colheita, usa brilho interno, bordas suaves, profundidade e fundos translúcidos na navegação. Leitura reforçada e cores forçadas usam as alternativas sólidas; movimento reduzido desliga transições. A comparação /comparar-chat, explicitamente solicitada, experimenta painel/caixa na mesma sessão e não altera o guia principal. Capturas e testes estão em docs/CONVERSA-OFFLINE-E-FONTES.md. Conferência visual local e funcional não é um novo parecer independente de acessibilidade.

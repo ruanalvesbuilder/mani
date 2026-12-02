@@ -10,11 +10,11 @@ Consulta interna de 41 itens Farmácia Popular, farmácias participantes, rede C
 
 ## Evidências
 
-- Tipagem TypeScript e quinze testes de regras/API passaram.
+- Tipagem TypeScript e dezesseis testes de regras/API passaram.
 - Trinta e um testes Python passaram, incluindo integridade dos 27 pacotes regionais, hashes de avisos e recuperação das saídas em falhas da atualização.
-- Sessenta e sete testes de navegador passaram, com três omissões de plataforma: uma verificação exclusivamente mobile no projeto desktop e dois cenários de zoom desktop na configuração móvel. Incluem localização negada, geolocalização paulista, cache offline, chat, medicamentos, ficha/mapa, campanhas, transparência e estados acessíveis.
+- Setenta e cinco testes de navegador passaram, com três omissões de plataforma: uma verificação exclusivamente mobile no projeto desktop e dois cenários de zoom desktop na configuração móvel. Incluem localização negada, geolocalização paulista, cache offline, chat, medicamentos, ficha/mapa, campanhas, transparência e estados acessíveis.
 - Exportação web e bundle Android foram gerados. Bundle não é APK/AAB assinado.
-- Revisão visual independente: **ship**, após resolver seleção desktop, tipografia dos campos e documentação. Isso não certifica o conteúdo do provedor de mapas nem constitui auditoria completa de acessibilidade.
+- Rodadas anteriores receberam parecer independente **ship**. O refinamento posterior de superfícies e conversa foi conferido localmente, sem um novo parecer independente. Isso não certifica o conteúdo do provedor de mapas nem constitui auditoria completa de acessibilidade.
 - `npm audit --omit=dev --audit-level=low` não apontou vulnerabilidades conhecidas no momento da conferência. Não é garantia permanente.
 - A [primeira execução do atualizador no GitHub](https://github.com/ruanalvesbuilder/mani/actions/runs/46801280073) terminou com sucesso. Agenda configurada: 10:00 UTC / 06:00 America/Cuiaba.
 
@@ -26,7 +26,7 @@ O manifesto da prévia privada está em `.openai/hosting.json`. `npm run build` 
 
 ## Atribuições
 
-Código próprio: [MIT](../LICENSE), Ruan Alves. `THIRD_PARTY_NOTICES.txt` preserva avisos encontrados na árvore npm de produção instalada, incluindo ferramentas de build. `docs/DEPENDENCIAS.json` registra versões e arquivos; `licenses/origens.json` vincula avisos ausentes do pacote npm a fontes verificadas e hashes. Rubik mantém sua licença OFL. Materiais governamentais e mapas têm condições próprias.
+Código próprio: [AGPL-3.0-only](../LICENSE), Ruan Alves. `THIRD_PARTY_NOTICES.txt` preserva avisos encontrados na árvore npm de produção instalada, incluindo ferramentas de build. `docs/DEPENDENCIAS.json` registra versões e arquivos; `licenses/origens.json` vincula avisos ausentes do pacote npm a fontes verificadas e hashes. Rubik mantém sua licença OFL. Materiais governamentais e mapas têm condições próprias.
 
 Duas lacunas de aviso integral no empacotamento npm precisam de revisão antes da distribuição pública: `jimp-compact@0.16.1` e `tr46@0.0.3`. `structured-headers` passou para `0.5.0`, com aviso integral publicado e override/testes específicos do Expo CLI; [método e limites](CONTROLE-DE-AVISOS.md). A ausência de arquivo no pacote não autoriza inventar um titular. Veja as evidências em `licenses/`. A licença raiz de ferramentas como Hermes não substitui os avisos adicionais dos binários.
 

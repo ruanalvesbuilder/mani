@@ -6,7 +6,7 @@ Conferência em 02/12/2026. Estágio: prévia funcional, anterior ao lançamento
 | --- | --- | --- |
 | Navegador local | Exportação web funcional em `apps/web/dist`, servida em `http://127.0.0.1:4173` | Regerar com `npm run build` após mudanças; testar o resultado |
 | Prévia hospedada | Sites privado, independente do computador local | Publicar novamente para receber alterações posteriores; GitHub e hospedagem não sincronizam automaticamente |
-| VPS | Exportação estática disponível; sem Dockerfile ou Compose | Preparar serviço estático, HTTPS, fallback de rotas, cabeçalhos, deploy e rollback; testar acesso externo |
+| VPS | Dockerfile/Compose e servidor estático testados localmente, com rotas, cache, cabeçalhos e usuário não root | Definir servidor/domínio, HTTPS, implantação externa, operação automática e rollback; [roteiro Docker](DOCKER-VPS.md) |
 | Android | Expo configurado com pacote `br.com.ruanalvesbuilder.mani`; exportação JS/assets disponível | Configurar builds e assinatura; gerar instalador de teste e AAB; testar aparelho físico, permissões, offline e atualização; preparar ficha e distribuição na loja |
 | iOS | Base Expo com suporte a tablet; sem `ios.bundleIdentifier` e sem build iOS homologado | Definir identificador, configurar assinatura/build, testar iPhone/iPad e TestFlight; preparar submissão |
 | Backend | Adaptador de consulta local; Mula não implantada | Hospedar e validar somente quando a funcionalidade exigir serviço remoto |

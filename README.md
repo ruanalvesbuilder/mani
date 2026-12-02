@@ -2,7 +2,9 @@
 
 Aplicativo gratuito e independente de utilidade pública: encontrar serviços de saúde, entender como acessar, saber o que levar e chegar ao canal oficial. Feito para a população em geral, com uso simples no celular e no navegador.
 
-> Mani é inspirada na lenda da origem da mandioca: a raiz que alimenta e sustenta. Código MIT © Ruan Alves. Repositório privado até o lançamento.
+> Mani é inspirada na lenda da origem da mandioca: a raiz que alimenta e sustenta. Código AGPL-3.0-only © Ruan Alves. Repositório privado até o lançamento.
+
+Nossa missão é tornar a informação de saúde mais simples de encontrar e permitir que outras pessoas ampliem e compartilhem esses benefícios. [Missão e comunidade](docs/MISSAO.md) · [Por que AGPL 3.0](docs/LICENCA-E-COMUNIDADE.md).
 
 ## Telas reais e sprint atual
 
@@ -15,6 +17,8 @@ Capturas da versão web exportada em 02/12/2026, com navegação adaptada a celu
 ![Mani no computador com menu lateral](docs/imagens/desktop-inicio.png)
 
 ## Plataforma
+
+No Perfil, **Sobre a Mani** apresenta propósito, história, serviços e uso offline. **Comparar jeitos de conversar** permite testar painel lateral e caixa recolhível com a mesma conversa. [Capturas e evolução conversacional](docs/CONVERSA-OFFLINE-E-FONTES.md). A web tem [Docker/Compose testado localmente](docs/DOCKER-VPS.md); VPS externa e HTTPS ainda exigem configuração própria.
 
 No Perfil, **Letra grande** amplia os textos e campos; **Mais contraste** reforça a leitura nos temas claro e escuro. Preferências ficam no dispositivo. [Alcance, capturas e testes de legibilidade](docs/PREFERENCIAS-DE-LEITURA.md).
 
@@ -117,7 +121,7 @@ Todo resultado mostra fonte e data. O botão **192** tem prioridade no módulo S
 
 Carteira de vacinação, histórico e lista pessoal de transplantes permanecem no canal oficial; não coletamos senha gov.br. Integrações pessoais futuras dependem de autorização e arquitetura própria de proteção de dados.
 
-Veja [fontes e limites](docs/FONTES.md), [contrato de dados](docs/DADOS.md), [navegação](docs/NAVEGACAO.md), [ecossistema de projetos e licenças](docs/ECOSSISTEMA-MIT.md) e [como contribuir](CONTRIBUTING.md). O estudo do ecossistema não significa incorporação de código de terceiros. A licença MIT vale para o código próprio; fontes e materiais externos mantêm suas condições de uso.
+Veja [fontes e limites](docs/FONTES.md), [contrato de dados](docs/DADOS.md), [navegação](docs/NAVEGACAO.md), [ecossistema de projetos e licenças](docs/ECOSSISTEMA-MIT.md) e [como contribuir](CONTRIBUTING.md). O estudo do ecossistema não significa incorporação de código de terceiros. A licença AGPL-3.0-only vale para o código próprio; fontes e materiais externos mantêm suas condições de uso.
 
 ## Localização automática
 
@@ -129,7 +133,7 @@ A [situação da candidata](docs/CANDIDATA.md) separa validação técnica de la
 
 A [voz e história da Mani](docs/VOZ-DA-MANI.md) orientam a personagem acolhedora, direta e adulta. A origem da mandioca é apresentada como lenda, com referência Fiocruz; o guia local responde também a saudações e à história, sem autoridade clínica.
 
-Atribuições: [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt), [inventário de 480 dependências](docs/DEPENDENCIAS.json) e [38 avisos obtidos nas fontes com hashes](licenses/origens.json). Antes da distribuição pública, revisar as lacunas integrais de `jimp-compact` e `tr46` descritas na candidata. Os 20 projetos do estudo MIT são candidatos, sem código transplantado nesta entrega; código próprio permanece MIT.
+Atribuições: [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt), [inventário de 480 dependências](docs/DEPENDENCIAS.json) e [38 avisos obtidos nas fontes com hashes](licenses/origens.json). Antes da distribuição pública, revisar as lacunas integrais de `jimp-compact` e `tr46` descritas na candidata. Os 20 projetos do estudo MIT são candidatos, sem código transplantado nesta entrega; código próprio é AGPL-3.0-only.
 
 ## Plano das próximas entregas
 

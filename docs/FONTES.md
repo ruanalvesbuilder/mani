@@ -1,6 +1,6 @@
 # Fontes verificadas e limites
 
-Consulta realizada em 01/12/2026. Os documentos originais ficam em `data/fontes/`; SHA-256 em `manifesto.json`. Revisão de licença/condições de redistribuição permanece pendente antes do lançamento público. A licença MIT do código não relicencia PDFs de terceiros.
+Consulta realizada em 01/12/2026. Os documentos originais ficam em `data/fontes/`; SHA-256 em `manifesto.json`. Revisão de licença/condições de redistribuição permanece pendente antes do lançamento público. A licença do código próprio não relicencia PDFs de terceiros.
 
 ## Farmácia Popular
 
