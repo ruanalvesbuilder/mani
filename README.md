@@ -4,8 +4,6 @@ Aplicativo gratuito e independente de utilidade pública: encontrar serviços de
 
 > Mani é inspirada na lenda da origem da mandioca: a raiz que alimenta e sustenta. Código MIT © Ruan Alves. Repositório privado até o lançamento.
 
-## Produto
-
 ## Telas reais e sprint atual
 
 Capturas da versão web exportada em 02/12/2026, com navegação adaptada a celular e computador. Veja a [galeria e validação da sprint](docs/SPRINT-2026-12-02.md) e o [perfil de prontidão para VPS, Android e iOS](docs/PRONTIDAO.md).
