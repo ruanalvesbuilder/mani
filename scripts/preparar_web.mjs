@@ -37,7 +37,7 @@ for (const p of arquivos) hash.update(await readFile(p));
 const versao = hash.digest('hex').slice(0, 12);
 const urls = arquivos.map(p => '/' + relative(dist, p).replaceAll('\\', '/'));
 await writeFile(join(dist, 'sw.js'), `const CACHE='mani-${versao}';const URLS=${JSON.stringify(urls)};
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(URLS))));
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(URLS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mani-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;
 const path=new URL(e.request.url).pathname;
