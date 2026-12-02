@@ -12,6 +12,7 @@ import { Farmacias, LocaisBrasil, FichaRede } from './RedeScreens';
 import { GuiaMani, ContatosRapidos, Vacinacao } from './GuiaScreens';
 import { AssinaturaMarca } from './Brand';
 import { CalendarioSaude } from './CalendarioScreen';
+import { CompararConversa } from './CompararConversa';
 import { relevo, usePressao } from './efeitos';
 
 const Tabs = createBottomTabNavigator<TabParams>();
@@ -40,7 +41,7 @@ function Abas() {
 function MenuLateral({ativa}:{ativa:keyof TabParams}) {
   const {cores,escuro,abrir,escalaTexto}=useMani();
   const ir=(nome:keyof TabParams)=>{if(ref.isReady())ref.dispatch(StackActions.popTo('Principal',{screen:nome}));};
-  return <View accessibilityLabel="Menu lateral" style={{width:232*escalaTexto,flexShrink:0,backgroundColor:cores.superficie,borderRightWidth:1,borderColor:cores.linha}}><ScrollView contentContainerStyle={{padding:20,gap:24,flexGrow:1}}>
+  return <View nativeID="mani-menu" accessibilityLabel="Menu lateral" style={{width:232*escalaTexto,flexShrink:0,backgroundColor:cores.superficie,borderRightWidth:1,borderColor:cores.linha}}><ScrollView contentContainerStyle={{padding:20,gap:24,flexGrow:1}}>
     <View style={{paddingVertical:12}}><AssinaturaMarca escuro={escuro}/></View>
     <View accessibilityRole="tablist" style={{gap:8}}>{abasVisiveis.filter(n=>n!=='Perfil').map(nome=><Pressable key={nome} accessibilityRole="tab" accessibilityLabel={nome==='Inicio'?'Início':nome} aria-selected={ativa===nome} onPress={()=>ir(nome)} style={({pressed})=>({minHeight:52,padding:14,borderRadius:14,gap:12,flexDirection:'row',alignItems:'center',backgroundColor:ativa===nome||pressed?cores.suave:'transparent'})}>{nome==='Mani'?<SimboloMani escuro={escuro}/>:<Icone nome={icones[nome][ativa===nome?1:0]}/>}<Text style={{fontFamily:ativa===nome?'ManiTitulo':'ManiTexto',fontSize:16*escalaTexto,lineHeight:22*escalaTexto,flexShrink:1,color:cores.texto}}>{nome==='Inicio'?'Início':nome==='Mani'?'Fale com a Mani':nome}</Text></Pressable>)}</View>
     <View style={{borderTopWidth:1,borderColor:cores.linha,paddingTop:16,gap:8}}>{[
@@ -67,11 +68,11 @@ function AbaDoDock({nome,ativa}:{nome:keyof TabParams;ativa:keyof TabParams}){
 }
 function BarraInferior({ ativa }: { ativa: keyof TabParams }) {
   const {cores,escuro,escalaTexto}=useMani(),insets=useSafeAreaInsets();
-  return <View style={{backgroundColor:cores.fundo,paddingHorizontal:escalaTexto>1?4:12,paddingTop:12,paddingBottom:Math.max(insets.bottom,12)}}><View accessibilityRole="tablist" style={[{width:'100%',maxWidth:680,alignSelf:'center',flexDirection:'row',alignItems:'center',paddingHorizontal:escalaTexto>1?0:6,paddingVertical:8,borderRadius:28,backgroundColor:cores.superficie},relevo(escuro,true)]}>{abasVisiveis.map(nome=><AbaDoDock key={nome} nome={nome} ativa={ativa}/>)}</View></View>;
+  return <View style={{backgroundColor:cores.fundo,paddingHorizontal:escalaTexto>1?4:12,paddingTop:12,paddingBottom:Math.max(insets.bottom,12)}}><View nativeID="mani-dock" accessibilityRole="tablist" style={[{width:'100%',maxWidth:680,alignSelf:'center',flexDirection:'row',alignItems:'center',paddingHorizontal:escalaTexto>1?0:6,paddingVertical:8,borderRadius:28,backgroundColor:cores.superficie},relevo(escuro,true)]}>{abasVisiveis.map(nome=><AbaDoDock key={nome} nome={nome} ativa={ativa}/>)}</View></View>;
 }
 
 export function Navigation() {
-  const { cores, escuro, mensagem, avisar,escalaTexto } = useMani();
+  const { cores, escuro, mensagem, avisar,escalaTexto,leitura } = useMani();
   const [ativa, setAtiva] = useState<keyof TabParams>('Inicio');
   const {width}=useWindowDimensions();
   const desktop=Platform.OS==='web'&&width>=1000;
@@ -81,9 +82,10 @@ export function Navigation() {
     onPanResponderRelease: (_e, g) => { if (g.dx > 64 && Math.abs(g.dy) < 40 && ref.canGoBack()) ref.goBack(); },
   }), []);
   const base = escuro ? DarkTheme : DefaultTheme;
-  return <View style={{ flex: 1, backgroundColor: cores.fundo,flexDirection:desktop?'row':'column' }} {...gesto.panHandlers}>
+  return <View nativeID={leitura.altoContraste?'mani-leitura-reforcada':'mani-interface'} style={{ flex: 1, backgroundColor: cores.fundo,flexDirection:desktop?'row':'column' }} {...gesto.panHandlers}>
     {desktop&&<MenuLateral ativa={ativa}/>}
     <View style={{flex:1,minWidth:0}}>
+    {desktop&&<View nativeID="mani-cabecalho" style={{marginHorizontal:20,marginTop:12,marginBottom:4,paddingHorizontal:18,paddingVertical:12,borderRadius:20,backgroundColor:cores.superficie,flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:16}}><View style={{flex:1,minWidth:0}}><Text style={{fontFamily:'ManiTitulo',fontSize:15*escalaTexto,color:cores.texto}}>Cuidado que cria raízes.</Text><Text style={{fontFamily:'ManiTexto',fontSize:13*escalaTexto,color:cores.secundario}}>Informação pública, perto de você.</Text></View><Pressable accessibilityRole="button" accessibilityLabel="Sobre o projeto" onPress={()=>ref.isReady()&&ref.navigate('Expansao')} style={{padding:12,borderRadius:16,flexDirection:'row',gap:8,alignItems:'center'}}><Icone nome="information-circle-outline"/><Text style={{fontFamily:'ManiTexto',fontSize:14*escalaTexto,color:cores.texto}}>Sobre</Text></Pressable></View>}
     <NavigationContainer ref={ref} onReady={() => {
       const estado = ref.getRootState();
       setTelaAtual(estado?.routes[estado.index]?.name??'Principal');
@@ -98,7 +100,7 @@ export function Navigation() {
       if (aba && aba in icones) setAtiva(aba==='Salvos'?'Perfil':aba as keyof TabParams);
       else if (estado) setAtiva(abaDaFicha[estado.routes[estado.index]?.name] ?? 'Inicio');
     }} theme={{ ...base, colors: { ...base.colors, primary: cores.primario, background: cores.fundo, card: cores.superficie, text: cores.texto, border: cores.linha } }} linking={{
-      prefixes: ['mani://'], config: { screens: { Principal: { screens: { Inicio: '', Locais: 'locais', Mani:'mani', Buscar: 'buscar', Salvos: 'salvos', Perfil: 'perfil' } }, Soro: 'soro', Medicamento: 'medicamento/:id', Unidade: 'unidade/:id', Fontes: 'fontes', Privacidade: 'privacidade', Expansao: 'sobre',Farmacias:'farmacias',Rede:'rede',LocalRede:'local/:uf/:id',Contatos:'contatos',Vacinas:'vacinas',Campanhas:'campanhas' } },
+      prefixes: ['mani://'], config: { screens: { Principal: { screens: { Inicio: '', Locais: 'locais', Mani:'mani', Buscar: 'buscar', Salvos: 'salvos', Perfil: 'perfil' } }, Soro: 'soro', Medicamento: 'medicamento/:id', Unidade: 'unidade/:id', Fontes: 'fontes', Privacidade: 'privacidade', Expansao: 'sobre',Farmacias:'farmacias',Rede:'rede',LocalRede:'local/:uf/:id',Contatos:'contatos',Vacinas:'vacinas',Campanhas:'campanhas',CompararChat:'comparar-chat' } },
     }}>
       <Stack.Navigator screenOptions={{ headerShadowVisible: false, headerTintColor: cores.primario, headerStyle: { backgroundColor: cores.fundo }, headerTitleStyle: { fontFamily: 'ManiTitulo',fontSize:18*escalaTexto }, headerBackButtonDisplayMode: 'minimal', gestureEnabled: true, contentStyle: { backgroundColor: cores.fundo } }}>
         <Stack.Screen name="Principal" component={Abas} options={{ headerShown: false }} />
@@ -114,6 +116,7 @@ export function Navigation() {
         <Stack.Screen name="Contatos" component={ContatosRapidos} options={{title:'Contatos rápidos'}}/>
         <Stack.Screen name="Vacinas" component={Vacinacao} options={{title:'Vacinação e campanhas'}}/>
         <Stack.Screen name="Campanhas" component={CalendarioSaude} options={{title:'Campanhas do mês'}}/>
+        <Stack.Screen name="CompararChat" component={CompararConversa} options={{title:'Jeitos de conversar'}}/>
       </Stack.Navigator>
     </NavigationContainer>
     {!!mensagem && <View accessibilityLiveRegion="polite" style={[estilos.mensagem, { backgroundColor: cores.suave, borderColor: cores.linha }]}><Text style={{ color: cores.texto, fontSize: 15*escalaTexto, lineHeight: 22*escalaTexto, flex: 1 }}>{mensagem}</Text><Pressable onPress={() => avisar('')} accessibilityRole="button" accessibilityLabel="Fechar mensagem" style={estilos.fechar}><Icone nome="close-outline" tamanho={24} /></Pressable></View>}

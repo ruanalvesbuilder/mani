@@ -82,3 +82,12 @@ test('guia prioriza emergência e encaminha serviço sem diagnóstico ou estoque
  assert.equal(responderGuia('Fui picado por cobra, quero a história da Mani').urgente,true);
  assert.match(responderGuia('quem é a Mani').texto,/lenda indígena/);
 });
+
+test('guia mantém região válida na continuação sem herdar cidade ambígua',()=>{
+ const anterior={uf:'MT',municipio:'Cuiabá'};
+ assert.equal(responderGuia('e vacina?',anterior).acoes.find(a=>a.destino==='rede')?.municipio,'Cuiabá');
+ assert.equal(responderGuia('e farmácias em São Paulo SP?',anterior).acoes.find(a=>a.destino==='farmacias')?.uf,'SP');
+ assert.equal(responderGuia('e farmácia em Bom Jesus?',anterior).acoes.find(a=>a.destino==='farmacias')?.uf,undefined);
+ assert.equal(responderGuia('e vacina?',{uf:'XX',municipio:'Inventada'}).acoes.find(a=>a.destino==='rede')?.uf,undefined);
+ assert.equal(responderGuia('socorro, falta de ar',anterior).acoes[0].valor,'192');
+});

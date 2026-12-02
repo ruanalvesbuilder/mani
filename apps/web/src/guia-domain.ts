@@ -5,9 +5,12 @@ import { HISTORIA_MANI } from './voz';
 
 export type AcaoGuia = { titulo: string; destino: 'soro'|'rede'|'farmacias'|'buscar'|'vacinas'|'campanhas'|'contatos'|'ligar'; valor?: string; uf?: string; municipio?: string };
 export type RespostaGuia = { texto: string; urgente?: boolean; acoes: AcaoGuia[] };
-export function detectarCidade(texto: string) {
+function cidadesMencionadas(texto:string){
   const t=normalizar(texto);
-  const candidatas=redeMetadata.cidades.filter(c=>{const nome=normalizar(c.municipio);return t===nome||t.includes(`em ${nome}`)||t.includes(`cidade de ${nome}`);});
+  return redeMetadata.cidades.filter(c=>{const nome=normalizar(c.municipio);return t===nome||t===`${nome} ${c.uf?.toLowerCase()}`||t.includes(`em ${nome}`)||t.includes(`cidade de ${nome}`);});
+}
+export function detectarCidade(texto: string) {
+  const t=normalizar(texto),candidatas=cidadesMencionadas(texto);
   candidatas.sort((a,b)=>b.municipio.length-a.municipio.length);
   const primeira=candidatas[0];
   if(!primeira)return undefined;
@@ -15,9 +18,11 @@ export function detectarCidade(texto: string) {
   const comUF=mesma.find(c=>new RegExp(`\\b${c.uf?.toLowerCase()}\\b`).test(t));
   return comUF??(mesma.length===1?primeira:undefined);
 }
-export function responderGuia(texto: string): RespostaGuia {
+export function responderGuia(texto: string,anterior?:{uf:string;municipio:string}): RespostaGuia {
   const t=normalizar(texto),cidade=detectarCidade(texto);
-  const regiao=cidade?{uf:cidade.uf??undefined,municipio:cidade.municipio}:{};
+  const valida=anterior&&redeMetadata.cidades.some(c=>c.uf===anterior.uf&&c.municipio===anterior.municipio);
+  // Nome ambíguo novo nunca herda silenciosamente a cidade anterior.
+  const regiao=cidade?{uf:cidade.uf??undefined,municipio:cidade.municipio}:valida&&!cidadesMencionadas(texto).length?anterior:{};
   if(/\b(cobra|cobras|escorpiao|escorpioes|aranha|aranhas|lagarta|lagartas)\b|picad[oa]|mordid[oa]/.test(t))return {
     urgente:true,texto:`Se houve picada ou acidente com animal peçonhento, procure atendimento imediatamente. Ligue 192 para orientação de urgência. Não espere uma conversa aqui para buscar ajuda.${cidade?` Posso mostrar serviços cadastrados em ${cidade.municipio}, ${cidade.uf}.`:' Permita sua localização ou informe cidade e estado para encontrar serviços.'} A equipe de saúde é quem avalia a necessidade e o tipo de soro.`,
     acoes:[{titulo:'Ligar SAMU 192',destino:'ligar',valor:'192'},{titulo:'Disque-Intoxicação',destino:'ligar',valor:'08007226001'},{titulo:'Ver pronto atendimento',destino:'rede',valor:'urgencia',...regiao},{titulo:'Referências de soro (piloto MT)',destino:'soro'}],

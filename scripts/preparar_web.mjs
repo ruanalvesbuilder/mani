@@ -14,12 +14,14 @@ html = html.replace('</head>', '<link rel="stylesheet" href="/interacao.css"></h
 await writeFile(join(dist, 'index.html'), html);
 await writeFile(join(dist,'interacao.css'), `[role="button"],[role="tab"]{touch-action:manipulation;transition:background-color 160ms ease-out,transform 160ms ease-out,opacity 160ms ease-out} [role="button"]:active,[role="tab"]:active{transform:scale(.975)} [role="button"]:focus-visible,[role="tab"]:focus-visible{outline:3px solid #B64F31;outline-offset:3px} @media(hover:hover){[role="button"]:hover{filter:brightness(.96)}} [id^="preferencia-"] input[role="switch"]{width:calc(100% + 16px)!important;height:calc(100% + 16px)!important;top:-8px!important;left:-8px!important}[id^="preferencia-"]:focus-within{outline:3px solid #B64F31;outline-offset:3px} @media(prefers-reduced-motion:reduce){[role="button"],[role="tab"]{transition:none;transform:none!important}[id^="preferencia-"] *{transition:none!important}}`);
 await appendFile(join(dist,'interacao.css'), '\n'+await readFile(join(raiz,'apps/web/styles/contraste.css'),'utf8'));
+await appendFile(join(dist,'interacao.css'), '\n'+await readFile(join(raiz,'apps/web/styles/superficies.css'),'utf8'));
 await writeFile(join(dist, 'registrar-sw.js'), `if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(()=>{/* Consulta online continua funcionando. */});}`);
 await writeFile(join(dist, 'manifest.webmanifest'), JSON.stringify({ name: 'Mani — Sua saúde, mais perto', short_name: 'Mani', start_url: '/', display: 'standalone', background_color: '#FAF5EA', theme_color: '#34283F', lang: 'pt-BR', description: 'Serviços públicos de saúde em um só lugar.', icons: [{ src: '/icone-app.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }, { src: '/icone-app.png', sizes: '1024x1024', type: 'image/png', purpose: 'any' }] }));
 await copyFile(join(raiz, 'apps/web/assets/brand/marca/icone-app.svg'), join(dist, 'icone-app.svg'));
 await copyFile(join(raiz, 'apps/web/assets/brand/marca/icone-app.png'), join(dist, 'icone-app.png'));
 await copyFile(join(raiz,'THIRD_PARTY_NOTICES.txt'),join(dist,'THIRD_PARTY_NOTICES.txt'));
 await copyFile(join(raiz,'LICENSE'),join(dist,'LICENSE.txt'));
+await copyFile(join(raiz,'NOTICE'),join(dist,'NOTICE.txt'));
 // Arquivos estáveis de dados: atualização independente do bundle do aplicativo.
 await mkdir(join(dist, 'dados/rede'), { recursive: true });
 for (const uf of ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO']) {

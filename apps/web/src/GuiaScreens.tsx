@@ -12,15 +12,16 @@ import campanhas from '../../../data/campanhas.json';
 import { dataBrasileira, telefoneUri } from './domain';
 import { ACOLHIMENTO_MANI } from './voz';
 import { relevo, usePressao } from './efeitos';
+import { useConversa } from './ConversaContext';
 
 function SugestaoMani({titulo,icone,onPress}:{titulo:string;icone:React.ComponentProps<typeof Icone>['nome'];onPress:()=>void}){
  const {cores,escuro}=useMani(),toque=usePressao();
  return <Animated.View style={[{flexGrow:1,flexBasis:145},toque.estilo]}><Pressable accessibilityRole="button" accessibilityLabel={titulo} onPress={onPress} onPressIn={toque.pressionar} onPressOut={toque.soltar} style={({pressed})=>[{flex:1,padding:16,borderRadius:16,minHeight:108,gap:10,backgroundColor:pressed?cores.suave:cores.superficie},relevo(escuro)]}><Icone nome={icone} tamanho={25}/><Texto tipo="label">{titulo}</Texto></Pressable></Animated.View>;
 }
 
-export function GuiaMani() {
+export function GuiaMani({compacto=false}:{compacto?:boolean}) {
   const {cores,escuro,abrir,escalaTexto}=useMani(),nav=useNavigation<NativeStackNavigationProp<RootParams>>(),{width}=useWindowDimensions(),enviarToque=usePressao();
-  const [texto,setTexto]=useState(''),[mensagens,setMensagens]=useState<Array<{usuario:string;resposta:RespostaGuia}>>([]);
+  const {texto,setTexto,mensagens,enviar,limpar}=useConversa();
   const scroll=useRef<React.ComponentRef<typeof ScrollView>>(null);
   const agir=(a:AcaoGuia)=>{
     if(a.destino==='ligar')void abrir(telefoneUri(a.valor??'192'));
@@ -30,10 +31,9 @@ export function GuiaMani() {
     else if(a.destino==='campanhas')nav.navigate('Campanhas');
     else nav.navigate(a.destino==='soro'?'Soro':a.destino==='vacinas'?'Vacinas':'Contatos');
   };
-  const enviar=(valor=texto)=>{if(!valor.trim())return;setMensagens(m=>[...m,{usuario:valor.trim(),resposta:responderGuia(valor)}].slice(-20));setTexto('');};
   return <KeyboardAvoidingView style={{flex:1,backgroundColor:cores.fundo}} behavior={Platform.OS==='ios'?'padding':undefined}>
-    <View style={{backgroundColor:cores.superficie,paddingHorizontal:20,paddingVertical:12}}><View style={{width:'100%',maxWidth:880,alignSelf:'center',flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:12}}><View style={{gap:2,flex:1,minWidth:0}}><Texto tipo="label">Fale com a Mani</Texto><Texto tipo="small" cor={cores.secundario}>Um caminho até o cuidado.</Texto></View><Botao titulo="192" tonal icone="call-outline" onPress={()=>abrir('tel:192')}/></View></View>
-    <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={{padding:width>=1000?32:20,gap:28,flexGrow:1}}>
+    <View style={{backgroundColor:cores.superficie,paddingHorizontal:compacto?12:20,paddingVertical:compacto?8:12}}><View style={{width:'100%',maxWidth:880,alignSelf:'center',flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:12}}><View style={{gap:2,flex:1,minWidth:0}}><Texto tipo="label">Fale com a Mani</Texto>{!compacto&&<Texto tipo="small" cor={cores.secundario}>Um caminho até o cuidado.</Texto>}</View><Botao titulo="192" tonal icone="call-outline" onPress={()=>abrir('tel:192')}/></View></View>
+    <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={{padding:compacto?12:width>=1000?32:20,gap:28,flexGrow:1}}>
       <View style={{width:'100%',maxWidth:880,alignSelf:'center',gap:28,flex:1}}>
         {!mensagens.length&&<>
           <View style={{alignItems:'center',gap:8,paddingTop:width>=1000?18:0,paddingBottom:8}}><Mascote tamanho={width>=1000?128:72}/><Texto tipo="title">Oi, eu sou a Mani.</Texto><View style={{maxWidth:490}}><Texto>{ACOLHIMENTO_MANI}</Texto></View></View>
@@ -50,7 +50,7 @@ export function GuiaMani() {
           <View accessibilityLiveRegion="polite" style={[{backgroundColor:m.resposta.urgente?cores.perigoFundo:cores.superficie,padding:22,borderRadius:16,borderTopLeftRadius:5,gap:18},relevo(escuro)]}><View style={s.row}><Icone nome={m.resposta.urgente?'call-outline':'chatbubble-ellipses-outline'} tamanho={20} cor={m.resposta.urgente?cores.perigo:cores.primario}/><Texto tipo="label" cor={m.resposta.urgente?cores.perigo:cores.primario}>Mani</Texto></View><Texto>{m.resposta.texto}</Texto><View style={s.row}>{m.resposta.acoes.map(a=><Botao key={a.titulo} titulo={a.titulo} perigo={a.destino==='ligar'&&a.valor==='192'} tonal={a.destino!=='ligar'} onPress={()=>agir(a)}/>)}</View></View>
         </View>)}
         {!!mensagens.length&&<Texto tipo="small" cor={cores.secundario}>Não é orientação médica. Em uma emergência, ligue 192.</Texto>}
-        {!!mensagens.length&&<Botao titulo="Limpar conversa" tonal onPress={()=>setMensagens([])}/>}
+        {!!mensagens.length&&<Botao titulo="Limpar conversa" tonal onPress={limpar}/>}
       </View>
     </ScrollView>
     <View style={{paddingHorizontal:20,paddingTop:12,paddingBottom:14,backgroundColor:cores.fundo,gap:9}}><View style={[{flexDirection:'row',gap:10,width:'100%',maxWidth:880,alignSelf:'center',alignItems:'flex-end',backgroundColor:cores.superficie,borderRadius:24,padding:8},relevo(escuro,true)]}><TextInput value={texto} onChangeText={setTexto} accessibilityLabel="Mensagem para a Mani" placeholder="Conte com a Mani…" placeholderTextColor={cores.secundario} maxLength={600} multiline style={{flex:1,minHeight:48*escalaTexto,maxHeight:120*escalaTexto,padding:12,color:cores.texto,fontSize:17*escalaTexto,lineHeight:26*escalaTexto,fontFamily:'ManiTexto'}}/><Animated.View style={enviarToque.estilo}><Pressable accessibilityRole="button" accessibilityLabel="Enviar mensagem" onPress={()=>enviar()} onPressIn={enviarToque.pressionar} onPressOut={enviarToque.soltar} disabled={!texto.trim()} style={[{width:48,height:48,borderRadius:24,backgroundColor:cores.primario,alignItems:'center',justifyContent:'center',opacity:texto.trim()?1:.4},texto.trim()?relevo(escuro):{}]}><Icone nome="arrow-up" cor={cores.branco}/></Pressable></Animated.View></View><View style={{width:'100%',maxWidth:880,alignSelf:'center'}}><Texto tipo="small" cor={cores.secundario}>Não envie CPF, receitas ou dados pessoais.</Texto></View></View>

@@ -14,4 +14,5 @@ export type RootParams = {
   Contatos: undefined;
   Vacinas: undefined;
   Campanhas: undefined;
+  CompararChat: undefined;
 };

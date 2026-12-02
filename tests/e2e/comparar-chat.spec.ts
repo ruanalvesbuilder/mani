@@ -1,0 +1,21 @@
+import {expect,test} from '@playwright/test';
+test('duas apresentações preservam a conversa ao recolher e retomar',async({page},info)=>{
+ await page.goto('/perfil');await page.getByRole('button',{name:'Comparar jeitos de conversar',exact:true}).click();
+ await expect(page).toHaveURL(/comparar-chat/);
+ const campo=page.getByRole('textbox',{name:'Mensagem para a Mani'});
+ await campo.fill('Cuiabá MT');await page.getByRole('button',{name:'Enviar mensagem',exact:true}).click();
+ await expect(page.getByText('Encontrei Cuiabá, MT.',{exact:false})).toBeVisible();
+ await page.screenshot({path:`artifacts/chat-painel-${info.project.name}.png`,animations:'disabled'});
+ await page.getByRole('button',{name:'Recolher conversa',exact:true}).click();
+ await expect(campo).toHaveCount(0);
+ await page.getByRole('button',{name:'Retomar conversa',exact:true}).click();
+ await expect(page.getByText('Encontrei Cuiabá, MT.',{exact:false})).toBeVisible();
+ await page.getByRole('button',{name:'Caixa recolhível',exact:true}).click();
+ await expect(page.getByText('Encontrei Cuiabá, MT.',{exact:false})).toBeVisible();
+ await page.screenshot({path:`artifacts/chat-caixa-${info.project.name}.png`,animations:'disabled'});
+ await page.getByRole('button',{name:'Recolher conversa',exact:true}).click();
+ await page.getByRole('tab',{name:'Mani',exact:true}).click();
+ await expect(page.getByText('Encontrei Cuiabá, MT.',{exact:false})).toBeVisible();
+ await page.getByRole('button',{name:'Limpar conversa',exact:true}).click();
+ await expect(page.getByText('Encontrei Cuiabá, MT.',{exact:false})).toHaveCount(0);
+});
