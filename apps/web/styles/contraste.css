@@ -1,5 +1,19 @@
-/* Só atua quando o navegador informa uma paleta de contraste forçado. */
+/* Mantém o checkbox nativo e reforça seu contorno, inclusive no WebKit. */
+.mani-checklist {
+  outline: 2px solid currentColor;
+  outline-offset: 0;
+  border-radius: 4px;
+}
+
+.mani-checklist:focus-visible {
+  outline-width: 3px;
+  outline-offset: 3px;
+}
+
 @media (forced-colors: active) {
+  .mani-checklist {
+    outline-color: ButtonText;
+  }
   [role="button"] {
     border: 1px solid ButtonText;
   }

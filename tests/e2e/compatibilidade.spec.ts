@@ -13,10 +13,13 @@ test('busca por teclado abre ficha e checklist funciona com espaço',async({page
  await expect(page.getByRole('button',{name:/losartana potássica 50mg/})).toBeFocused();
  await page.keyboard.press('Enter');
  const documento=page.getByRole('checkbox',{name:/Documento oficial com foto e CPF/});
+ await expect(documento).toHaveCSS('outline-style','solid');
+ await expect(documento).toHaveCSS('outline-width','2px');
  for(let i=0;i<45;i++){
    await page.keyboard.press('Tab');if(await documento.evaluate(el=>el===document.activeElement))break;
  }
- await expect(documento).toBeFocused();await page.keyboard.press('Space');await expect(documento).toBeChecked();
+ await expect(documento).toBeFocused();await expect(documento).toHaveCSS('outline-width','3px');
+ await page.keyboard.press('Space');await expect(documento).toBeChecked();
  await page.keyboard.press('Space');await expect(documento).not.toBeChecked();
  await page.screenshot({path:`artifacts/compatibilidade-ficha-${info.project.name}.png`});
 });

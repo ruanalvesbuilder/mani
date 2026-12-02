@@ -33,7 +33,9 @@ for(const tema of ['light','dark'] as const)test(`contraste forçado ${tema} pre
     await page.keyboard.press('Tab');
     if(await documento.evaluate(el=>el===document.activeElement))break;
   }
-  await expect(documento).toBeFocused();await page.keyboard.press('Space');
+  await expect(documento).toBeFocused();
+  await expect(documento).toHaveCSS('outline-width','3px');
+  await page.keyboard.press('Space');
   await expect(documento).toBeChecked();
   await page.screenshot({path:`artifacts/contraste-checklist-${tema}-${info.project.name}.png`});
 });
