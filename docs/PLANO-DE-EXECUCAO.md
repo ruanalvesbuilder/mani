@@ -100,7 +100,7 @@ Um ciclo só fecha depois de seu teste prático registrado, com versão, cenári
 | 6 | 4 | Parcial: texto da ficha nacional | E | Compartilhamento explícito de ficha pública sem dados pessoais; homologar entre aparelhos e ampliar tipos |
 | 7 | 4 | Roadmap | E | URL estável, impressão legível e QR testado |
 | 8 | 4 | Parcial: checklist PFPB por item | B | Checklist fiel às regras; unificar destino e homologar; sem atrasar urgência |
-| 9 | 3 | Roadmap | E | Iniciar/parar leitura e compatibilidade com leitor de tela |
+| 9 | 3 | Parcial: resumos por voz nas fichas | E | Iniciar/parar testados na web; homologar áudio e compatibilidade assistiva física; expandir guia |
 | 10 | 3 | Parcial: temas/texto | B | Leitura, foco e reflow homologados; controles adicionais podem evoluir |
 | 11 | 6 | Roadmap | E | Sem coleta desnecessária e regras de representação conferidas |
 | 12 | 5 | Parcial: primeiros cuidados | P/B | Revisão clínica do texto exposto e funcionamento offline seguro |

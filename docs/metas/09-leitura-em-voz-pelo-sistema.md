@@ -5,7 +5,7 @@ Registro de decisão; não declara funcionalidade nova entregue.
 - **Ideia original resumida:** Leitura em voz pelo sistema.
 - **Encaixe:** próxima entrega.
 - **Problema que resolve:** Texto pode não atender quem precisa escutar o conteúdo.
-- **Estado atual real:** Roadmap — próxima entrega. Avaliar síntese de fala local/nativa, português, iniciar/parar, foco e redução de distração. Testar leitor de tela sem fala duplicada e conservar o texto visível.
+- **Estado atual real:** Parcial — resumos de fichas com iniciar/parar, português, cancelamento ao sair e texto preservado. Web e nativo implementados; controles web testados com mecanismo simulado e bundle Android exportado. Falta homologação de áudio e leitor de tela em aparelhos e expansão ao guia. Ver docs/LEITURA-EM-VOZ.md.
 - **Prioridade:** Próxima entrega.
 - **Escopo aceito:** Leitura pelo mecanismo do sistema com iniciar, pausar/parar e texto preservado.
 - **Fica fora:** Leitura automática de informação sensível em voz alta.

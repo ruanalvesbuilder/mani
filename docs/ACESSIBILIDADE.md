@@ -10,6 +10,8 @@ Já existem verificações de movimento reduzido, estados de seleção, recusa d
 
 ## Ainda necessário antes do lançamento
 
+A leitura opcional de resumos das fichas foi implementada com comandos de iniciar/parar e cancelamento ao sair; ver [método e evidências](LEITURA-EM-VOZ.md). Testes de controle da síntese não substituem homologação com leitor de tela ou escuta em aparelho.
+
 - Uso acompanhado com leitor de tela real: TalkBack, VoiceOver e leitor de desktop; conferir anúncios, ordem e retorno de foco após navegar.
 - Texto ampliado e zoom em busca, fichas, guia, campos e rodapé; corrigir cortes e sobreposições encontrados.
 - Teclado em todos os fluxos, incluindo mapa, seleção de estado e histórico; conferir foco visível e ausência de armadilhas.

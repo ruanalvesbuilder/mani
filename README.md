@@ -80,6 +80,8 @@ A exportação Android é JavaScript + assets, não um instalador assinado. O bu
 
 ## Offline e atualização
 
+Fichas de medicamentos, unidades da rede e referências de soro oferecem leitura opcional de um resumo pela voz do sistema, com parada explícita e ao sair da tela. O texto continua disponível. [Plataformas, testes e limites da leitura](docs/LEITURA-EM-VOZ.md).
+
 Na consulta da rede, o painel por estado mostra tamanho, data e versão do pacote salvo e oferece baixar/atualizar/remover. Os bytes são conferidos por SHA-256 antes de substituir a cópia anterior. O cache regional da web fica separado do cache da interface; mapas continuam online. [Funcionamento, testes e limites dos pacotes](docs/PACOTES-OFFLINE.md).
 
 O atualizador agora restaura as saídas anteriores se um importador ou validador falhar. Compara registros por ID e conteúdo, conserva as últimas 30 verificações aprovadas e mostra data, diferenças e histórico na tela Fontes. A comparação não transforma correção cadastral em confirmação de abertura, fechamento ou estoque. Veja [recuperação e transparência](docs/ATUALIZACAO-SEGURA.md).
@@ -119,11 +121,11 @@ Ao entrar no Início, em Locais ou Soro, a Mani solicita localização uma vez p
 
 ## Candidata técnica e voz da Mani
 
-A [situação da candidata](docs/CANDIDATA.md) separa validação técnica de lançamento público: TypeScript, 10 testes TS, 31 Python e 39 E2E aprovados; exportação web e bundle Android gerados. [Evidências por revisão](docs/ENTREGA-2026-12-02.md), incluindo a revisão visual independente e o novo histórico das bases. Android físico, revisão profissional de saúde, acessibilidade e APK/AAB assinado continuam pendentes. A CI de push/PR main e o atualizador diário foram verificados no GitHub.
+A [situação da candidata](docs/CANDIDATA.md) separa validação técnica de lançamento público: TypeScript, 11 testes TS, 31 Python e 45 E2E aprovados; exportação web e bundle Android gerados. [Evidências por revisão](docs/ENTREGA-2026-12-02.md), incluindo a revisão visual independente e o novo histórico das bases. Android físico, revisão profissional de saúde, acessibilidade e APK/AAB assinado continuam pendentes. A CI de push/PR main e o atualizador diário foram verificados no GitHub.
 
 A [voz e história da Mani](docs/VOZ-DA-MANI.md) orientam a personagem acolhedora, direta e adulta. A origem da mandioca é apresentada como lenda, com referência Fiocruz; o guia local responde também a saudações e à história, sem autoridade clínica.
 
-Atribuições: [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt), [inventário de 479 dependências](docs/DEPENDENCIAS.json) e [38 avisos obtidos nas fontes com hashes](licenses/origens.json). Antes da distribuição pública, revisar as lacunas integrais de `jimp-compact`, `structured-headers` e `tr46` descritas na candidata. Os 20 projetos do estudo MIT são candidatos, sem código transplantado nesta entrega; código próprio permanece MIT.
+Atribuições: [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt), [inventário de 480 dependências](docs/DEPENDENCIAS.json) e [38 avisos obtidos nas fontes com hashes](licenses/origens.json). Antes da distribuição pública, revisar as lacunas integrais de `jimp-compact`, `structured-headers` e `tr46` descritas na candidata. Os 20 projetos do estudo MIT são candidatos, sem código transplantado nesta entrega; código próprio permanece MIT.
 
 ## Plano das próximas entregas
 
