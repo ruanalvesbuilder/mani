@@ -1,0 +1,6 @@
+[
+  {"id":"samu","nome":"SAMU","numero":"192","descricao":"Urgências médicas. A central avalia a situação e orienta o atendimento.","emergencia":true,"fonte":"https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/cartilhas/2024/conheca-seus-direitos-no-sus.pdf/@@download/file","consultado_em":"2026-12-01"},
+  {"id":"bombeiros","nome":"Bombeiros","numero":"193","descricao":"Resgate, salvamento e combate a incêndios.","emergencia":true,"fonte":"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/cadernetas-e-cartoes/caderneta-brasileira-da-pessoa-idosa","consultado_em":"2026-12-01"},
+  {"id":"intoxicacao","nome":"Disque-Intoxicação","numero":"0800 722 6001","descricao":"Orientação dos centros de informação toxicológica sobre intoxicações e envenenamentos.","emergencia":false,"fonte":"https://www.gov.br/anvisa/pt-br/assuntos/agrotoxicos/disque-intoxicacao","consultado_em":"2026-12-01"},
+  {"id":"ouvsus","nome":"OuvSUS","numero":"136","descricao":"Informações, manifestações e orientação sobre o SUS. Não substitui o serviço de emergência.","emergencia":false,"fonte":"https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/cartilhas/2024/conheca-seus-direitos-no-sus.pdf/@@download/file","consultado_em":"2026-12-01"}
+]
