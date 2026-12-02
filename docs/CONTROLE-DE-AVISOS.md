@@ -4,6 +4,12 @@
 
 Os arquivos originais de licença preservados continuam sendo conferidos por SHA-256. A comparação dos dois relatórios gerados tolera somente a conversão LF/CRLF do checkout, sem ignorar mudanças no conteúdo dos avisos.
 
+## Licença própria e licenças de terceiros
+
+O cabeçalho do gerador lê `license` do `package.json` raiz: AGPL-3.0-only para o código próprio. Em 02/12/2026 foi corrigida uma referência MIT que havia permanecido nesse cabeçalho após a migração. O diff do relatório altera somente essa identificação; o inventário de 480 dependências e os textos originais dos terceiros permanecem iguais.
+
+Três testes Node conferem coerência do aviso próprio com manifesto/LICENSE, preservação de aviso MIT de terceiro e recuperação das mutações negativas do verificador. A checagem HTTP do Docker e o percurso offline também conferem as duas identificações. O gerador falha se a licença própria estiver ausente; não trata a AGPL da Mani como licença das dependências.
+
 ## Ambiente e limites
 
 O inventário atual é da instalação **Windows x64, Node 24**, incluindo ferramentas transitivas de build. A CI tem um job Windows específico para reproduzir esse ambiente. As ferramentas opcionais Linux/macOS são diferentes; este inventário não é uma relação universal de todos os binários de todas as plataformas, nem identifica exatamente os módulos presentes no bundle final. O job Linux mantém as verificações de produto e build.
