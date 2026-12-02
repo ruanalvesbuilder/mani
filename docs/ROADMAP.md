@@ -37,7 +37,7 @@ Em 01/12/2026, o usuário autorizou antecipar telas e funções enquanto a base 
 - [ ] Testar 30 receitas reais anonimizadas com apoio farmacêutico. As 30 consultas automatizadas atuais são sintéticas.
 - [ ] Teste offline e de acessibilidade em celular Android físico simples.
 - [x] Exercitar busca/checklist, retomada de conversa e recuperação offline em Firefox e WebKit automatizados; [cobertura selecionada e limites](COMPATIBILIDADE.md).
-- [ ] Reforçar a borda do checklist desmarcado no WebKit e conferir contraste, foco e cores forçadas; a aprovação funcional não encerra essa revisão visual.
+- [x] Reforçar a borda do checklist desmarcado no WebKit, com foco separado e cores do sistema em contraste forçado; conferência automatizada/visual delimitada, sem encerrar a homologação assistiva.
 - [x] Aplicar kit Colheita, Rubik, ícone, mascote e animação web com redução de movimento; fallback estático nativo.
 - [x] Ampliar a rede geral e farmácias para 27 UFs, por autorização explícita do mantenedor em 01/12/2026.
 - [ ] Ampliar especificamente as referências de soro além das oito unidades MT, com conferência por fonte estadual.

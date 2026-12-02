@@ -29,4 +29,6 @@ Os [requisitos oficiais do Playwright](https://playwright.dev/docs/intro#system-
 
 O perfil iPhone do WebKit emula dimensões e entrada; não equivale a Safari em iPhone físico. Estes testes não homologam ligações, áudio real, permissões nativas, todos os temas de contraste, leitores de tela ou conteúdo de mapas externos. Android físico, iPhone e revisão assistiva continuam no checklist de lançamento.
 
-A inspeção das capturas também encontrou bordas nativas claras no checklist WebKit. O controle permanece utilizável por teclado, mas esse contraste deve ser tratado na próxima revisão visual antes da homologação assistiva; os testes funcionais não certificam contraste de toda a interface.
+A inspeção das capturas encontrou bordas nativas claras no checklist WebKit. O componente web agora mantém o checkbox nativo, com contorno adicional de 2px na cor secundária do tema e foco de 3px afastado do controle. Em cores forçadas, usa ButtonText e Highlight do sistema. Não altera a seleção por espaço, o clique no rótulo ou as marcações temporárias.
+
+A correção passou nos 12 cenários selecionados (oito Firefox/WebKit e quatro Chromium com cores forçadas claras/escuras). Os testes conferem contorno normal e foco, além da marcação; a inspeção visual confirmou o resultado mobile WebKit e desktop Chromium. Isso não certifica contraste de toda a interface nem substitui leitor de tela/aparelho físico.
