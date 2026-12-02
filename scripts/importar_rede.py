@@ -11,11 +11,17 @@ import math
 from pathlib import Path
 import re
 import unicodedata
+import tempfile
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
 import xml.etree.ElementTree as ET
 
 import ijson
+
+if __package__:
+    from .proveniencia_rede import identificar_origens, conferir_origens
+else:
+    from proveniencia_rede import identificar_origens, conferir_origens
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / '.firecrawl'
@@ -31,10 +37,24 @@ def normalizar(v):
 
 
 def baixar(url, destino):
+    destino = Path(destino)
     destino.parent.mkdir(parents=True, exist_ok=True)
-    with urlopen(Request(url, headers={'User-Agent':'Mani/0.1 (+https://github.com/ruanalvesbuilder/mani)'}), timeout=90) as resposta, destino.open('wb') as arquivo:
-        while bloco := resposta.read(1024 * 1024):
-            arquivo.write(bloco)
+    parcial = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=destino.parent, prefix=destino.name+'.', suffix='.parte', delete=False) as arquivo:
+            parcial = Path(arquivo.name)
+            tamanho = 0
+            with urlopen(Request(url, headers={'User-Agent':'Mani/0.1 (+https://github.com/ruanalvesbuilder/mani)'}), timeout=90) as resposta:
+                previsto = resposta.headers.get('Content-Length')
+                while bloco := resposta.read(1024 * 1024):
+                    arquivo.write(bloco)
+                    tamanho += len(bloco)
+                if not tamanho or (previsto is not None and tamanho != int(previsto)):
+                    raise ValueError('Download incompleto: '+destino.name)
+        parcial.replace(destino)
+    finally:
+        if parcial is not None:
+            parcial.unlink(missing_ok=True)
 
 
 def ler_farmacias(caminho):
@@ -73,6 +93,8 @@ def coordenadas(r):
 
 
 def montar():
+    urls = dict(farmacias=URL_FARMACIAS,cnes=URL_CNES,municipios=URL_IBGE)
+    origens = identificar_origens(CACHE, urls)
     farmacias, atualizado = ler_farmacias(CACHE / 'farmacias.xlsx')
     municipios_raw = json.loads((CACHE / 'municipios-ibge.json').read_text(encoding='utf-8'))
     municipios = {}
@@ -104,6 +126,7 @@ def montar():
             if not tipo or r.get('CO_AMBULATORIAL_SUS') != 'SIM': continue
             unidades.append(dict(id='cnes-'+str(r['CO_CNES']).zfill(7), cnes=str(r['CO_CNES']).zfill(7), nome=r['NO_FANTASIA'], municipio=m['municipio'], uf=m['uf'], endereco=', '.join(str(r.get(k,'')).strip() for k in ['NO_LOGRADOURO','NU_ENDERECO'] if r.get(k)), bairro=r.get('NO_BAIRRO',''), telefone=r.get('NU_TELEFONE') or None, latitude=lat, longitude=lon, tipo=tipo))
     if len(unidades) < 20000: raise ValueError('Extração CNES inesperadamente pequena')
+    conferir_origens(CACHE, origens)
     pasta = ROOT / 'data/rede'; pasta.mkdir(exist_ok=True)
     estados = {}
     for uf in sorted(UFS.values()):
@@ -117,7 +140,7 @@ def montar():
     for m in municipios.values():
         c = centros.get(m['codigo'])
         cidades.append(dict(**m, latitude=round(c[0]/c[2],5) if c else None, longitude=round(c[1]/c[2],5) if c else None, farmacias=(normalizar(m['municipio']),m['uf']) in cidades_farmacias))
-    meta = dict(consultado_em=date.today().isoformat(), farmacia_atualizado_em=atualizado, fontes=dict(farmacias=URL_FARMACIAS,cnes=URL_CNES,municipios=URL_IBGE), totais=dict(farmacias=len(farmacias), unidades=len(unidades), farmacias_com_coordenadas=sum(f['latitude'] is not None for f in farmacias)), estados=estados, cidades=cidades)
+    meta = dict(consultado_em=date.today().isoformat(), farmacia_atualizado_em=atualizado, fontes=urls, origens=origens, totais=dict(farmacias=len(farmacias), unidades=len(unidades), farmacias_com_coordenadas=sum(f['latitude'] is not None for f in farmacias)), estados=estados, cidades=cidades)
     (ROOT / 'data/rede-metadata.json').write_bytes(json.dumps(meta,ensure_ascii=False,separators=(',',':')).encode('utf-8')+b'\n')
     print(json.dumps(meta['totais']), 'UFs', len(estados), 'cruzamentos',cruzamentos)
 

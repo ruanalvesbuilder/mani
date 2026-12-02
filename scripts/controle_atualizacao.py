@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 ARQUIVOS = ('rede-metadata.json', 'campanhas.json', 'calendario.json',
-            'atualizacao.json', 'historico-atualizacoes.json')
+            'atualizacao.json', 'historico-atualizacoes.json', 'fontes/amostra-rede.json')
 
 
 def saidas(root):
@@ -16,7 +16,7 @@ def saidas(root):
         raise ValueError('Saídas de atualização fora da pasta de dados do projeto.')
     caminhos = [dados / nome for nome in ARQUIVOS]
     caminhos.extend((dados / 'rede').glob('*.mani'))
-    if any(p.is_symlink() for p in caminhos):
+    if any(p.is_symlink() or not p.resolve().is_relative_to(dados.resolve()) for p in caminhos):
         raise ValueError('A atualização não aceita saídas simbólicas.')
     return caminhos
 

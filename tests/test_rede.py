@@ -1,4 +1,5 @@
 import json
+import hashlib
 from pathlib import Path
 import unittest
 from urllib.parse import urlparse
@@ -8,6 +9,21 @@ from scripts.validar_rede import validar_rede
 ROOT=Path(__file__).resolve().parents[1]
 
 class RedeNacionalTest(unittest.TestCase):
+    def test_relatorio_publicado_corresponde_aos_metadados_e_registros(self):
+        relatorio=json.loads((ROOT/'data/fontes/amostra-rede.json').read_bytes())
+        metadata=(ROOT/'data/rede-metadata.json').read_bytes()
+        self.assertEqual(relatorio['metadata_sha256'],hashlib.sha256(metadata).hexdigest())
+        self.assertEqual(relatorio['origens'],json.loads(metadata)['origens'])
+        self.assertEqual({r['uf'] for r in relatorio['registros']},set(json.loads(metadata)['estados']))
+        self.assertTrue(all(c['coincide'] for r in relatorio['registros'] for c in r['checks']))
+        self.assertEqual(relatorio['resumo']['campos_comparados'],sum(len(r['checks']) for r in relatorio['registros']))
+        self.assertEqual(relatorio['resumo']['divergencias'],0)
+        for r in relatorio['registros']:
+            pacote=json.loads((ROOT/f"data/rede/{r['uf']}.mani").read_bytes())
+            atual=next(i for i in pacote[r['colecao']] if i['id']==r['id'])
+            for c in r['checks']:
+                if c['campo'] in atual:self.assertEqual(c['obtido'],atual[c['campo']])
+
     def test_integridade_de_todas_as_ufs(self):
         totais=validar_rede()
         self.assertGreater(totais['farmacias'],10000)

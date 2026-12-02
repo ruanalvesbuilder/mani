@@ -1,0 +1,6413 @@
+{
+  "gerado_em": "2026-12-02T13:38:43.365988+00:00",
+  "metodo": "Menor ID por UF: uma farmácia com coordenadas, uma sem e uma unidade, quando existentes. Leitura documental independente da transformação.",
+  "limite": "Amostra documental automatizada; não atesta atendimento, estoque, vigência ou posição física.",
+  "metadata_sha256": "4931f66cfa1241c05238e755eb7c47e6d913717ba4d927eec1e4e66f94412e16",
+  "origens": {
+    "farmacias": {
+      "arquivo": "farmacias.xlsx",
+      "url": "https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/publicacoes/farmacias-participante-do-programa-farmacia-popular/@@download/file",
+      "sha256": "52296daad7912c7279fec38bdab66d375332aafdbff31c011dd364e95b30f344",
+      "bytes": 1885418
+    },
+    "cnes": {
+      "arquivo": "cnes-brasil.zip",
+      "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/CNES/cnes_estabelecimentos_json.zip",
+      "sha256": "5547fa1024147375cfdea71bae14e01589775fe9715bd5c5fd6e356c8fe46e55",
+      "bytes": 68874275
+    },
+    "municipios": {
+      "arquivo": "municipios-ibge.json",
+      "url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios?orderBy=nome",
+      "sha256": "9300fe82e0d7677a4ddfe408b5f995647b38d3ea81c014b81e6b434fc81a434e",
+      "bytes": 2470039
+    }
+  },
+  "resumo": {
+    "registros": 81,
+    "ufs": 27,
+    "campos_comparados": 810,
+    "divergencias": 0,
+    "alertas_endereco": 24
+  },
+  "registros": [
+    {
+      "id": "pf-04521258000194",
+      "uf": "AC",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 19862,
+          "cnpj": "04521258000194"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0843423",
+          "codigo_municipio": "120040"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVENIDA CEARA, 952",
+          "obtido": "AVENIDA CEARA, 952",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CERAMICA",
+          "obtido": "CERAMICA",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "RIO BRANCO",
+          "obtido": "RIO BRANCO",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "AC",
+          "obtido": "AC",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "FARMACIA DO CONSUMIDOR",
+          "obtido": "FARMACIA DO CONSUMIDOR",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "04521258000194",
+          "obtido": "04521258000194",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "rio branco",
+          "obtido": "rio branco",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "AC",
+          "obtido": "AC",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -9.97171,
+          "obtido": -9.97171,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -67.80544,
+          "obtido": -67.80544,
+          "coincide": true
+        }
+      ],
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "AVENIDA CEARA, 952",
+          "cnes": "CEARA, 952",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
+    },
+    {
+      "id": "pf-04509006000140",
+      "uf": "AC",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 18436,
+          "cnpj": "04509006000140"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVE EPITACIO PESSOA, 476",
+          "obtido": "AVE EPITACIO PESSOA, 476",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "PLÁCIDO DE CASTRO",
+          "obtido": "PLÁCIDO DE CASTRO",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "AC",
+          "obtido": "AC",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "SERGIO CARLOS VIEIRA - EPP",
+          "obtido": "SERGIO CARLOS VIEIRA - EPP",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0043303",
+      "uf": "AC",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0043303",
+          "codigo_municipio": "120042"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "UNIDADE BASICA JOAO SANTOS DE ALENCAR",
+          "obtido": "UNIDADE BASICA JOAO SANTOS DE ALENCAR",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "ZONA RURAL",
+          "obtido": "ZONA RURAL",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Rodrigues Alves",
+          "obtido": "Rodrigues Alves",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "AC",
+          "obtido": "AC",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "COMUNIDADE SAO GERONIMO, S/N",
+          "obtido": "COMUNIDADE SAO GERONIMO, S/N",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "ubs",
+          "obtido": "ubs",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -7.80271302,
+          "obtido": -7.80271302,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -72.80772686,
+          "obtido": -72.80772686,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-02684542000237",
+      "uf": "AL",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 7846,
+          "cnpj": "02684542000237"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "8295581",
+          "codigo_municipio": "270240"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVE PRESIDENTE CASTELO BRANCO, 299",
+          "obtido": "AVE PRESIDENTE CASTELO BRANCO, 299",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "DELMIRO GOUVEIA",
+          "obtido": "DELMIRO GOUVEIA",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "AL",
+          "obtido": "AL",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "FARMACIA FARIAS",
+          "obtido": "FARMACIA FARIAS",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "02684542000237",
+          "obtido": "02684542000237",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "delmiro gouveia",
+          "obtido": "delmiro gouveia",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "AL",
+          "obtido": "AL",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -9.3833652376,
+          "obtido": -9.3833652376,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -37.9995122552,
+          "obtido": -37.9995122552,
+          "coincide": true
+        }
+      ],
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "AVE PRESIDENTE CASTELO BRANCO, 299",
+          "cnes": "PRESIDENTE CASTELO BRANCO, 299",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
+    },
+    {
+      "id": "pf-00278292000129",
+      "uf": "AL",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 14552,
+          "cnpj": "00278292000129"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA DOS CAJUEIROS, 65",
+          "obtido": "RUA DOS CAJUEIROS, 65",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "TAPERAGUA",
+          "obtido": "TAPERAGUA",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "MARECHAL DEODORO",
+          "obtido": "MARECHAL DEODORO",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "AL",
+          "obtido": "AL",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "MARIA TEREZA BARROS DE ARAUJO - ME",
+          "obtido": "MARIA TEREZA BARROS DE ARAUJO - ME",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0026042",
+      "uf": "AL",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0026042",
+          "codigo_municipio": "270430"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "CLINEM",
+          "obtido": "CLINEM",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "BENEDITO BENTES",
+          "obtido": "BENEDITO BENTES",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Maceió",
+          "obtido": "Maceió",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "AL",
+          "obtido": "AL",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AV NORMA PIMENTEL, 704",
+          "obtido": "AV NORMA PIMENTEL, 704",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "hospital",
+          "obtido": "hospital",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -9.6498309182,
+          "obtido": -9.6498309182,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -35.7339763641,
+          "obtido": -35.7339763641,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-06626253022805",
+      "uf": "AM",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 14320,
+          "cnpj": "06626253022805"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "4867467",
+          "codigo_municipio": "130260"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVENIDA JOAO VALERIO, 280",
+          "obtido": "AVENIDA JOAO VALERIO, 280",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "NOSSA SENHORA DAS GRACAS",
+          "obtido": "NOSSA SENHORA DAS GRACAS",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "MANAUS",
+          "obtido": "MANAUS",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "AM",
+          "obtido": "AM",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "FARMACIA PAGUE MENOS",
+          "obtido": "FARMACIA PAGUE MENOS",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "06626253022805",
+          "obtido": "06626253022805",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "manaus",
+          "obtido": "manaus",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "AM",
+          "obtido": "AM",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -3.1067949,
+          "obtido": -3.1067949,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -60.0236695,
+          "obtido": -60.0236695,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-03458939000192",
+      "uf": "AM",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 19184,
+          "cnpj": "03458939000192"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA UATUMA, 05",
+          "obtido": "RUA UATUMA, 05",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "PRESIDENTE FIGUEIREDO",
+          "obtido": "PRESIDENTE FIGUEIREDO",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "AM",
+          "obtido": "AM",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "DROGALAR COMERCIO DE MEDICAMENTOS LTDA",
+          "obtido": "DROGALAR COMERCIO DE MEDICAMENTOS LTDA",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0050555",
+      "uf": "AM",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0050555",
+          "codigo_municipio": "130010"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "CENTRO DE SAUDE LAURA RODRIGUES TEIXEIRA CUIUANA",
+          "obtido": "CENTRO DE SAUDE LAURA RODRIGUES TEIXEIRA CUIUANA",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "ZONA RURAL",
+          "obtido": "ZONA RURAL",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Anori",
+          "obtido": "Anori",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "AM",
+          "obtido": "AM",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "COMUNIDADE DO CUIUANA, S/N",
+          "obtido": "COMUNIDADE DO CUIUANA, S/N",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "ubs",
+          "obtido": "ubs",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -3.7453842238,
+          "obtido": -3.7453842238,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -61.6589212418,
+          "obtido": -61.6589212418,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-06626253033912",
+      "uf": "AP",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 14098,
+          "cnpj": "06626253033912"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "2897008",
+          "codigo_municipio": "160030"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA ELIEZER LEVY, 1902",
+          "obtido": "RUA ELIEZER LEVY, 1902",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRAL",
+          "obtido": "CENTRAL",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "MACAPÁ",
+          "obtido": "MACAPÁ",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "AP",
+          "obtido": "AP",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "FARMACIA PAGUE MENOS",
+          "obtido": "FARMACIA PAGUE MENOS",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "06626253033912",
+          "obtido": "06626253033912",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "macapa",
+          "obtido": "macapa",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "AP",
+          "obtido": "AP",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": 0.0391387909,
+          "obtido": 0.0391387909,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -51.0573935509,
+          "obtido": -51.0573935509,
+          "coincide": true
+        }
+      ],
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "RUA ELIEZER LEVY, 1902",
+          "cnes": "ELIZER LEVY, 1902",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
+    },
+    {
+      "id": "pf-03442999000117",
+      "uf": "AP",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 14107,
+          "cnpj": "03442999000117"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "R - LEOPOLDO MACHADO, 2334",
+          "obtido": "R - LEOPOLDO MACHADO, 2334",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "TREM",
+          "obtido": "TREM",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "MACAPÁ",
+          "obtido": "MACAPÁ",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "AP",
+          "obtido": "AP",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "S. T. HABER - ME",
+          "obtido": "S. T. HABER - ME",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0454826",
+      "uf": "AP",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0454826",
+          "codigo_municipio": "160030"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "PMM U B S BR 210",
+          "obtido": "PMM U B S BR 210",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "AMAZONAS",
+          "obtido": "AMAZONAS",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Macapá",
+          "obtido": "Macapá",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "AP",
+          "obtido": "AP",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RODOVIA BR 210, 4521",
+          "obtido": "RODOVIA BR 210, 4521",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "ubs",
+          "obtido": "ubs",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": 0.0874185223,
+          "obtido": 0.0874185223,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -51.0975408554,
+          "obtido": -51.0975408554,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-00114333000141",
+      "uf": "BA",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 14124,
+          "cnpj": "00114333000141"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "8464081",
+          "codigo_municipio": "291980"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "PRA IMACULADA CONCEICAO, 10",
+          "obtido": "PRA IMACULADA CONCEICAO, 10",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "MACAÚBAS",
+          "obtido": "MACAÚBAS",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "BA",
+          "obtido": "BA",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "FARMACIA COSME E DAMIAO",
+          "obtido": "FARMACIA COSME E DAMIAO",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "00114333000141",
+          "obtido": "00114333000141",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "macaubas",
+          "obtido": "macaubas",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "BA",
+          "obtido": "BA",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -13.0236872138,
+          "obtido": -13.0236872138,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -42.6948022842,
+          "obtido": -42.6948022842,
+          "coincide": true
+        }
+      ],
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "PRA IMACULADA CONCEICAO, 10",
+          "cnes": "IMACULADA CONCEICAO, 10",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
+    },
+    {
+      "id": "pf-00093015000141",
+      "uf": "BA",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 19578,
+          "cnpj": "00093015000141"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVE EUNAPIO PELTIER DE QUEIROZ, 408",
+          "obtido": "AVE EUNAPIO PELTIER DE QUEIROZ, 408",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "REMANSO",
+          "obtido": "REMANSO",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "BA",
+          "obtido": "BA",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "LUCIANO FERREIRA DOS SANTOS & CIA LTDA - ME",
+          "obtido": "LUCIANO FERREIRA DOS SANTOS & CIA LTDA - ME",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0001201",
+      "uf": "BA",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0001201",
+          "codigo_municipio": "293135"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "PSF RESIDENCIAL CASTELINHO",
+          "obtido": "PSF RESIDENCIAL CASTELINHO",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "RESIDENCIAL CASTELIN",
+          "obtido": "RESIDENCIAL CASTELIN",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Teixeira de Freitas",
+          "obtido": "Teixeira de Freitas",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "BA",
+          "obtido": "BA",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA",
+          "obtido": "RUA",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "ubs",
+          "obtido": "ubs",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -17.5532395885,
+          "obtido": -17.5532395885,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -39.7175717354,
+          "obtido": -39.7175717354,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-00366966000147",
+      "uf": "CE",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 17130,
+          "cnpj": "00366966000147"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "8278962",
+          "codigo_municipio": "231020"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA CEL MEIRELES, 157",
+          "obtido": "RUA CEL MEIRELES, 157",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "PARACURU",
+          "obtido": "PARACURU",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "CE",
+          "obtido": "CE",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "DROGARIAS ULTRA POPULAR",
+          "obtido": "DROGARIAS ULTRA POPULAR",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "00366966000147",
+          "obtido": "00366966000147",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "paracuru",
+          "obtido": "paracuru",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "CE",
+          "obtido": "CE",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -3.4095653106,
+          "obtido": -3.4095653106,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -39.0297111869,
+          "obtido": -39.0297111869,
+          "coincide": true
+        }
+      ],
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "RUA CEL MEIRELES, 157",
+          "cnes": "CORONEL MEIRELES, 157",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
+    },
+    {
+      "id": "pf-00061207000176",
+      "uf": "CE",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 9083,
+          "cnpj": "00061207000176"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "OSCAR ARARIPE",
+          "obtido": "OSCAR ARARIPE",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "BOM JARDIM",
+          "obtido": "BOM JARDIM",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "FORTALEZA",
+          "obtido": "FORTALEZA",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "CE",
+          "obtido": "CE",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "FARMACIA LOIOLA LTDA",
+          "obtido": "FARMACIA LOIOLA LTDA",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0039640",
+      "uf": "CE",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0039640",
+          "codigo_municipio": "230425"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "UBS RITA PESSOA DA CUNHA",
+          "obtido": "UBS RITA PESSOA DA CUNHA",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "SOLIDAO",
+          "obtido": "SOLIDAO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Cruz",
+          "obtido": "Cruz",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "CE",
+          "obtido": "CE",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "SOLIDAO, S/N",
+          "obtido": "SOLIDAO, S/N",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "ubs",
+          "obtido": "ubs",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -2.94598,
+          "obtido": -2.94598,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -40.416505,
+          "obtido": -40.416505,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-00447821000766",
+      "uf": "DF",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 3789,
+          "cnpj": "00447821000766"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "4038002",
+          "codigo_municipio": "530010"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "C 12, S/N",
+          "obtido": "C 12, S/N",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "TAGUATINGA CENTRO (TAGUATINGA)",
+          "obtido": "TAGUATINGA CENTRO (TAGUATINGA)",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "BRASÍLIA",
+          "obtido": "BRASÍLIA",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "DF",
+          "obtido": "DF",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "DROGARIA ROSARIO FL 306",
+          "obtido": "DROGARIA ROSARIO FL 306",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "00447821000766",
+          "obtido": "00447821000766",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "brasilia",
+          "obtido": "brasilia",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "DF",
+          "obtido": "DF",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -15.834889,
+          "obtido": -15.834889,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -48.056829,
+          "obtido": -48.056829,
+          "coincide": true
+        }
+      ],
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "C 12, S/N",
+          "cnes": "Q C 12 BLOCO J LOTE 04 E 10 LOJA 01 SOBRELOJA, S/N",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
+    },
+    {
+      "id": "pf-00061325000184",
+      "uf": "DF",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 3714,
+          "cnpj": "00061325000184"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "EQNO 11/13 BL F, S/N",
+          "obtido": "EQNO 11/13 BL F, S/N",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CEILANDIA NORTE (CEILANDIA)",
+          "obtido": "CEILANDIA NORTE (CEILANDIA)",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "BRASÍLIA",
+          "obtido": "BRASÍLIA",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "DF",
+          "obtido": "DF",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "DROGARIA FARMAFUJI",
+          "obtido": "DROGARIA FARMAFUJI",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0010456",
+      "uf": "DF",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0010456",
+          "codigo_municipio": "530010"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "HOSPITAL DE BASE DO DISTRITO FEDERAL",
+          "obtido": "HOSPITAL DE BASE DO DISTRITO FEDERAL",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "ASA SUL",
+          "obtido": "ASA SUL",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Brasília",
+          "obtido": "Brasília",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "DF",
+          "obtido": "DF",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "SMHS QUADRA 101 AREA ESPECIAL, 001",
+          "obtido": "SMHS QUADRA 101 AREA ESPECIAL, 001",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "hospital",
+          "obtido": "hospital",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -15.7997795347,
+          "obtido": -15.7997795347,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -47.8897047043,
+          "obtido": -47.8897047043,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-00967553000118",
+      "uf": "ES",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 16422,
+          "cnpj": "00967553000118"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0733350",
+          "codigo_municipio": "320390"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVE VITORIA, 350",
+          "obtido": "AVE VITORIA, 350",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "NOVA VENÉCIA",
+          "obtido": "NOVA VENÉCIA",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "ES",
+          "obtido": "ES",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "FARMACENTER",
+          "obtido": "FARMACENTER",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "00967553000118",
+          "obtido": "00967553000118",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "nova venecia",
+          "obtido": "nova venecia",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "ES",
+          "obtido": "ES",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -18.7110390148,
+          "obtido": -18.7110390148,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -40.3981876373,
+          "obtido": -40.3981876373,
+          "coincide": true
+        }
+      ],
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "AVE VITORIA, 350",
+          "cnes": "AVENIDA VITORIA, 350",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
+    },
+    {
+      "id": "pf-00235538000185",
+      "uf": "ES",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 24627,
+          "cnpj": "00235538000185"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVENIDA BELO HORIZONTE, 1184",
+          "obtido": "AVENIDA BELO HORIZONTE, 1184",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "NOVA CARAPINA I",
+          "obtido": "NOVA CARAPINA I",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "SERRA",
+          "obtido": "SERRA",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "ES",
+          "obtido": "ES",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "DROGARIA DO POSTO LTDA ME",
+          "obtido": "DROGARIA DO POSTO LTDA ME",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0011738",
+      "uf": "ES",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0011738",
+          "codigo_municipio": "320530"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "HOSPITAL SANTA RITA DE CASSIA",
+          "obtido": "HOSPITAL SANTA RITA DE CASSIA",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "SANTA CECILIA",
+          "obtido": "SANTA CECILIA",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Vitória",
+          "obtido": "Vitória",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "ES",
+          "obtido": "ES",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVENIDA MARECHAL CAMPOS, 1579",
+          "obtido": "AVENIDA MARECHAL CAMPOS, 1579",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "hospital",
+          "obtido": "hospital",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -20.2975166,
+          "obtido": -20.2975166,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -40.3173521,
+          "obtido": -40.3173521,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-00032532000100",
+      "uf": "GO",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 722,
+          "cnpj": "00032532000100"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "8330131",
+          "codigo_municipio": "520110"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVE TIRADENTES, 322",
+          "obtido": "AVE TIRADENTES, 322",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "ANÁPOLIS",
+          "obtido": "ANÁPOLIS",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "GO",
+          "obtido": "GO",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "DROGALUCIA",
+          "obtido": "DROGALUCIA",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "00032532000100",
+          "obtido": "00032532000100",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "anapolis",
+          "obtido": "anapolis",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "GO",
+          "obtido": "GO",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -16.3193211483,
+          "obtido": -16.3193211483,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -48.9565135865,
+          "obtido": -48.9565135865,
+          "coincide": true
+        }
+      ],
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "AVE TIRADENTES, 322",
+          "cnes": "AV TIRADENTES, 322",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
+    },
+    {
+      "id": "pf-00006486000175",
+      "uf": "GO",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 900,
+          "cnpj": "00006486000175"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "PRA PIRINEUS DA SILVEIRA, 128",
+          "obtido": "PRA PIRINEUS DA SILVEIRA, 128",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "ANICUNS",
+          "obtido": "ANICUNS",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "GO",
+          "obtido": "GO",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "L M CARVALHO & CIA LTDA",
+          "obtido": "L M CARVALHO & CIA LTDA",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0024074",
+      "uf": "GO",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0024074",
+          "codigo_municipio": "520870"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "HOSPITAL MUNICIPAL DA MULHER E MATERNIDADE CELIA CAMARA",
+          "obtido": "HOSPITAL MUNICIPAL DA MULHER E MATERNIDADE CELIA CAMARA",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CONJUNTO VERA CRUZ",
+          "obtido": "CONJUNTO VERA CRUZ",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Goiânia",
+          "obtido": "Goiânia",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "GO",
+          "obtido": "GO",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AV SENADOR CANEDO ESQ AV GERCINA BORGES TEIXEIRA, S/N",
+          "obtido": "AV SENADOR CANEDO ESQ AV GERCINA BORGES TEIXEIRA, S/N",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "hospital",
+          "obtido": "hospital",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -16.7233442929,
+          "obtido": -16.7233442929,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -49.4340133667,
+          "obtido": -49.4340133667,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-01074801000164",
+      "uf": "MA",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 4155,
+          "cnpj": "01074801000164"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "8273855",
+          "codigo_municipio": "210220"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA SANTA HELENA, 85",
+          "obtido": "RUA SANTA HELENA, 85",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "BACURI",
+          "obtido": "BACURI",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "BURITI",
+          "obtido": "BURITI",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "MA",
+          "obtido": "MA",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "FARMACIA CANUTO",
+          "obtido": "FARMACIA CANUTO",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "01074801000164",
+          "obtido": "01074801000164",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "buriti",
+          "obtido": "buriti",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "MA",
+          "obtido": "MA",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -3.941665,
+          "obtido": -3.941665,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -42.915354,
+          "obtido": -42.915354,
+          "coincide": true
+        }
+      ],
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "RUA SANTA HELENA, 85",
+          "cnes": "SANTA HELENA, 85",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
+    },
+    {
+      "id": "pf-00068079000192",
+      "uf": "MA",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 17724,
+          "cnpj": "00068079000192"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVE RIO BRANCO, 359",
+          "obtido": "AVE RIO BRANCO, 359",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "PEDREIRAS",
+          "obtido": "PEDREIRAS",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "MA",
+          "obtido": "MA",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "IONALDO CARDOSO SANTOS",
+          "obtido": "IONALDO CARDOSO SANTOS",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0031895",
+      "uf": "MA",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0031895",
+          "codigo_municipio": "210830"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "UNIDADE BASICA DE SAUDE DA FAMILIA DO JARAGUAIA",
+          "obtido": "UNIDADE BASICA DE SAUDE DA FAMILIA DO JARAGUAIA",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "JARAGUAIA",
+          "obtido": "JARAGUAIA",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Penalva",
+          "obtido": "Penalva",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "MA",
+          "obtido": "MA",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "POVOADO JARAGUAIA, S/N",
+          "obtido": "POVOADO JARAGUAIA, S/N",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "ubs",
+          "obtido": "ubs",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -3.294,
+          "obtido": -3.294,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -45.174,
+          "obtido": -45.174,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-00086860000190",
+      "uf": "MG",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 13441,
+          "cnpj": "00086860000190"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "4516427",
+          "codigo_municipio": "313760"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA PINTO ALVES, 3197",
+          "obtido": "RUA PINTO ALVES, 3197",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "VILA MARIA II",
+          "obtido": "VILA MARIA II",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "LAGOA SANTA",
+          "obtido": "LAGOA SANTA",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "MG",
+          "obtido": "MG",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "DROGARIA SERRA",
+          "obtido": "DROGARIA SERRA",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "00086860000190",
+          "obtido": "00086860000190",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "lagoa santa",
+          "obtido": "lagoa santa",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "MG",
+          "obtido": "MG",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -19.5952965574,
+          "obtido": -19.5952965574,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -43.9081692696,
+          "obtido": -43.9081692696,
+          "coincide": true
+        }
+      ],
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "RUA PINTO ALVES, 3197",
+          "cnes": "PINTO ALVES, 3197",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
+    },
+    {
+      "id": "pf-00083407000120",
+      "uf": "MG",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 22908,
+          "cnpj": "00083407000120"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA CRISTIANO MORAIS, 147",
+          "obtido": "RUA CRISTIANO MORAIS, 147",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "SÃO JOSÉ DO GOIABAL",
+          "obtido": "SÃO JOSÉ DO GOIABAL",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "MG",
+          "obtido": "MG",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "MARCIA MOURO MIQUELAO CARVALHO ME",
+          "obtido": "MARCIA MOURO MIQUELAO CARVALHO ME",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0013706",
+      "uf": "MG",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0013706",
+          "codigo_municipio": "311510"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "CENTRO ODONTOLOGICO DR SEPTIMIO SALERNO",
+          "obtido": "CENTRO ODONTOLOGICO DR SEPTIMIO SALERNO",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Cássia",
+          "obtido": "Cássia",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "MG",
+          "obtido": "MG",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA IRMA PAULINA, 120",
+          "obtido": "RUA IRMA PAULINA, 120",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "ubs",
+          "obtido": "ubs",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -20.5828839988,
+          "obtido": -20.5828839988,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -46.9184285402,
+          "obtido": -46.9184285402,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-00086309000146",
+      "uf": "MS",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 134,
+          "cnpj": "00086309000146"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "2535831",
+          "codigo_municipio": "500020"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AV JULIO MAIA",
+          "obtido": "AV JULIO MAIA",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "ÁGUA CLARA",
+          "obtido": "ÁGUA CLARA",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "MS",
+          "obtido": "MS",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "LABORATORIO DE ANALISE CLINICA FARMANOVA",
+          "obtido": "LABORATORIO DE ANALISE CLINICA FARMANOVA",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "00086309000146",
+          "obtido": "00086309000146",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "agua clara",
+          "obtido": "agua clara",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "MS",
+          "obtido": "MS",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -20.444103,
+          "obtido": -20.444103,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -52.8796061,
+          "obtido": -52.8796061,
+          "coincide": true
+        }
+      ],
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "AV JULIO MAIA",
+          "cnes": "AV JULIO MAIA, 1127",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
+    },
+    {
+      "id": "pf-00062560000170",
+      "uf": "MS",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 7193,
+          "cnpj": "00062560000170"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVE JOSE FERREIRA DA COSTA, 1088",
+          "obtido": "AVE JOSE FERREIRA DA COSTA, 1088",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "COSTA RICA",
+          "obtido": "COSTA RICA",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "MS",
+          "obtido": "MS",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "LOURIVALDO FELIPE ALVES ME",
+          "obtido": "LOURIVALDO FELIPE ALVES ME",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0009709",
+      "uf": "MS",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0009709",
+          "codigo_municipio": "500270"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "EBSERH HOSP UNIV MARIA APARECIDA PEDROSSIAN",
+          "obtido": "EBSERH HOSP UNIV MARIA APARECIDA PEDROSSIAN",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "VILA IPIRANGA",
+          "obtido": "VILA IPIRANGA",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Campo Grande",
+          "obtido": "Campo Grande",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "MS",
+          "obtido": "MS",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "SENADOR FILINTO MULLER, 355",
+          "obtido": "SENADOR FILINTO MULLER, 355",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "hospital",
+          "obtido": "hospital",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -20.499085,
+          "obtido": -20.499085,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -54.616465,
+          "obtido": -54.616465,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-00100160000102",
+      "uf": "MT",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 12672,
+          "cnpj": "00100160000102"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "5628873",
+          "codigo_municipio": "510500"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVE PADRE NAZARENO LANCIOTTI, 733",
+          "obtido": "AVE PADRE NAZARENO LANCIOTTI, 733",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "JAURU",
+          "obtido": "JAURU",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "MT",
+          "obtido": "MT",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "DROGARIA JAURU",
+          "obtido": "DROGARIA JAURU",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "00100160000102",
+          "obtido": "00100160000102",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "jauru",
+          "obtido": "jauru",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "MT",
+          "obtido": "MT",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -15.340061612,
+          "obtido": -15.340061612,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -58.8710814714,
+          "obtido": -58.8710814714,
+          "coincide": true
+        }
+      ],
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "AVE PADRE NAZARENO LANCIOTTI, 733",
+          "cnes": "AVENIDA PADRE NAZARENO LANCIOTTI, 733",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
+    },
+    {
+      "id": "pf-00201828000108",
+      "uf": "MT",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 7407,
+          "cnpj": "00201828000108"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVENIDA JORNALISTA ALVES DE OLIVEIRA, 82",
+          "obtido": "AVENIDA JORNALISTA ALVES DE OLIVEIRA, 82",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CIDADE ALTA",
+          "obtido": "CIDADE ALTA",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "CUIABÁ",
+          "obtido": "CUIABÁ",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "MT",
+          "obtido": "MT",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "H D TEIXEIRA & CIA LTDA",
+          "obtido": "H D TEIXEIRA & CIA LTDA",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0047686",
+      "uf": "MT",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0047686",
+          "codigo_municipio": "510650"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "ESF DO 120",
+          "obtido": "ESF DO 120",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "ZONA RURAL",
+          "obtido": "ZONA RURAL",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Poconé",
+          "obtido": "Poconé",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "MT",
+          "obtido": "MT",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "BR 070 KM 120, S/N",
+          "obtido": "BR 070 KM 120, S/N",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "ubs",
+          "obtido": "ubs",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -15.941797,
+          "obtido": -15.941797,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -57.1089499,
+          "obtido": -57.1089499,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-01518441000142",
+      "uf": "PA",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 6747,
+          "cnpj": "01518441000142"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "8236771",
+          "codigo_municipio": "150270"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVE INTENDENTE NORBERTO LIMA, 601",
+          "obtido": "AVE INTENDENTE NORBERTO LIMA, 601",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "CONCEIÇÃO DO ARAGUAIA",
+          "obtido": "CONCEIÇÃO DO ARAGUAIA",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "PA",
+          "obtido": "PA",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "DROGARIA NACIONAL",
+          "obtido": "DROGARIA NACIONAL",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "01518441000142",
+          "obtido": "01518441000142",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "conceicao do araguaia",
+          "obtido": "conceicao do araguaia",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "PA",
+          "obtido": "PA",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -8.2632431685,
+          "obtido": -8.2632431685,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -49.2653989792,
+          "obtido": -49.2653989792,
+          "coincide": true
+        }
+      ],
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "AVE INTENDENTE NORBERTO LIMA, 601",
+          "cnes": "INTENDENTE NORBERTO LIMA, 601",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
+    },
+    {
+      "id": "pf-00448722000103",
+      "uf": "PA",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 27532,
+          "cnpj": "00448722000103"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVE XINGU, 140",
+          "obtido": "AVE XINGU, 140",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "XINGUARA",
+          "obtido": "XINGUARA",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "PA",
+          "obtido": "PA",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "FRAGA & RODRIGUES DRUGSTORE PRODUTOS FARMACEUTICOS LTDA",
+          "obtido": "FRAGA & RODRIGUES DRUGSTORE PRODUTOS FARMACEUTICOS LTDA",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0007641",
+      "uf": "PA",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0007641",
+          "codigo_municipio": "150240"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "ABSJ",
+          "obtido": "ABSJ",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "IANETAMA",
+          "obtido": "IANETAMA",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Castanhal",
+          "obtido": "Castanhal",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "PA",
+          "obtido": "PA",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "PRESIDENTE GETULIO VARGAS, 3506",
+          "obtido": "PRESIDENTE GETULIO VARGAS, 3506",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "hospital",
+          "obtido": "hospital",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -1.2967909719,
+          "obtido": -1.2967909719,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -47.9223418236,
+          "obtido": -47.9223418236,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-00448987000101",
+      "uf": "PB",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 4191,
+          "cnpj": "00448987000101"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "8295417",
+          "codigo_municipio": "250300"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA SEN FELINTO MULLER, S/N",
+          "obtido": "RUA SEN FELINTO MULLER, S/N",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "CAAPORÃ",
+          "obtido": "CAAPORÃ",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "PB",
+          "obtido": "PB",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "FARMACIA DO TRABALHADOR DO VALE",
+          "obtido": "FARMACIA DO TRABALHADOR DO VALE",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "00448987000101",
+          "obtido": "00448987000101",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "caapora",
+          "obtido": "caapora",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "PB",
+          "obtido": "PB",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -7.5149577475,
+          "obtido": -7.5149577475,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -34.9156782044,
+          "obtido": -34.9156782044,
+          "coincide": true
+        }
+      ],
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "RUA SEN FELINTO MULLER, S/N",
+          "cnes": "RUA SENADOR FELINTO MULLER, S/N",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
+    },
+    {
+      "id": "pf-00148073000125",
+      "uf": "PB",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 12793,
+          "cnpj": "00148073000125"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVENIDA MANDACARU, 347",
+          "obtido": "AVENIDA MANDACARU, 347",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "TREZE DE MAIO",
+          "obtido": "TREZE DE MAIO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "JOÃO PESSOA",
+          "obtido": "JOÃO PESSOA",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "PB",
+          "obtido": "PB",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "DROGARIA JARDIM LTDA",
+          "obtido": "DROGARIA JARDIM LTDA",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0003689",
+      "uf": "PB",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0003689",
+          "codigo_municipio": "250600"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "UNIDADE DE SAUDE PRISIONAL DE ESPERANCA",
+          "obtido": "UNIDADE DE SAUDE PRISIONAL DE ESPERANCA",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Esperança",
+          "obtido": "Esperança",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "PB",
+          "obtido": "PB",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA ALFREDO REGIS, 306",
+          "obtido": "RUA ALFREDO REGIS, 306",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "ubs",
+          "obtido": "ubs",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -7.0192264389,
+          "obtido": -7.0192264389,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -35.8586025238,
+          "obtido": -35.8586025238,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-01143535000184",
+      "uf": "PE",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 51,
+          "cnpj": "01143535000184"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "4207599",
+          "codigo_municipio": "260005"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA CENTO E NOVENTA E TRES, 6",
+          "obtido": "RUA CENTO E NOVENTA E TRES, 6",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CAETES I",
+          "obtido": "CAETES I",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "ABREU E LIMA",
+          "obtido": "ABREU E LIMA",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "PE",
+          "obtido": "PE",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "FARMACIA SOUZA CAETES I",
+          "obtido": "FARMACIA SOUZA CAETES I",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "01143535000184",
+          "obtido": "01143535000184",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "abreu e lima",
+          "obtido": "abreu e lima",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "PE",
+          "obtido": "PE",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -7.9197779,
+          "obtido": -7.9197779,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -34.9335417,
+          "obtido": -34.9335417,
+          "coincide": true
+        }
+      ],
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "RUA CENTO E NOVENTA E TRES, 6",
+          "cnes": "CENTO E NOVENTA E TRES, 6",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
+    },
+    {
+      "id": "pf-00127705000174",
+      "uf": "PE",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 7823,
+          "cnpj": "00127705000174"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "PRA ERNESTO QUEIROZ, 91",
+          "obtido": "PRA ERNESTO QUEIROZ, 91",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "CUSTÓDIA",
+          "obtido": "CUSTÓDIA",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "PE",
+          "obtido": "PE",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "WALDINEIDE G SIQUEIRA - ME",
+          "obtido": "WALDINEIDE G SIQUEIRA - ME",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0000027",
+      "uf": "PE",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0000027",
+          "codigo_municipio": "260290"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "CASA DE SAUDE SANTA HELENA",
+          "obtido": "CASA DE SAUDE SANTA HELENA",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Cabo de Santo Agostinho",
+          "obtido": "Cabo de Santo Agostinho",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "PE",
+          "obtido": "PE",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVN PRESIDENTE GETULIO VARGAS, 428",
+          "obtido": "AVN PRESIDENTE GETULIO VARGAS, 428",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "hospital",
+          "obtido": "hospital",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -8.2801925142,
+          "obtido": -8.2801925142,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -35.0314371459,
+          "obtido": -35.0314371459,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-00441952000140",
+      "uf": "PI",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 17617,
+          "cnpj": "00441952000140"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0724033",
+          "codigo_municipio": "220780"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVE MAL DEODORO, 386",
+          "obtido": "AVE MAL DEODORO, 386",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "PAULISTANA",
+          "obtido": "PAULISTANA",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "PI",
+          "obtido": "PI",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "DROGARIA COELHO",
+          "obtido": "DROGARIA COELHO",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "00441952000140",
+          "obtido": "00441952000140",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "paulistana",
+          "obtido": "paulistana",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "PI",
+          "obtido": "PI",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -8.138816,
+          "obtido": -8.138816,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -41.14629,
+          "obtido": -41.14629,
+          "coincide": true
+        }
+      ],
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "AVE MAL DEODORO, 386",
+          "cnes": "MAL DEODORO, 386",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
+    },
+    {
+      "id": "pf-00264678000181",
+      "uf": "PI",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 6043,
+          "cnpj": "00264678000181"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA TIRADENTES, 03",
+          "obtido": "RUA TIRADENTES, 03",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "CASTELO DO PIAUÍ",
+          "obtido": "CASTELO DO PIAUÍ",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "PI",
+          "obtido": "PI",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "MARIA APARECIDA DA SILVA SOARES ME",
+          "obtido": "MARIA APARECIDA DA SILVA SOARES ME",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0066370",
+      "uf": "PI",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0066370",
+          "codigo_municipio": "220190"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "UBS ITANE FRANCISCO",
+          "obtido": "UBS ITANE FRANCISCO",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "MORRO DO FREI",
+          "obtido": "MORRO DO FREI",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Bom Jesus",
+          "obtido": "Bom Jesus",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "PI",
+          "obtido": "PI",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA DOS JASMINS, S/N",
+          "obtido": "RUA DOS JASMINS, S/N",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "ubs",
+          "obtido": "ubs",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -9.080659,
+          "obtido": -9.080659,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -44.371593,
+          "obtido": -44.371593,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-00081998000104",
+      "uf": "PR",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 25524,
+          "cnpj": "00081998000104"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "8281246",
+          "codigo_municipio": "412710"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVENIDA HORACIO KLABIN, 247-D",
+          "obtido": "AVENIDA HORACIO KLABIN, 247-D",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "TELÊMACO BORBA",
+          "obtido": "TELÊMACO BORBA",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "PR",
+          "obtido": "PR",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "FARMACIA MARFAEL",
+          "obtido": "FARMACIA MARFAEL",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "00081998000104",
+          "obtido": "00081998000104",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "telemaco borba",
+          "obtido": "telemaco borba",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "PR",
+          "obtido": "PR",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -24.3267832534,
+          "obtido": -24.3267832534,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -50.6240987778,
+          "obtido": -50.6240987778,
+          "coincide": true
+        }
+      ],
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "AVENIDA HORACIO KLABIN, 247-D",
+          "cnes": "HORACIO KLABIN, 247",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
+    },
+    {
+      "id": "pf-00072177000101",
+      "uf": "PR",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 18591,
+          "cnpj": "00072177000101"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA AFONSO CELSO, 1360",
+          "obtido": "RUA AFONSO CELSO, 1360",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "UVARANAS",
+          "obtido": "UVARANAS",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "PONTA GROSSA",
+          "obtido": "PONTA GROSSA",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "PR",
+          "obtido": "PR",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "FARMACIA LUZ & COR LTDA ME",
+          "obtido": "FARMACIA LUZ & COR LTDA ME",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0013102",
+      "uf": "PR",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0013102",
+          "codigo_municipio": "410020"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "CENTRO DE SAUDE OLIMPIO GONCALVES DOS SANTOS",
+          "obtido": "CENTRO DE SAUDE OLIMPIO GONCALVES DOS SANTOS",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Adrianópolis",
+          "obtido": "Adrianópolis",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "PR",
+          "obtido": "PR",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "CASSIANO ROSA DOS SANTOS, 08",
+          "obtido": "CASSIANO ROSA DOS SANTOS, 08",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "ubs",
+          "obtido": "ubs",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -24.6568266624,
+          "obtido": -24.6568266624,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -48.9923286438,
+          "obtido": -48.9923286438,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-00145373000150",
+      "uf": "RJ",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 26698,
+          "cnpj": "00145373000150"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "4097815",
+          "codigo_municipio": "330610"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA CEL LEITE PINTO, 118",
+          "obtido": "RUA CEL LEITE PINTO, 118",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "VALENÇA",
+          "obtido": "VALENÇA",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "RJ",
+          "obtido": "RJ",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "DROGARIA GERAL",
+          "obtido": "DROGARIA GERAL",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "00145373000150",
+          "obtido": "00145373000150",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "valenca",
+          "obtido": "valenca",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "RJ",
+          "obtido": "RJ",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -22.2454111,
+          "obtido": -22.2454111,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -43.6987209,
+          "obtido": -43.6987209,
+          "coincide": true
+        }
+      ],
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "RUA CEL LEITE PINTO, 118",
+          "cnes": "CEL LEITE PINTO, 118",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
+    },
+    {
+      "id": "pf-00055790000102",
+      "uf": "RJ",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 14258,
+          "cnpj": "00055790000102"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVENIDA SANTOS DUMONT, 635",
+          "obtido": "AVENIDA SANTOS DUMONT, 635",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "PIABETA (INHOMIRIM)",
+          "obtido": "PIABETA (INHOMIRIM)",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "MAGÉ",
+          "obtido": "MAGÉ",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "RJ",
+          "obtido": "RJ",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "DROGARIA VIDA E PAZ LTDA - ME",
+          "obtido": "DROGARIA VIDA E PAZ LTDA - ME",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0012505",
+      "uf": "RJ",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0012505",
+          "codigo_municipio": "330330"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "HOSPITAL UNIVERSITARIO ANTONIO PEDRO",
+          "obtido": "HOSPITAL UNIVERSITARIO ANTONIO PEDRO",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Niterói",
+          "obtido": "Niterói",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "RJ",
+          "obtido": "RJ",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA MARQUES DO PARANA, 303",
+          "obtido": "RUA MARQUES DO PARANA, 303",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "hospital",
+          "obtido": "hospital",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -22.8955008405,
+          "obtido": -22.8955008405,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -43.1122477899,
+          "obtido": -43.1122477899,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-02457470000104",
+      "uf": "RN",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 13016,
+          "cnpj": "02457470000104"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "8281211",
+          "codigo_municipio": "240600"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA EVARISTO DE FONTES QUEIROZ, 84",
+          "obtido": "RUA EVARISTO DE FONTES QUEIROZ, 84",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "JOSÉ DA PENHA",
+          "obtido": "JOSÉ DA PENHA",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "RN",
+          "obtido": "RN",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "DROGAVIDA DROGARIA PERFUMARIA",
+          "obtido": "DROGAVIDA DROGARIA PERFUMARIA",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "02457470000104",
+          "obtido": "02457470000104",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "jose da penha",
+          "obtido": "jose da penha",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "RN",
+          "obtido": "RN",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -6.318284374,
+          "obtido": -6.318284374,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -38.2813668251,
+          "obtido": -38.2813668251,
+          "coincide": true
+        }
+      ],
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "RUA EVARISTO DE FONTES QUEIROZ, 84",
+          "cnes": "RUA EVARISTO FONTES DE QUEIROZ, 84",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
+    },
+    {
+      "id": "pf-00492928000130",
+      "uf": "RN",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 24207,
+          "cnpj": "00492928000130"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA BENTO URBANO, 76",
+          "obtido": "RUA BENTO URBANO, 76",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "SÃO PAULO DO POTENGI",
+          "obtido": "SÃO PAULO DO POTENGI",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "RN",
+          "obtido": "RN",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "DL FARMA EMPREENDIMENTOS LTDA",
+          "obtido": "DL FARMA EMPREENDIMENTOS LTDA",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0035521",
+      "uf": "RN",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0035521",
+          "codigo_municipio": "240750"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "UBS NOVA MAXARANGUAPE",
+          "obtido": "UBS NOVA MAXARANGUAPE",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "NOVA MAXARANGUAPE",
+          "obtido": "NOVA MAXARANGUAPE",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Maxaranguape",
+          "obtido": "Maxaranguape",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "RN",
+          "obtido": "RN",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA SANTA FE, S/N",
+          "obtido": "RUA SANTA FE, S/N",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "ubs",
+          "obtido": "ubs",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -5.52212,
+          "obtido": -5.52212,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -35.26324,
+          "obtido": -35.26324,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-00647694000153",
+      "uf": "RO",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 4434,
+          "cnpj": "00647694000153"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "7973187",
+          "codigo_municipio": "110004"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA DOS PIONEIROS, 2368",
+          "obtido": "RUA DOS PIONEIROS, 2368",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "CACOAL",
+          "obtido": "CACOAL",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "RO",
+          "obtido": "RO",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "DROGARIA REAL",
+          "obtido": "DROGARIA REAL",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "00647694000153",
+          "obtido": "00647694000153",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "cacoal",
+          "obtido": "cacoal",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "RO",
+          "obtido": "RO",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -11.4345996674,
+          "obtido": -11.4345996674,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -61.4326930046,
+          "obtido": -61.4326930046,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-00713544000109",
+      "uf": "RO",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 428,
+          "cnpj": "00713544000109"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVE BRASIL, 4493",
+          "obtido": "AVE BRASIL, 4493",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "ALTA FLORESTA D'OESTE",
+          "obtido": "ALTA FLORESTA D'OESTE",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "RO",
+          "obtido": "RO",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "S GALDINO RODRIGUES & CIA LTDA ME",
+          "obtido": "S GALDINO RODRIGUES & CIA LTDA ME",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0049492",
+      "uf": "RO",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0049492",
+          "codigo_municipio": "110032"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "UNIDADE BASICA DE SAUDE LAZARO BUK",
+          "obtido": "UNIDADE BASICA DE SAUDE LAZARO BUK",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "PLANALTO",
+          "obtido": "PLANALTO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "São Miguel do Guaporé",
+          "obtido": "São Miguel do Guaporé",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "RO",
+          "obtido": "RO",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVENIDA PRESIDENTE KENNEDY, 2081",
+          "obtido": "AVENIDA PRESIDENTE KENNEDY, 2081",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "ubs",
+          "obtido": "ubs",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -11.6845663,
+          "obtido": -11.6845663,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -62.7094952,
+          "obtido": -62.7094952,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-03852851000150",
+      "uf": "RR",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 3289,
+          "cnpj": "03852851000150"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "8585830",
+          "codigo_municipio": "140010"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA LAURA PINHEIRO MAIA, 937",
+          "obtido": "RUA LAURA PINHEIRO MAIA, 937",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "PINTOLANDIA",
+          "obtido": "PINTOLANDIA",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "BOA VISTA",
+          "obtido": "BOA VISTA",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "RR",
+          "obtido": "RR",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "CENTER FARMA",
+          "obtido": "CENTER FARMA",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "03852851000150",
+          "obtido": "03852851000150",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "boa vista",
+          "obtido": "boa vista",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "RR",
+          "obtido": "RR",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": 2.8049630537,
+          "obtido": 2.8049630537,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -60.7482790947,
+          "obtido": -60.7482790947,
+          "coincide": true
+        }
+      ],
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "RUA LAURA PINHEIRO MAIA, 937",
+          "cnes": "LAURA PINHEIRO MAIA, 937",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
+    },
+    {
+      "id": "pf-00866557000100",
+      "uf": "RR",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 3296,
+          "cnpj": "00866557000100"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVENIDA GENERAL ATAIDE TEIVE, 4724",
+          "obtido": "AVENIDA GENERAL ATAIDE TEIVE, 4724",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "TANCREDO NEVES",
+          "obtido": "TANCREDO NEVES",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "BOA VISTA",
+          "obtido": "BOA VISTA",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "RR",
+          "obtido": "RR",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "EDIMAR P LIMA & CIA LTDA",
+          "obtido": "EDIMAR P LIMA & CIA LTDA",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0078484",
+      "uf": "RR",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0078484",
+          "codigo_municipio": "140020"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "UNIDADE BASICA DE SAUDE NILZA DA SILVA SOUZA",
+          "obtido": "UNIDADE BASICA DE SAUDE NILZA DA SILVA SOUZA",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "SANTO ANTONIO",
+          "obtido": "SANTO ANTONIO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Caracaraí",
+          "obtido": "Caracaraí",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "RR",
+          "obtido": "RR",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AV AMOR PERFEITO, S/N",
+          "obtido": "AV AMOR PERFEITO, S/N",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "ubs",
+          "obtido": "ubs",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": 1.80387124,
+          "obtido": 1.80387124,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -61.149176,
+          "obtido": -61.149176,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-00072185000140",
+      "uf": "RS",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 25998,
+          "cnpj": "00072185000140"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "8419132",
+          "codigo_municipio": "432190"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVE JULIO DE CASTILHOS, 981",
+          "obtido": "AVE JULIO DE CASTILHOS, 981",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "TRÊS PASSOS",
+          "obtido": "TRÊS PASSOS",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "RS",
+          "obtido": "RS",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "MEDFARMA",
+          "obtido": "MEDFARMA",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "00072185000140",
+          "obtido": "00072185000140",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "tres passos",
+          "obtido": "tres passos",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "RS",
+          "obtido": "RS",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -27.4545140891,
+          "obtido": -27.4545140891,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -53.9346861043,
+          "obtido": -53.9346861043,
+          "coincide": true
+        }
+      ],
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "AVE JULIO DE CASTILHOS, 981",
+          "cnes": "JULIO DE CASTILHOS, 981",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
+    },
+    {
+      "id": "pf-00145654000103",
+      "uf": "RS",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 24235,
+          "cnpj": "00145654000103"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVE BRASIL, 5101",
+          "obtido": "AVE BRASIL, 5101",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "SÃO PEDRO DAS MISSÕES",
+          "obtido": "SÃO PEDRO DAS MISSÕES",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "RS",
+          "obtido": "RS",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "ELIZABETE SILVA DE QUEVEDO LTDA",
+          "obtido": "ELIZABETE SILVA DE QUEVEDO LTDA",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0031461",
+      "uf": "RS",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0031461",
+          "codigo_municipio": "430460"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "UNIDADE DE SAUDE PRISIONAL COMPLEXO PECAN CANOAS",
+          "obtido": "UNIDADE DE SAUDE PRISIONAL COMPLEXO PECAN CANOAS",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "OLARIA",
+          "obtido": "OLARIA",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Canoas",
+          "obtido": "Canoas",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "RS",
+          "obtido": "RS",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVENIDA DO NAZARIO, 3505",
+          "obtido": "AVENIDA DO NAZARIO, 3505",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "ubs",
+          "obtido": "ubs",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -29.898,
+          "obtido": -29.898,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -51.122,
+          "obtido": -51.122,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-00058595000136",
+      "uf": "SC",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 19147,
+          "cnpj": "00058595000136"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0032360",
+          "codigo_municipio": "421380"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA RICARDO INACIO, 288",
+          "obtido": "RUA RICARDO INACIO, 288",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "PRAIA GRANDE",
+          "obtido": "PRAIA GRANDE",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "SC",
+          "obtido": "SC",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "FARMACIA SAO CAMILO",
+          "obtido": "FARMACIA SAO CAMILO",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "00058595000136",
+          "obtido": "00058595000136",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "praia grande",
+          "obtido": "praia grande",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "SC",
+          "obtido": "SC",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -29.1981581,
+          "obtido": -29.1981581,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -49.9503274,
+          "obtido": -49.9503274,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-00057564000160",
+      "uf": "SC",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 26767,
+          "cnpj": "00057564000160"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA VICENTE SPONCHIADO, 187",
+          "obtido": "RUA VICENTE SPONCHIADO, 187",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "VARGEÃO",
+          "obtido": "VARGEÃO",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "SC",
+          "obtido": "SC",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "FARMACIA VARGEAO LTDA ME",
+          "obtido": "FARMACIA VARGEAO LTDA ME",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0019275",
+      "uf": "SC",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0019275",
+          "codigo_municipio": "420540"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "CS AGRONOMICA",
+          "obtido": "CS AGRONOMICA",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "AGRONOMICA",
+          "obtido": "AGRONOMICA",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Florianópolis",
+          "obtido": "Florianópolis",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "SC",
+          "obtido": "SC",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA RUI BARBOSA, 0",
+          "obtido": "RUA RUI BARBOSA, 0",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "ubs",
+          "obtido": "ubs",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -27.5742676123,
+          "obtido": -27.5742676123,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -48.5366336074,
+          "obtido": -48.5366336074,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-01704230000102",
+      "uf": "SE",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 16086,
+          "cnpj": "01704230000102"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "8279519",
+          "codigo_municipio": "280470"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVE SENADOR LEITE NETO, 111",
+          "obtido": "AVE SENADOR LEITE NETO, 111",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "NOSSA SENHORA DE LOURDES",
+          "obtido": "NOSSA SENHORA DE LOURDES",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "SE",
+          "obtido": "SE",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "FARMACIA SANTA MARIA",
+          "obtido": "FARMACIA SANTA MARIA",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "01704230000102",
+          "obtido": "01704230000102",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "nossa senhora de lourdes",
+          "obtido": "nossa senhora de lourdes",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "SE",
+          "obtido": "SE",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -10.0775230671,
+          "obtido": -10.0775230671,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -37.0577967167,
+          "obtido": -37.0577967167,
+          "coincide": true
+        }
+      ],
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "AVE SENADOR LEITE NETO, 111",
+          "cnes": "SENADOR LEITE NETO, 111",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
+    },
+    {
+      "id": "pf-00131692000107",
+      "uf": "SE",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 25814,
+          "cnpj": "00131692000107"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVE GOV. JOAO ALVES FILHO, 735",
+          "obtido": "AVE GOV. JOAO ALVES FILHO, 735",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "SANTA RITA",
+          "obtido": "SANTA RITA",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "TOBIAS BARRETO",
+          "obtido": "TOBIAS BARRETO",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "SE",
+          "obtido": "SE",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "FARMACIA SIM A VIDA LTDA.",
+          "obtido": "FARMACIA SIM A VIDA LTDA.",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0002216",
+      "uf": "SE",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0002216",
+          "codigo_municipio": "280030"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "US OSVALDO LEITE TERRA DURA",
+          "obtido": "US OSVALDO LEITE TERRA DURA",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "SANTA MARIA",
+          "obtido": "SANTA MARIA",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Aracaju",
+          "obtido": "Aracaju",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "SE",
+          "obtido": "SE",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AV AZUL, S/N",
+          "obtido": "AV AZUL, S/N",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "ubs",
+          "obtido": "ubs",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -11.0047145,
+          "obtido": -11.0047145,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -37.1071635,
+          "obtido": -37.1071635,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-00002034000115",
+      "uf": "SP",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 26191,
+          "cnpj": "00002034000115"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "8297592",
+          "codigo_municipio": "355510"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVE BENEDITA CAMARGO, 1479",
+          "obtido": "AVE BENEDITA CAMARGO, 1479",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "JARDIM PETROPOLIS",
+          "obtido": "JARDIM PETROPOLIS",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "TUPI PAULISTA",
+          "obtido": "TUPI PAULISTA",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "SP",
+          "obtido": "SP",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "DROGARIA SAO LUCAS",
+          "obtido": "DROGARIA SAO LUCAS",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "00002034000115",
+          "obtido": "00002034000115",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "tupi paulista",
+          "obtido": "tupi paulista",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "SP",
+          "obtido": "SP",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -21.38207,
+          "obtido": -21.38207,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -51.58068,
+          "obtido": -51.58068,
+          "coincide": true
+        }
+      ],
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "AVE BENEDITA CAMARGO, 1479",
+          "cnes": "AVENIDA BENEDITA CAMARGO, 1479",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
+    },
+    {
+      "id": "pf-00002903000101",
+      "uf": "SP",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 5292,
+          "cnpj": "00002903000101"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA HENRIQUE VASQUES, 470",
+          "obtido": "RUA HENRIQUE VASQUES, 470",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "CÂNDIDO MOTA",
+          "obtido": "CÂNDIDO MOTA",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "SP",
+          "obtido": "SP",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "DROGARIA SANTA RITA DE CANDIDO MOTA LTDA ME",
+          "obtido": "DROGARIA SANTA RITA DE CANDIDO MOTA LTDA ME",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0008028",
+      "uf": "SP",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0008028",
+          "codigo_municipio": "353440"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "HOSPITAL MUNICIPAL ANTONIO GIGLIO",
+          "obtido": "HOSPITAL MUNICIPAL ANTONIO GIGLIO",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "CENTRO",
+          "obtido": "CENTRO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Osasco",
+          "obtido": "Osasco",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "SP",
+          "obtido": "SP",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA PEDRO FIORETTI, 48",
+          "obtido": "RUA PEDRO FIORETTI, 48",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "hospital",
+          "obtido": "hospital",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -23.53232235,
+          "obtido": -23.53232235,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -46.7771277288,
+          "obtido": -46.7771277288,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "pf-06080580000150",
+      "uf": "TO",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 17733,
+          "cnpj": "06080580000150"
+        },
+        {
+          "origem": "cnes",
+          "codigo_cnes": "8354693",
+          "codigo_municipio": "171650"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "AVE JOAO DAMASCENO DE SA, 757",
+          "obtido": "AVE JOAO DAMASCENO DE SA, 757",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "ST. AEROPORTO",
+          "obtido": "ST. AEROPORTO",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "PEDRO AFONSO",
+          "obtido": "PEDRO AFONSO",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "TO",
+          "obtido": "TO",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "DROGARIA CRISTO REI",
+          "obtido": "DROGARIA CRISTO REI",
+          "coincide": true
+        },
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "cnpj_cruzado",
+          "esperado": "06080580000150",
+          "obtido": "06080580000150",
+          "coincide": true
+        },
+        {
+          "campo": "municipio_cruzado",
+          "esperado": "pedro afonso",
+          "obtido": "pedro afonso",
+          "coincide": true
+        },
+        {
+          "campo": "uf_cruzada",
+          "esperado": "TO",
+          "obtido": "TO",
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -8.9794426842,
+          "obtido": -8.9794426842,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -48.1735038757,
+          "obtido": -48.1735038757,
+          "coincide": true
+        }
+      ],
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "AVE JOAO DAMASCENO DE SA, 757",
+          "cnes": "JOAO DAMASCENO DE SA, 757",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
+    },
+    {
+      "id": "pf-00292147000100",
+      "uf": "TO",
+      "colecao": "farmacias",
+      "referencias": [
+        {
+          "origem": "farmacias",
+          "linha_planilha": 27497,
+          "cnpj": "00292147000100"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnpj_presente_na_planilha",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "H, 853",
+          "obtido": "H, 853",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "SETOR LESTE",
+          "obtido": "SETOR LESTE",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "XAMBIOÁ",
+          "obtido": "XAMBIOÁ",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "TO",
+          "obtido": "TO",
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "DROGARIA SAUDE 21 LTDA ME",
+          "obtido": "DROGARIA SAUDE 21 LTDA ME",
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    },
+    {
+      "id": "cnes-0049298",
+      "uf": "TO",
+      "colecao": "unidades",
+      "referencias": [
+        {
+          "origem": "cnes",
+          "codigo_cnes": "0049298",
+          "codigo_municipio": "170220"
+        }
+      ],
+      "checks": [
+        {
+          "campo": "cnes_presente_na_origem",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "nome",
+          "esperado": "UNIDADE BASICA DE SAUDE JOAO BARBOSA DA SILVA",
+          "obtido": "UNIDADE BASICA DE SAUDE JOAO BARBOSA DA SILVA",
+          "coincide": true
+        },
+        {
+          "campo": "bairro",
+          "esperado": "SANTA TEREZA",
+          "obtido": "SANTA TEREZA",
+          "coincide": true
+        },
+        {
+          "campo": "municipio",
+          "esperado": "Araguatins",
+          "obtido": "Araguatins",
+          "coincide": true
+        },
+        {
+          "campo": "uf",
+          "esperado": "TO",
+          "obtido": "TO",
+          "coincide": true
+        },
+        {
+          "campo": "endereco",
+          "esperado": "RUA MARECHAL CASTELO BRANCO, S/N",
+          "obtido": "RUA MARECHAL CASTELO BRANCO, S/N",
+          "coincide": true
+        },
+        {
+          "campo": "tipo",
+          "esperado": "ubs",
+          "obtido": "ubs",
+          "coincide": true
+        },
+        {
+          "campo": "atende_sus",
+          "esperado": true,
+          "obtido": true,
+          "coincide": true
+        },
+        {
+          "campo": "registro_habilitado",
+          "esperado": "",
+          "obtido": "",
+          "coincide": true
+        },
+        {
+          "campo": "latitude",
+          "esperado": -5.6540813168,
+          "obtido": -5.6540813168,
+          "coincide": true
+        },
+        {
+          "campo": "longitude",
+          "esperado": -48.1072425842,
+          "obtido": -48.1072425842,
+          "coincide": true
+        }
+      ],
+      "alertas": []
+    }
+  ]
+}

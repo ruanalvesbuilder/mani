@@ -20,7 +20,23 @@ class AtualizacaoTest(unittest.TestCase):
         (self.root/'data/campanhas.json').write_bytes(b'{"original":true}\r\n')
 
     def escrever(self,nome,valor):
+        (self.root/'data'/nome).parent.mkdir(parents=True,exist_ok=True)
         (self.root/'data'/nome).write_text(json.dumps(valor),encoding='utf-8')
+
+    def test_divergencia_da_amostra_restaura_relatorio_e_dados(self):
+        self.escrever('fontes/amostra-rede.json',{'anterior':True})
+        anterior=(self.root/'data/fontes/amostra-rede.json').read_bytes()
+        chamadas=[]
+        def executar(*args):
+            chamadas.append(args[0])
+            if args[0]=='scripts/conferir_amostra_rede.py':
+                self.escrever('fontes/amostra-rede.json',{'divergencias':1})
+                raise ValueError('amostra divergiu')
+        with self.assertRaisesRegex(ValueError,'amostra divergiu'):
+            atualizar(self.root,executar)
+        self.assertEqual(chamadas[-1],'scripts/conferir_amostra_rede.py')
+        self.assertEqual((self.root/'data/fontes/amostra-rede.json').read_bytes(),anterior)
+        self.assertFalse((self.root/'data/atualizacao.json').exists())
 
     def test_falha_restaura_bytes_e_nao_deixa_saidas_novas(self):
         originais={p:p.read_bytes() for p in (self.root/'data').rglob('*') if p.is_file()}

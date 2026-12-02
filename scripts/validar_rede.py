@@ -2,6 +2,7 @@
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -9,6 +10,15 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def validar_rede():
     meta=json.loads((ROOT/'data/rede-metadata.json').read_text(encoding='utf-8'))
+    origens=meta.get('origens',{})
+    arquivos={'farmacias':'farmacias.xlsx','cnes':'cnes-brasil.zip','municipios':'municipios-ibge.json'}
+    if set(origens)!=set(arquivos):raise ValueError('Proveniência das origens incompleta.')
+    for nome,arquivo in arquivos.items():
+        origem=origens[nome]
+        if (origem.get('arquivo')!=arquivo or origem.get('url')!=meta['fontes'][nome]
+            or not re.fullmatch('[0-9a-f]{64}',origem.get('sha256',''))
+            or type(origem.get('bytes')) is not int or origem['bytes']<=0):
+            raise ValueError('Proveniência inválida: '+nome)
     if len(meta['estados'])!=27:raise ValueError('Esperadas 27 UFs na rede nacional.')
     totais={'farmacias':0,'unidades':0,'farmacias_com_coordenadas':0}
     ids=set()

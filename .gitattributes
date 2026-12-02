@@ -2,4 +2,5 @@
 data/fontes/*.json -text
 
 data/rede/*.mani -text
+data/rede-metadata.json -text
 licenses/origens/* -text
