@@ -27,7 +27,7 @@ jobs:
       - run: node --test tests/avisos-cli.test.mjs
       - run: npm run test:expo
   verificar:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       MANI_REVISAO: ${{ github.sha }}
@@ -57,7 +57,7 @@ jobs:
         env:
           MANI_REVISAO: ${{ github.sha }}
       - run: node scripts/verificar_container.mjs
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:e2e
         env:
           MANI_TEST_URL: http://127.0.0.1:8080
