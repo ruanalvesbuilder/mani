@@ -1,0 +1,35 @@
+/* Só atua quando o navegador informa uma paleta de contraste forçado. */
+@media (forced-colors: active) {
+  [role="button"] {
+    border: 1px solid ButtonText;
+  }
+
+  [role="tab"][aria-selected="true"] {
+    border: 2px solid Highlight;
+    border-radius: 12px;
+  }
+
+  [role="button"], [role="tab"] {
+    filter: none !important;
+    box-shadow: none !important;
+  }
+
+  input:focus-visible, textarea:focus-visible,
+  [role="button"]:focus-visible, [role="tab"]:focus-visible,
+  [id^="preferencia-"]:focus-within {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+  }
+
+  /* O Switch web usa um checkbox transparente sob trilho/indicador de cores
+     fixas. Neste modo, mostrar o controle do navegador com a paleta do sistema. */
+  [id^="preferencia-"] > div {
+    visibility: hidden;
+  }
+
+  [id^="preferencia-"] input[role="switch"] {
+    opacity: 1 !important;
+    appearance: auto !important;
+    forced-color-adjust: auto !important;
+  }
+}
