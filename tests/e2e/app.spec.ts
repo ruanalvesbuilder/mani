@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import redeMetadata from '../../data/rede-metadata.json';
 
 test('início, cinco abas, busca com erro e documento de retirada', async ({ page }, info) => {
   const erros: string[] = [];
@@ -185,4 +186,10 @@ test('dock e abertura mantêm ações legíveis em telas pequenas',async({page},
  await page.getByRole('textbox',{name:'Mensagem para a Mani'}).fill('Fui picado por escorpião em Cuiabá MT');
  await page.getByRole('button',{name:'Enviar mensagem'}).click();
  await expect(page.getByText('Se houve picada',{exact:false})).toBeInViewport();
+});
+
+test('transparência acompanha as contagens da base publicada',async({page})=>{
+ await page.goto('/fontes');
+ await expect(page.getByText(`${redeMetadata.totais.unidades.toLocaleString('pt-BR')} unidades`,{exact:false})).toBeVisible();
+ await expect(page.getByText(`${redeMetadata.totais.farmacias_com_coordenadas.toLocaleString('pt-BR')} farmácias têm coordenadas`,{exact:false})).toBeVisible();
 });
