@@ -161,3 +161,28 @@ test('campanhas selecionam o mês e emergência está no Perfil',async({page},in
  await expect(page.getByRole('button',{name:'Ligar 190',exact:true})).toBeVisible();
  await expect(page.getByText('Não há envio de SMS integrado.',{exact:false})).toBeVisible();
 });
+
+test('dock e abertura mantêm ações legíveis em telas pequenas',async({page},info)=>{
+ test.skip(info.project.name!=='celular','Verificação específica dos espaços móveis.');
+ await page.setViewportSize({width:360,height:740});
+ await page.goto('/');
+ const dock=page.getByRole('tablist');
+ const inicioDock=(await dock.boundingBox())!.y;
+ for(const nome of ['Remédios','Farmácias']){
+   const rotulo=page.getByText(nome,{exact:true});
+   const caixa=(await rotulo.boundingBox())!;
+   expect(caixa.y+caixa.height).toBeLessThanOrEqual(inicioDock);
+ }
+ await expect(page.getByRole('button',{name:'192',exact:true})).toBeInViewport();
+ await page.setViewportSize({width:393,height:852});
+ await page.getByRole('tab',{name:'Mani',exact:true}).click();
+ await expect(page.getByRole('tab',{name:'Mani',exact:true})).toHaveAttribute('aria-selected','true');
+ const campo=(await page.getByRole('textbox',{name:'Mensagem para a Mani'}).boundingBox())!;
+ for(const nome of ['Preciso de um remédio','Quero me vacinar','Fui picado por escorpião','Contatos rápidos']){
+   const caixa=(await page.getByRole('button',{name:nome,exact:true}).boundingBox())!;
+   expect(caixa.y+caixa.height).toBeLessThan(campo.y);
+ }
+ await page.getByRole('textbox',{name:'Mensagem para a Mani'}).fill('Fui picado por escorpião em Cuiabá MT');
+ await page.getByRole('button',{name:'Enviar mensagem'}).click();
+ await expect(page.getByText('Se houve picada',{exact:false})).toBeInViewport();
+});

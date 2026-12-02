@@ -23,14 +23,15 @@ function Fonte({ url, data, pagina }: { url: string; data: string; pagina?: numb
 
 export function Inicio() {
   const nav = useNav(), { cores, escuro } = useMani();
-  const {width}=useWindowDimensions();
+  const {width,height}=useWindowDimensions();
+  const compacta=width<700&&height<800;
   const geo = useLocalizacaoAutomatica();
   const proximas = geo.posicao ? filtrarUnidades(unidades, '', '', geo.posicao).filter(u => u.distancia !== null && u.distancia <= 50) : [];
   return <Pagina atualizar>
     {(Platform.OS!=='web'||width<1000)&&<AssinaturaMarca escuro={escuro}/>}
     <View style={{ gap: 8 }}><Texto tipo="title">O que você precisa?</Texto><Texto cor={cores.secundario}>Encontre o caminho até os serviços públicos de saúde.</Texto></View>
     <View style={[local.emergencia, { backgroundColor: cores.perigoFundo }]}><View style={{ flex: 1, minWidth: 160 }}><Texto tipo="label" cor={cores.perigo}>Acidente com animal peçonhento?</Texto><Pressable accessibilityRole="button" accessibilityLabel="Preciso de soro" onPress={() => nav.navigate('Soro')} style={{ minHeight: 48, justifyContent: 'center' }}><Texto tipo="label" cor={cores.perigo}>Consultar unidades</Texto></Pressable></View><BotaoSAMU /></View>
-    <Botao titulo="Emergência e contatos públicos" tonal icone="call-outline" onPress={()=>nav.navigate('Contatos')}/><View style={{flexDirection:'row',flexWrap:'wrap',gap:12}}>{[
+    {!compacta&&<Botao titulo="Emergência e contatos públicos" tonal icone="call-outline" onPress={()=>nav.navigate('Contatos')}/>}<View style={{flexDirection:'row',flexWrap:'wrap',gap:12}}>{[
       {titulo:'Remédios',detalhe:'Elenco e documentos',icone:'medical-outline',acao:()=>nav.navigate('Principal',{screen:'Buscar'})},
       {titulo:'Farmácias',detalhe:'Na sua região',icone:'location-outline',acao:()=>nav.navigate('Farmacias',{})},
       {titulo:'Unidades do SUS',detalhe:'Brasil inteiro',icone:'business-outline',acao:()=>nav.navigate('Rede',{})},
