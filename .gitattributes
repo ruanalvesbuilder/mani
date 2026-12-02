@@ -2,3 +2,4 @@
 data/fontes/*.json -text
 
 data/rede/*.mani -text
+licenses/origens/* -text
