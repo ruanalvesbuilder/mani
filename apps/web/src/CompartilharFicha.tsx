@@ -2,14 +2,16 @@ import React, { useState } from 'react';
 import { Platform, Share, TextInput, View } from 'react-native';
 import { useMani } from './context';
 import { LocalRede } from './rede-domain';
-import { textoFichaPublica } from './ficha-publica';
+import { textoFichaPublica,textoPreparoRetirada } from './ficha-publica';
+import { Medicamento } from './domain';
 import { Botao, Texto, s } from './ui';
 
-export function CompartilharFicha({local,consultadoEm}:{local:LocalRede;consultadoEm:string}) {
+export function CompartilharFicha({local,consultadoEm,medicamento}:{local:LocalRede;consultadoEm:string;medicamento?:Medicamento}) {
   const {avisar,cores}=useMani();
-  const [manual,setManual]=useState(false);
-  const texto=textoFichaPublica(local,consultadoEm);
-  const compartilhar=async()=>{
+  const [manual,setManual]=useState('');
+  const compartilhar=async(preparo=false)=>{
+    const texto=preparo&&medicamento?textoPreparoRetirada(local,medicamento,consultadoEm):textoFichaPublica(local,consultadoEm);
+    setManual('');
     try {
       if(Platform.OS!=='web') {
         await Share.share({message:texto});
@@ -19,17 +21,18 @@ export function CompartilharFicha({local,consultadoEm}:{local:LocalRede;consulta
         await navigator.clipboard.writeText(texto);
         avisar('Ficha copiada. Cole na conversa ou no aplicativo que preferir.');
       } else {
-        setManual(true);
+        setManual(texto);
       }
     } catch(erro) {
       if(erro instanceof Error&&erro.name==='AbortError')return;
-      setManual(true);
+      setManual(texto);
       avisar('Não foi possível compartilhar automaticamente. Você pode copiar o texto abaixo.');
     }
   };
   return <View style={s.grupo}>
-    <Botao titulo="Compartilhar ficha" tonal icone="share-outline" onPress={compartilhar}/>
-    <Texto tipo="small" cor={cores.secundario}>Só os dados públicos desta ficha. Escolha o aplicativo no dispositivo; a Mani não envia mensagens automaticamente.</Texto>
-    {manual&&<View style={s.grupo}><Texto tipo="label">Selecione e copie a ficha</Texto><TextInput accessibilityLabel="Texto público da ficha para copiar" editable={false} multiline value={texto} style={{color:cores.texto,fontFamily:'ManiTexto',fontSize:16,lineHeight:24,padding:12,borderColor:cores.linha,borderWidth:1,borderRadius:12}}/></View>}
+    <Botao titulo="Compartilhar ficha" tonal icone="share-outline" onPress={()=>compartilhar()}/>
+    {medicamento&&<Botao titulo="Compartilhar preparo da retirada" tonal icone="list-outline" onPress={()=>compartilhar(true)}/>}
+    <Texto tipo="small" cor={cores.secundario}>{medicamento?'Compartilhar ficha inclui só a farmácia. Compartilhar preparo acrescenta o item e seus documentos. ':''}Escolha o aplicativo no dispositivo; a Mani não envia mensagens automaticamente.</Texto>
+    {!!manual&&<View style={s.grupo}><Texto tipo="label">Selecione e copie a ficha</Texto><TextInput accessibilityLabel="Texto público da ficha para copiar" editable={false} multiline value={manual} style={{color:cores.texto,fontFamily:'ManiTexto',fontSize:16,lineHeight:24,padding:12,borderColor:cores.linha,borderWidth:1,borderRadius:12}}/></View>}
   </View>;
 }

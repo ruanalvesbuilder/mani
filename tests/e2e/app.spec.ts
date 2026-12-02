@@ -2,6 +2,47 @@ import { expect, test } from '@playwright/test';
 import redeMetadata from '../../data/rede-metadata.json';
 import { readFileSync } from 'node:fs';
 
+test('medicamento acompanha escolha da farmácia, recarga e preparo explícito',async({page},info)=>{
+  await page.addInitScript(()=>{
+    Object.defineProperty(navigator,'share',{value:undefined,configurable:true});
+    Object.defineProperty(navigator,'clipboard',{value:undefined,configurable:true});
+  });
+  await page.goto('/medicamento/pfpb-losartana-potassica-50mg');
+  await page.getByRole('button',{name:'Encontrar farmácias na minha região',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Você procura',exact:true}).locator('..').getByText('losartana potássica 50mg',{exact:true})).toBeVisible();
+  await page.getByRole('combobox',{name:'Estado'}).selectOption('MT');
+  await page.getByRole('textbox',{name:'Município',exact:true}).fill('Rondonópolis');
+  if(info.project.name==='desktop')await page.getByRole('button',{name:'Ver ficha completa',exact:true}).click();
+  else await page.getByRole('button').filter({hasText:/Rondonópolis ·/i}).first().click();
+  await expect(page).toHaveURL(/medicamentoId=pfpb-losartana-potassica-50mg/);
+  await expect(page.getByRole('heading',{name:'Você procura',exact:true}).locator('..').getByText('losartana potássica 50mg',{exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Antes de sair',exact:true})).toBeVisible();
+  await expect(page.getByRole('checkbox',{name:/Receita médica dentro da validade/})).toBeVisible();
+  await expect(page.getByText('O estoque deste item não foi confirmado.',{exact:false})).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('heading',{name:'Você procura',exact:true}).locator('..').getByText('losartana potássica 50mg',{exact:true})).toBeVisible();
+  await page.screenshot({path:`artifacts/percurso-${info.project.name}.png`,fullPage:true});
+  await page.getByRole('button',{name:'Compartilhar ficha',exact:true}).click();
+  const campo=page.getByRole('textbox',{name:'Texto público da ficha para copiar'});
+  await expect(campo).not.toHaveValue(/Item em consulta/);
+  await page.getByRole('button',{name:'Compartilhar preparo da retirada',exact:true}).click();
+  await expect(campo).toHaveValue(/Item em consulta: losartana potássica 50mg/);
+  await expect(campo).toHaveValue(/Estoque NÃO confirmado/);
+  await expect(campo).toHaveValue(/Receita médica dentro da validade/);
+  await expect(campo).toHaveValue(/Regras: https:/);
+});
+
+test('vínculo de absorvente preserva documentos e item desconhecido não inventa checklist',async({page})=>{
+  const farmacia=JSON.parse(readFileSync('data/rede/MT.mani','utf-8')).farmacias[0];
+  await page.goto(`/local/MT/${farmacia.id}?medicamentoId=pfpb-absorvente-higienico`);
+  await expect(page.getByRole('checkbox',{name:/Autorização do Programa Dignidade Menstrual/})).toBeVisible();
+  await expect(page.getByRole('checkbox',{name:/Receita médica dentro da validade/})).toHaveCount(0);
+  await page.goto(`/local/MT/${farmacia.id}?medicamentoId=item-desconhecido`);
+  await expect(page.getByText('Item não encontrado no catálogo instalado.',{exact:false})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Antes de sair',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Compartilhar preparo da retirada',exact:true})).toHaveCount(0);
+});
+
 test('voz só inicia por comando e para ao sair da ficha',async({page})=>{
   await page.addInitScript(()=>Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{
     getVoices:()=>[],

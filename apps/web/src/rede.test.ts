@@ -3,11 +3,29 @@ import { test } from 'node:test';
 import { cidadeSugerida, filtrarRede, mapaUrl, validarPacoteRede, LocalRede } from './rede-domain';
 import { detectarCidade, responderGuia } from './guia-domain';
 import { resumoAlteracoes } from './transparencia-domain';
-import { textoFichaPublica } from './ficha-publica';
+import { textoFichaPublica,textoPreparoRetirada } from './ficha-publica';
 import { leituraLocal,leituraMedicamento,leituraSoro } from './leitura-domain';
 import { medicamentos,unidades } from './catalog';
+import { medicamentoDoPercurso } from './percurso-domain';
 
 const base:LocalRede={id:'farmacia-1',nome:'Farmácia Central',uf:'MT',municipio:'Cuiabá',bairro:'Centro',endereco:'Rua Um, 10',tipo:'farmacia',latitude:null,longitude:null,telefone:null};
+
+test('percurso aceita somente item conhecido e farmácia, sem inferir estoque',()=>{
+ assert.equal(medicamentoDoPercurso('pfpb-losartana-potassica-50mg')?.apresentacao,'losartana potássica 50mg');
+ for(const valor of [undefined,null,{},['pfpb-losartana-potassica-50mg'],'item-inventado'])assert.equal(medicamentoDoPercurso(valor),undefined);
+ assert.equal(medicamentoDoPercurso('pfpb-losartana-potassica-50mg','ubs'),undefined);
+});
+
+test('preparo compartilhado reúne destino, documentos e fontes sem confirmar estoque',()=>{
+ const item=medicamentoDoPercurso('pfpb-absorvente-higienico')!;
+ const texto=textoPreparoRetirada(base,item,'2026-12-02');
+ assert.match(texto,/Farmácia Central/);assert.match(texto,/Item em consulta: absorvente higiênico/);
+ assert.match(texto,/Estoque NÃO confirmado/);assert.match(texto,/Autorização do Programa Dignidade Menstrual/);
+ assert.ok(!texto.includes('Receita médica dentro da validade'));
+ assert.match(texto,/Regras: https:/);assert.match(texto,/não é reserva/);
+ assert.throws(()=>textoPreparoRetirada({...base,tipo:'ubs'},item,'2026-12-02'));
+ assert.ok(!textoFichaPublica(base,'2026-12-02').includes(item.apresentacao));
+});
 
 test('leitura mantém documentos por item, datas e limites sem URLs ou estado pessoal',()=>{
  const texto=leituraLocal({...base,conversa:'informacao privada'} as LocalRede,'2026-12-02');

@@ -10,7 +10,7 @@ export type RootParams = {
   Expansao: undefined;
   Farmacias: { medicamentoId?: string; uf?: string; municipio?: string } | undefined;
   Rede: { tipo?: string; uf?: string; municipio?: string } | undefined;
-  LocalRede: { uf: string; id: string };
+  LocalRede: { uf: string; id: string; medicamentoId?: string };
   Contatos: undefined;
   Vacinas: undefined;
   Campanhas: undefined;

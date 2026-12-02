@@ -1,5 +1,19 @@
-import { dataBrasileira } from './domain';
+import { dataBrasileira,Medicamento } from './domain';
 import { enderecoCompleto, fonteLocal, LocalRede } from './rede-domain';
+import { documentosRetirada } from './retirada-domain';
+import regras from '../../../data/regras-retirada.json';
+
+export function textoPreparoRetirada(local:LocalRede,item:Medicamento,consultadoEm:string){
+  if(local.tipo!=='farmacia')throw new Error('O preparo PFPB precisa de uma farmácia participante.');
+  return [textoFichaPublica(local,consultadoEm),
+    '',`Item em consulta: ${item.apresentacao}. Estoque NÃO confirmado nesta farmácia.`,
+    'Antes de sair — documentos:',...documentosRetirada(item.apresentacao).map(d=>'- '+d),
+    'Representação e exceções têm regras próprias; confira a orientação oficial para seu caso.',
+    `Elenco: ${item.fonte} · referência de ${dataBrasileira(item.atualizado_em)}.`,
+    `Regras: ${regras.fonte} · consultadas em ${dataBrasileira(regras.consultado_em)}.`,
+    'Este preparo não é reserva, autorização de retirada ou confirmação de elegibilidade.'
+  ].join('\n');
+}
 
 export function textoFichaPublica(local: LocalRede, consultadoEm: string) {
   // Lista explícita de campos públicos: não serializar estado de sessão/localização.
