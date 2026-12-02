@@ -2,14 +2,14 @@
 
 ## Dados e regras
 
-- 8 testes Python aprovados: estrutura, fonte, datas, duplicatas, coordenadas desconhecidas, integridade SHA-256 e reprodução do elenco oficial.
+- 9 testes Python aprovados: estrutura, fonte, datas, duplicatas, coordenadas desconhecidas, integridade SHA-256 e reprodução do elenco oficial.
 - 6 testes TypeScript aprovados: busca tolerante, 30 consultas sintéticas, filtros por acidente/município, links e contrato de consulta da API.
 - Validador com `--exigir-dados` aprovado para o piloto.
 - As 30 consultas automatizadas não substituem o teste planejado com 30 receitas reais anonimizadas.
 
 ## Navegador
 
-10 testes Playwright aprovados, distribuídos entre viewport Pixel 7 e desktop 1440 × 1000:
+16 testes Playwright aprovados, distribuídos entre viewport Pixel 7 e desktop 1440 × 1000:
 
 - Início com cinco abas e 192 visível, busca com erro de digitação e ficha de retirada.
 - Salvar unidade, recarregar, consultar e remover.
@@ -34,4 +34,8 @@ Skill Impeccable aplicada. Revisão delegada inicial: `fix`, corrigida para `shi
 
 ## Limites que permanecem
 
-Sem homologação clínica/editorial, teste Android físico, coordenadas verificadas, farmácias locais, marcas Anvisa, RENAME ou backend Mula publicado. O ciclo 1 não foi encerrado nem o aplicativo lançado ao público. Veja `LANCAMENTO.md` para os critérios de passagem dos três ciclos.
+Sem homologação clínica/editorial, teste Android físico, validação de campo das coordenadas, farmácias locais, marcas Anvisa, RENAME ou backend Mula publicado. O ciclo 1 não foi encerrado nem o aplicativo lançado ao público. Veja `LANCAMENTO.md` para os critérios de passagem dos três ciclos.
+
+## Fluxo automático de proximidade
+
+Testes adicionais de localização concedida em Cuiabá (duas referências até 50 km ordenadas), negativa sem nova solicitação ao trocar abas, busca por município sem permissão e ponto fora da cobertura. Posições dos testes são sintéticas. Base pública enriquecida com registros cadastrais CNES preservados. A implementação não grava latitude/longitude do usuário.

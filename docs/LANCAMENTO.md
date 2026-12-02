@@ -9,7 +9,8 @@ Os ciclos permanecem abertos até a homologação prática. Esta lista não ates
 - [x] Testes de busca, filtros, ausência de cobertura e coordenadas não verificadas.
 - [ ] Verificar licença/condições de redistribuição de cada fonte.
 - [ ] Conferir integralmente MT com apoio dos serviços de saúde.
-- [ ] Coordenadas oficiais, malha estadual e tipos exatos de atendimento verificados.
+- [x] Coordenadas cadastrais CNES das oito unidades do piloto.
+- [ ] Validação de campo, malha estadual e tipos exatos de atendimento.
 - [ ] Farmácias credenciadas, RENAME e marcas Anvisa integradas.
 - [ ] Homologar 30 receitas reais anonimizadas com apoio farmacêutico.
 

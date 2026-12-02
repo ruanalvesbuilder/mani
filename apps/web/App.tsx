@@ -16,6 +16,7 @@ import { View, useColorScheme } from 'react-native';
 import { CarregandoMarca } from './src/Brand';
 import { ManiProvider, useMani } from './src/context';
 import { Navigation } from './src/Navigation';
+import { LocalizacaoProvider } from './src/LocalizacaoContext';
 
 function Conteudo() {
   const { cores, escuro } = useMani();
@@ -25,5 +26,5 @@ export default function App() {
   const [fontesCarregadas, erroFonte] = useFonts({ ManiTitulo: require('./assets/brand/tipografia/Rubik-Bold.ttf'), ManiTexto: require('./assets/brand/tipografia/Rubik-Regular.ttf') });
   const escuro = useColorScheme() === 'dark';
   if (!fontesCarregadas && !erroFonte) return <View style={{ flex: 1, backgroundColor: escuro ? '#241B2D' : '#FAF5EA', alignItems: 'center', justifyContent: 'center' }}><CarregandoMarca escuro={escuro} /></View>;
-  return <GestureHandlerRootView style={{ flex: 1 }}><SafeAreaProvider><ManiProvider><Conteudo /></ManiProvider></SafeAreaProvider></GestureHandlerRootView>;
+  return <GestureHandlerRootView style={{ flex: 1 }}><SafeAreaProvider><ManiProvider><LocalizacaoProvider><Conteudo /></LocalizacaoProvider></ManiProvider></SafeAreaProvider></GestureHandlerRootView>;
 }

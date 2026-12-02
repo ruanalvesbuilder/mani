@@ -14,7 +14,7 @@ Navegação familiar com cinco abas: **Início · Locais · Buscar · Salvos · 
 
 | Módulo | Implementado | Limites atuais |
 | --- | --- | --- |
-| Soro | Filtro por acidente/município, ficha, telefone, rota externa e 192 fixo | Recorte de 8 unidades em 7 municípios de MT; coordenadas e estoque não confirmados; referências para lagarta pendentes |
+| Soro | Localização automática, proximidade, filtro por acidente/município, ficha, telefone, rota e 192 fixo | Recorte de 8 unidades em 7 municípios de MT; coordenadas cadastrais CNES; estoque não confirmado; referências para lagarta pendentes |
 | Remédio | Busca tolerante, apresentação, fonte e documentos para retirada | 41 itens do elenco Farmácia Popular; sem marcas comerciais verificadas, RENAME ou base local de farmácias |
 | Comum | Salvos locais, fontes, privacidade, claro/escuro e cache web | Sem sincronização remota; precisa homologar Android físico |
 
@@ -83,3 +83,7 @@ Todo resultado mostra fonte e data. O botão **192** tem prioridade no módulo S
 Carteira de vacinação, histórico e lista pessoal de transplantes permanecem no canal oficial; não coletamos senha gov.br. Integrações pessoais futuras dependem de autorização e arquitetura própria de proteção de dados.
 
 Veja [fontes e limites](docs/FONTES.md), [contrato de dados](docs/DADOS.md), [navegação](docs/NAVEGACAO.md) e [como contribuir](CONTRIBUTING.md). A licença MIT vale para o código; fontes externas mantêm suas condições de uso.
+
+## Localização automática
+
+Ao entrar no Início, em Locais ou Soro, a Mani solicita localização uma vez por sessão. Com permissão, Locais mostra referências até 50 km ordenadas pela distância em linha reta. Fora da cobertura, informa a ausência e permite ver toda a base. Negar ou não conseguir localizar não bloqueia a busca por município. Coordenadas do usuário ficam só na memória; não são enviadas ao backend nem gravadas. As posições das unidades vêm do CNES, não de geocodificação aproximada de cidades.

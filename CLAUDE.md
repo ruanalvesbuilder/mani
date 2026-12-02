@@ -22,11 +22,13 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
   - [x] Elenco Farmácia Popular: 41 itens, original e importação reproduzível
   - [x] Recorte de 8 unidades oficiais de soro de MT, com fonte e página
   - [x] Validador, busca tolerante e adaptador API testados
-  - [ ] Conferência integral de MT, coordenadas, Anvisa, RENAME e farmácias
+  - [x] Coordenadas cadastrais das 8 unidades cruzadas com o CNES
+  - [ ] Conferência integral de MT, validação de campo, Anvisa, RENAME e farmácias
   - [ ] Revisão de fontes/licenças e teste prático dos dados
 - [ ] Ciclo 2 — produto (telas antecipadas por autorização do usuário em 01/12/2026)
   - [x] Expo + TypeScript, cinco abas, busca, fichas, telefone e rota externa
   - [x] 192 fixo, salvos locais, fontes e privacidade
+  - [x] Pedido automático de localização, proximidade até 50 km e busca sem permissão
   - [x] Exportação web, cache offline e bundle Android
   - [ ] Homologação em Android físico simples e acessibilidade
   - [x] Identidade Colheita, Rubik, ícone e mascote; animação web com fallback

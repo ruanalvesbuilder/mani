@@ -21,7 +21,11 @@ test('filtro por acidente respeita a fonte e não sugere lagarta sem verificaç�
   assert.equal(filtrarUnidades(unidades, 'lagarta').length, 0);
   assert.equal(filtrarUnidades(unidades, 'cobra', 'rondonopolis').length, 2);
   assert.equal(filtrarUnidades(unidades, '', 'município não coberto').length, 0);
-  assert.ok(filtrarUnidades(unidades, 'cobra', '', { latitude: -15.6, longitude: -56.1 }).every(u => u.distancia === null));
+  const ordenadas = filtrarUnidades(unidades, 'cobra', '', { latitude: -15.5618, longitude: -56.1067 });
+  assert.equal(ordenadas[0].id, 'mt-9209352');
+  assert.ok(ordenadas[0].distancia! < .1);
+  assert.ok(ordenadas.every((u, i) => i === 0 || u.distancia! >= ordenadas[i - 1].distancia!));
+  assert.equal(filtrarUnidades([{ ...unidades[0], latitude: null, longitude: null }], '', '', { latitude: -15.6, longitude: -56.1 })[0].distancia, null);
 });
 
 test('distância e links não inventam coordenadas e codificam endereços', () => {

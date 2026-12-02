@@ -26,7 +26,9 @@ Em 01/12/2026, o usuário autorizou antecipar telas e funções enquanto a base 
 - [x] Salvos locais, sem conta ou histórico de buscas.
 - [x] Cache da versão web exportada; dados incluídos no pacote Android.
 - [x] Adaptador de consulta somente leitura para `/soro` e `/remedio`, ainda sem serviço publicado.
-- [ ] Conferir integralmente MT e obter coordenadas oficiais das unidades, com validação geográfica pela malha estadual.
+- [x] Cruzar as oito unidades do piloto com coordenadas cadastrais do CNES e ordenar proximidade.
+- [x] Solicitar localização automaticamente, tratar negativa/falha e mostrar raio de 50 km.
+- [ ] Conferir integralmente MT, validar dados em campo e cruzar malha estadual.
 - [ ] Importar e validar farmácias credenciadas e registros Anvisa para nomes comerciais.
 - [ ] Incorporar RENAME com distinção entre presença na lista, componente de assistência e acesso real.
 - [ ] Sincronizar bases regionais pelo backend Mula; atualização do conteúdo separada da atualização do app.

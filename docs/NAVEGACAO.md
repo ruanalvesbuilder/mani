@@ -46,3 +46,7 @@ Não havia interface anterior publicada para auditar. A proposta inicial desta s
 - Os controles têm alvos de pelo menos 48 pontos e texto que acompanha a fonte do sistema.
 
 Implementação: `apps/web/src/Navigation.tsx` (abas e pilha), `apps/web/src/ui.tsx` (listas e atualização) e `apps/web/src/screens.tsx` (fluxos). Gestos nativos e área segura ainda precisam de homologação em aparelho físico.
+
+## Atualização de localização
+
+Pedido automático ao entrar em Início, Locais ou Soro, uma vez por sessão. Em Locais, permissão concedida mostra primeiro os resultados até 50 km; troca de cidade e atualização de posição são alternativas abaixo da lista. Com negativa/falha, a busca manual fica em destaque. A posição é efêmera. O pedido repetido só ocorre por ação explícita. Resultado vazio por raio não sugere ausência de atendimento.

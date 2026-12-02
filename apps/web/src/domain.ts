@@ -8,6 +8,7 @@ export type Unidade = {
   telefone: string; latitude: number | null; longitude: number | null;
   tipos_acidente: string[]; fonte: string; atualizado_em: string;
   fonte_pagina?: number; coordenadas_status?: string;
+  coordenadas_fonte?: string; coordenadas_consultado_em?: string; coordenadas_atualizado_em?: string | null;
 };
 export type Coordenadas = { latitude: number; longitude: number };
 
@@ -67,4 +68,8 @@ export function telefoneUri(telefone: string): string {
 
 export function dataBrasileira(data: string): string {
   return data.split('-').reverse().join('/');
+}
+
+export function formatarDistancia(km: number): string {
+  return `${km.toLocaleString('pt-BR', { maximumFractionDigits: km < 10 ? 1 : 0 })} km em linha reta`;
 }

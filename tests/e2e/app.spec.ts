@@ -67,3 +67,45 @@ test('identidade clara e escura respeita movimento reduzido', async ({ page }, i
   await expect(page.getByRole('tab', { name: 'Perfil', exact: true })).toHaveAttribute('aria-selected', 'true');
   await page.screenshot({ path: `artifacts/mani-${info.project.name}-escuro-mascote.png`, fullPage: true });
 });
+
+test('localização automática mostra referências próximas sem digitar a cidade', async ({ page, context }, info) => {
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ latitude: -15.5618, longitude: -56.1067, accuracy: 30 });
+  await page.goto('/');
+  await expect(page.getByRole('button', { name: /CIATOX/ })).toBeVisible();
+  await page.getByRole('tab', { name: 'Locais', exact: true }).click();
+  await expect(page.getByText('Localização ativada', { exact: true })).toBeVisible();
+  await expect(page.getByText('2 unidades até 50 km', { exact: true })).toBeVisible();
+  const unidades = page.getByRole('button').filter({ hasText: /km em linha reta/ });
+  await expect(unidades.first()).toContainText('CIATOX');
+  await expect(unidades.first()).toContainText('0 km em linha reta');
+  await page.screenshot({ path: `artifacts/mani-${info.project.name}-locais-proximos.png`, fullPage: true });
+  await page.getByRole('button', { name: 'Ver toda a base', exact: true }).click();
+  await expect(page.getByText('8 unidades na base', { exact: true })).toBeVisible();
+  await expect.poll(() => page.evaluate(() => Object.keys(localStorage).filter(k => /localiza|latitude|longitude/.test(k)))).toEqual([]);
+});
+
+test('permissão negada não bloqueia busca e não repete pedido ao trocar abas', async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as any).__pedidosLocalizacao = 0;
+    Object.defineProperty(navigator, 'geolocation', { configurable: true, value: {
+      getCurrentPosition: (_ok: unknown, erro: (e: { code: number }) => void) => { (window as any).__pedidosLocalizacao++; erro({ code: 1 }); },
+    } });
+  });
+  await page.goto('/');
+  await expect.poll(() => page.evaluate(() => (window as any).__pedidosLocalizacao)).toBe(1);
+  await page.getByRole('tab', { name: 'Locais', exact: true }).click();
+  await expect(page.getByText('Você pode continuar sem localização')).toBeVisible();
+  await page.getByRole('textbox', { name: 'Município', exact: true }).fill('Rondonópolis');
+  await expect(page.getByText('2 unidades na base', { exact: true })).toBeVisible();
+  await expect.poll(() => page.evaluate(() => (window as any).__pedidosLocalizacao)).toBe(1);
+});
+
+test('fora da cobertura não apresenta referências distantes como próximas', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ latitude: -23.55, longitude: -46.63 });
+  await page.goto('/locais');
+  await expect(page.getByText('Ainda não temos referências até 50 km', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Ver toda a base', exact: true }).click();
+  await expect(page.getByText('8 unidades na base', { exact: true })).toBeVisible();
+});
