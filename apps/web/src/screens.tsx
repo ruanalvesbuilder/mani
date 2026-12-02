@@ -17,6 +17,7 @@ import { OuvirFicha } from './OuvirFicha';
 import { leituraMedicamento,leituraSoro } from './leitura-domain';
 import { AjustesLeitura } from './AjustesLeitura';
 import { Mascote } from './Mascote';
+import { ControleVersao } from './AtualizacaoApp';
 import { useLocalizacaoAutomatica } from './LocalizacaoContext';
 
 const useNav = () => useNavigation<NativeStackNavigationProp<RootParams>>();
@@ -164,7 +165,7 @@ export function Perfil() {
 export function Fontes() {
   const { cores, atualizar } = useMani();
   return <Pagina atualizar><View style={{width:'100%',maxWidth:760,gap:24}}><Texto tipo="title">Informação com origem.</Texto><Texto cor={cores.secundario}>Cada resultado mostra sua origem e data. Na web, atualizar consulta novamente o pacote regional publicado. Sem conexão, permanece a versão já carregada. O pacote nativo acompanha a versão instalada.</Texto>
-    <TransparenciaBase/><Texto tipo="small" cor={cores.secundario}>O identificador do catálogo local, {VERSAO_BASE}, reúne o elenco de medicamentos e as referências de soro. A rede nacional e as publicações têm datas próprias; esse identificador não é uma data única de atualização de todas as fontes.</Texto>
+    <ControleVersao/><TransparenciaBase/><Texto tipo="small" cor={cores.secundario}>O identificador do catálogo local, {VERSAO_BASE}, reúne o elenco de medicamentos e as referências de soro. A rede nacional e as publicações têm datas próprias; esse identificador não é uma data única de atualização de todas as fontes.</Texto>
     <Texto tipo="heading">Medicamentos e insumos</Texto><Texto>41 itens do elenco Farmácia Popular, atualizado em 31/08/2026. Farmácias participantes e unidades do SUS já podem ser consultadas por estado, cidade, nome ou bairro. Nomes comerciais e RENAME ainda não foram incorporados.</Texto><Fonte url={medicamentos[0].fonte} data={medicamentos[0].atualizado_em} />
     <Texto tipo="heading">Rede nacional</Texto><Texto>{`${redeMetadata.totais.farmacias.toLocaleString('pt-BR')} farmácias participantes e ${redeMetadata.totais.unidades.toLocaleString('pt-BR')} unidades com atendimento ao SUS no cadastro consultado, nas 27 UFs. ${redeMetadata.totais.farmacias_com_coordenadas.toLocaleString('pt-BR')} farmácias têm coordenadas cruzadas com o CNES; as demais usam busca pelo endereço no mapa. Não há informação de estoque em tempo real.`}</Texto><Fonte url={redeMetadata.fontes.farmacias} data={redeMetadata.farmacia_atualizado_em}/><Texto tipo="heading">Unidades de soro</Texto><Texto>8 unidades transcritas de uma lista oficial de Mato Grosso, em 7 municípios. Cobertura parcial. As oito unidades têm coordenadas cadastrais do CNES, com fonte na ficha. Nenhuma tem estoque confirmado.</Texto><Fonte url={FONTE_SORO} data="2026-07-03" />
     <Texto tipo="small" cor={cores.secundario}>Rede nacional consultada em {dataBrasileira(redeMetadata.consultado_em)}. Cada conjunto mantém sua própria referência. A validade do conteúdo depende das atualizações dos órgãos responsáveis.</Texto><Botao titulo="Atualizar dados disponíveis" tonal icone="refresh-outline" onPress={atualizar} />

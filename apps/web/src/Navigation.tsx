@@ -13,6 +13,7 @@ import { GuiaMani, ContatosRapidos, Vacinacao } from './GuiaScreens';
 import { AssinaturaMarca } from './Brand';
 import { CalendarioSaude } from './CalendarioScreen';
 import { CompararConversa } from './CompararConversa';
+import { AvisoNovaVersao } from './AtualizacaoApp';
 import { relevo, usePressao } from './efeitos';
 
 const Tabs = createBottomTabNavigator<TabParams>();
@@ -120,6 +121,7 @@ export function Navigation() {
       </Stack.Navigator>
     </NavigationContainer>
     {!!mensagem && <View accessibilityLiveRegion="polite" style={[estilos.mensagem, { backgroundColor: cores.suave, borderColor: cores.linha }]}><Text style={{ color: cores.texto, fontSize: 15*escalaTexto, lineHeight: 22*escalaTexto, flex: 1 }}>{mensagem}</Text><Pressable onPress={() => avisar('')} accessibilityRole="button" accessibilityLabel="Fechar mensagem" style={estilos.fechar}><Icone nome="close-outline" tamanho={24} /></Pressable></View>}
+    <AvisoNovaVersao/>
     {!desktop&&<BarraInferior ativa={ativa} />}
     </View>
   </View>;
