@@ -12,7 +12,7 @@ Catálogos JSON são listas de registros públicos. Dados sintéticos entram som
 
 `latitude` e `longitude` são ambas numéricas ou ambas `null`. A ausência só é aceita com `coordenadas_status: pendente_verificacao`. Uma única coordenada ausente é erro. Não preencher com zero ou centro da cidade. O filtro atual funciona por município; não sugere distância para ponto sem coordenadas.
 
-A validação preliminar numérica usa um retângulo aproximado de MT. Isso não comprova pertencimento ao estado nem precisão da unidade; conferência com CNES e malha oficial é pendência antes de liberar ordenação por distância.
+A validação preliminar numérica usa um retângulo aproximado de MT. Isso não comprova pertencimento ao estado nem precisão da unidade; o piloto cruza os pontos com o cadastro oficial CNES antes de ordenar distâncias aproximadas. Validação de campo e malha oficial seguem pendentes.
 
 `tipos_acidente` aceita `cobra`, `escorpiao`, `aranha` e `lagarta`. O recorte atual não inclui lagarta. Não afirmar cobertura integral de todos os tipos de soro a partir desse agrupamento.
 
@@ -25,3 +25,5 @@ A validação preliminar numérica usa um retângulo aproximado de MT. Isso não
 `python scripts/validar_dados.py --exigir-dados` rejeita catálogos vazios e inconsistências estruturais. `python -m unittest discover -s tests -v` verifica validação, integridade e reprodução do elenco. `npm test` testa busca, filtros e contrato do adaptador API.
 
 Passar na validação estrutural não equivale a revisão clínica, validação geográfica, garantia de disponibilidade ou autorização para lançamento.
+
+Coordenadas importadas têm `coordenadas_status: cadastro_cnes`, URL da ficha API e datas separadas de atualização/consulta. O usuário vê a origem na ficha. Ausentes seguem `null` e ficam sem distância.

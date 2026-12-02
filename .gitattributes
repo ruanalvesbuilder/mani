@@ -1,0 +1,2 @@
+# Preservar os bytes dos registros oficiais usados na verificação SHA-256.
+data/fontes/*.json -text

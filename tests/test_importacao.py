@@ -21,10 +21,21 @@ class ImportacaoTest(unittest.TestCase):
     def test_unidades_sem_coordenadas_nao_recebem_posicao_ficticia(self):
         dados = json.loads((ROOT / 'data/unidades.json').read_text(encoding='utf-8'))
         self.assertEqual(validar(dados, 'soro'), [])
-        self.assertTrue(all(u['latitude'] is None and u['longitude'] is None for u in dados))
-        self.assertTrue(all(u['coordenadas_status'] == 'pendente_verificacao' for u in dados))
-        invalido = dict(dados[0], latitude=-15.6)
+        self.assertTrue(all(isinstance(u['latitude'], float) and isinstance(u['longitude'], float) for u in dados))
+        self.assertTrue(all(u['coordenadas_status'] == 'cadastro_cnes' for u in dados))
+        desconhecido = dict(dados[0], latitude=None, longitude=None, coordenadas_status='pendente_verificacao')
+        self.assertEqual(validar([desconhecido], 'soro'), [])
+        invalido = dict(desconhecido, latitude=-15.6)
         self.assertTrue(validar([invalido], 'soro'))
+
+    def test_enriquecimento_reproduzivel_e_rejeita_coordenada_de_outro_estado(self):
+        from scripts.enriquecer_coordenadas import enriquecer
+        dados = json.loads((ROOT / 'data/unidades.json').read_text(encoding='utf-8'))
+        fontes = json.loads((ROOT / 'data/fontes/cnes-unidades-2026-12-01.json').read_text(encoding='utf-8'))
+        self.assertEqual(enriquecer(dados, fontes), dados)
+        fontes[0]['dados']['codigo_uf'] = 35
+        with self.assertRaises(ValueError):
+            enriquecer(dados, fontes)
 
 
 if __name__ == '__main__':

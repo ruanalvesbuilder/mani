@@ -7,9 +7,9 @@
     "uf": "MT",
     "endereco": "R. Dezesseis, 150, Centro",
     "telefone": "(66) 3468-1246",
-    "latitude": null,
-    "longitude": null,
-    "coordenadas_status": "pendente_verificacao",
+    "latitude": -14.049165907912842,
+    "longitude": -52.15742111206055,
+    "coordenadas_status": "cadastro_cnes",
     "tipos_acidente": [
       "cobra",
       "escorpiao",
@@ -20,7 +20,10 @@
     "atualizado_em": "2026-07-03",
     "data_referencia_tipo": "publicacao_da_pagina",
     "consultado_em": "2026-12-01",
-    "estoque": "nao_informado"
+    "estoque": "nao_informado",
+    "coordenadas_fonte": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos/2473046",
+    "coordenadas_consultado_em": "2026-12-01",
+    "coordenadas_atualizado_em": "2026-09-09"
   },
   {
     "id": "mt-2471345",
@@ -30,9 +33,9 @@
     "uf": "MT",
     "endereco": "Av. Arosto da Riva, 1933",
     "telefone": "(66) 3521-0400",
-    "latitude": null,
-    "longitude": null,
-    "coordenadas_status": "pendente_verificacao",
+    "latitude": -9.88348,
+    "longitude": -56.08814,
+    "coordenadas_status": "cadastro_cnes",
     "tipos_acidente": [
       "cobra",
       "escorpiao",
@@ -43,7 +46,10 @@
     "atualizado_em": "2026-07-03",
     "data_referencia_tipo": "publicacao_da_pagina",
     "consultado_em": "2026-12-01",
-    "estoque": "nao_informado"
+    "estoque": "nao_informado",
+    "coordenadas_fonte": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos/2471345",
+    "coordenadas_consultado_em": "2026-12-01",
+    "coordenadas_atualizado_em": "2025-09-03"
   },
   {
     "id": "mt-9209352",
@@ -53,9 +59,9 @@
     "uf": "MT",
     "endereco": "Rua Orivaldo M. de Souza, s/n, Ribeirão do Lipa",
     "telefone": "0800 722 6001",
-    "latitude": null,
-    "longitude": null,
-    "coordenadas_status": "pendente_verificacao",
+    "latitude": -15.561809211317186,
+    "longitude": -56.106755344945384,
+    "coordenadas_status": "cadastro_cnes",
     "tipos_acidente": [
       "cobra",
       "escorpiao",
@@ -66,7 +72,10 @@
     "atualizado_em": "2026-07-03",
     "data_referencia_tipo": "publicacao_da_pagina",
     "consultado_em": "2026-12-01",
-    "estoque": "nao_informado"
+    "estoque": "nao_informado",
+    "coordenadas_fonte": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos/9209352",
+    "coordenadas_consultado_em": "2026-12-01",
+    "coordenadas_atualizado_em": "2025-09-03"
   },
   {
     "id": "mt-3028925",
@@ -76,9 +85,9 @@
     "uf": "MT",
     "endereco": "Rua São Salvador, s/n, Jardim Santa Marta",
     "telefone": "(66) 3411-4343",
-    "latitude": null,
-    "longitude": null,
-    "coordenadas_status": "pendente_verificacao",
+    "latitude": -16.45403082515326,
+    "longitude": -54.64419364929199,
+    "coordenadas_status": "cadastro_cnes",
     "tipos_acidente": [
       "cobra",
       "escorpiao",
@@ -89,7 +98,10 @@
     "atualizado_em": "2026-07-03",
     "data_referencia_tipo": "publicacao_da_pagina",
     "consultado_em": "2026-12-01",
-    "estoque": "nao_informado"
+    "estoque": "nao_informado",
+    "coordenadas_fonte": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos/3028925",
+    "coordenadas_consultado_em": "2026-12-01",
+    "coordenadas_atualizado_em": "2025-09-03"
   },
   {
     "id": "mt-2396866",
@@ -99,9 +111,9 @@
     "uf": "MT",
     "endereco": "Rua Acyr de Rezende Souza e Silva, 2107, Vila Birigui",
     "telefone": "(66) 3410-2700",
-    "latitude": null,
-    "longitude": null,
-    "coordenadas_status": "pendente_verificacao",
+    "latitude": -16.46249886687599,
+    "longitude": -54.64345335960388,
+    "coordenadas_status": "cadastro_cnes",
     "tipos_acidente": [
       "cobra",
       "escorpiao",
@@ -112,7 +124,10 @@
     "atualizado_em": "2026-07-03",
     "data_referencia_tipo": "publicacao_da_pagina",
     "consultado_em": "2026-12-01",
-    "estoque": "nao_informado"
+    "estoque": "nao_informado",
+    "coordenadas_fonte": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos/2396866",
+    "coordenadas_consultado_em": "2026-12-01",
+    "coordenadas_atualizado_em": "2025-09-03"
   },
   {
     "id": "mt-6085423",
@@ -122,9 +137,9 @@
     "uf": "MT",
     "endereco": "Rua das Caviúnas, 1759",
     "telefone": "(66) 3511-9900",
-    "latitude": null,
-    "longitude": null,
-    "coordenadas_status": "pendente_verificacao",
+    "latitude": -11.859994,
+    "longitude": -55.512331,
+    "coordenadas_status": "cadastro_cnes",
     "tipos_acidente": [
       "cobra",
       "escorpiao",
@@ -135,7 +150,10 @@
     "atualizado_em": "2026-07-03",
     "data_referencia_tipo": "publicacao_da_pagina",
     "consultado_em": "2026-12-01",
-    "estoque": "nao_informado"
+    "estoque": "nao_informado",
+    "coordenadas_fonte": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos/6085423",
+    "coordenadas_consultado_em": "2026-12-01",
+    "coordenadas_atualizado_em": "2025-09-03"
   },
   {
     "id": "mt-2795655",
@@ -145,9 +163,9 @@
     "uf": "MT",
     "endereco": "Av. Porto Alegre, 3125",
     "telefone": "(66) 3907-7100",
-    "latitude": null,
-    "longitude": null,
-    "coordenadas_status": "pendente_verificacao",
+    "latitude": -12.321111,
+    "longitude": -55.675,
+    "coordenadas_status": "cadastro_cnes",
     "tipos_acidente": [
       "cobra",
       "escorpiao",
@@ -158,7 +176,10 @@
     "atualizado_em": "2026-07-03",
     "data_referencia_tipo": "publicacao_da_pagina",
     "consultado_em": "2026-12-01",
-    "estoque": "nao_informado"
+    "estoque": "nao_informado",
+    "coordenadas_fonte": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos/2795655",
+    "coordenadas_consultado_em": "2026-12-01",
+    "coordenadas_atualizado_em": "2026-08-13"
   },
   {
     "id": "mt-2391635",
@@ -168,9 +189,9 @@
     "uf": "MT",
     "endereco": "Av. Alzira Santana, s/n, Nova Várzea Grande",
     "telefone": "(65) 3632-8300",
-    "latitude": null,
-    "longitude": null,
-    "coordenadas_status": "pendente_verificacao",
+    "latitude": -15.6549822,
+    "longitude": -56.1380111,
+    "coordenadas_status": "cadastro_cnes",
     "tipos_acidente": [
       "cobra",
       "escorpiao",
@@ -181,6 +202,9 @@
     "atualizado_em": "2026-07-03",
     "data_referencia_tipo": "publicacao_da_pagina",
     "consultado_em": "2026-12-01",
-    "estoque": "nao_informado"
+    "estoque": "nao_informado",
+    "coordenadas_fonte": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos/2391635",
+    "coordenadas_consultado_em": "2026-12-01",
+    "coordenadas_atualizado_em": "2025-09-03"
   }
 ]

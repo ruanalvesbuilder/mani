@@ -22,7 +22,8 @@ Consulta realizada em 01/12/2026. Os documentos originais ficam em `data/fontes/
 - Original: `data/fontes/soro-mt-consulta-2026-12-01.pdf`, 11 páginas.
 - Transcrição manual conferida: 8 unidades de Água Boa, Alta Floresta, Cuiabá, Rondonópolis (2), Sinop, Sorriso e Várzea Grande. Cada registro inclui CNES e página para revisão. Nomes e espaçamento foram normalizados para leitura; endereços não foram geocodificados.
 - O recorte **não é uma cobertura completa de MT**. Não informa horários ou estoque atual. “Cobra” agrupa os atendimentos ofídicos listados; a escolha do soro é médica. Nenhuma referência para lagarta foi inferida.
-- Coordenadas ausentes na transcrição ficam `null`, com pendência explícita. A lista não é ordenada por distância. O mapa externo busca o endereço textual e exige conexão.
+- Coordenadas das oito unidades cruzadas pelo código CNES na API oficial em 01/12/2026. Registros preservados em `data/fontes/cnes-unidades-2026-12-01.json`, com hash no manifesto. `scripts/enriquecer_coordenadas.py` reproduz o cruzamento e rejeita UF/coordenadas incompatíveis. Campos `coordenadas_fonte`, `coordenadas_atualizado_em` e `coordenadas_consultado_em` mantêm a origem. Coordenadas cadastrais não significam verificação física recente. Distâncias em linha reta não são trajetos ou tempo de viagem.
+- [Documentação da API oficial CNES](https://apidadosabertos.saude.gov.br/): endpoint `/cnes/estabelecimentos/{codigo_cnes}`. [Catálogo de dados](https://dadosabertos.saude.gov.br/dataset/cnes-cadastro-nacional-de-estabelecimentos-de-saude).
 
 ## Primeiros cuidados
 

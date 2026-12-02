@@ -14,5 +14,13 @@
     "orgao": "Ministério da Saúde",
     "condicoes_uso": "revisao_pendente_antes_do_lancamento",
     "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/mato-grosso/@@download/file"
+  },
+  {
+    "arquivo": "data/fontes/cnes-unidades-2026-12-01.json",
+    "sha256": "c9e6c63463072c05b2c037fdf88ab94d8627b0fc85cfd04ebfc014916fa8d1a0",
+    "consultado_em": "2026-12-01",
+    "orgao": "Ministério da Saúde — CNES",
+    "url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos/{codigo_cnes}",
+    "condicoes_uso": "revisao_pendente_antes_do_lancamento"
   }
 ]
