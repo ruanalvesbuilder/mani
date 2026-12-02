@@ -416,6 +416,8 @@ test('base web abre offline após instalação do cache', async ({ page, context
   await expect(page.locator('body')).toContainText('Copyright (c) 2026 Ruan Alves');
   await page.goto('/THIRD_PARTY_NOTICES.txt');
   await expect(page.locator('body')).toContainText('Mani — avisos das dependências de produção');
+  await expect(page.locator('body')).toContainText('Código próprio: AGPL-3.0-only © 2026 Ruan Alves');
+  await expect(page.locator('body')).toContainText(/react@[^\r\n]+ — MIT/);
 });
 
 test('identidade clara e escura respeita movimento reduzido', async ({ page }, info) => {

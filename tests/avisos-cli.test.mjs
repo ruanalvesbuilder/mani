@@ -10,6 +10,16 @@ import { fileURLToPath } from 'node:url';
 const raiz=dirname(dirname(fileURLToPath(import.meta.url)));
 const conferir=()=>spawnSync(process.execPath,['scripts/gerar_avisos.mjs','--check'],{cwd:raiz,encoding:'utf8'});
 
+test('aviso próprio acompanha a AGPL do projeto sem reatribuir dependências',async()=>{
+  const projeto=JSON.parse(await readFile(join(raiz,'package.json'),'utf8'));
+  const aviso=await readFile(join(raiz,'THIRD_PARTY_NOTICES.txt'),'utf8');
+  const licenca=await readFile(join(raiz,'LICENSE'),'utf8');
+  assert.equal(projeto.license,'AGPL-3.0-only');
+  assert.match(licenca,/GNU AFFERO GENERAL PUBLIC LICENSE/);
+  assert.ok(aviso.includes(`Código próprio: ${projeto.license} © 2026 Ruan Alves. Cada dependência mantém sua licença.`));
+  assert.match(aviso,/react@[^\r\n]+ — MIT/);
+});
+
 test('checagem recusa aviso alterado sem substituí-lo',async()=>{
   const caminho=join(raiz,'THIRD_PARTY_NOTICES.txt');
   const original=await readFile(caminho);

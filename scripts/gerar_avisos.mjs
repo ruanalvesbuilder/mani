@@ -5,6 +5,8 @@ import { dirname,join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 const raiz=dirname(dirname(fileURLToPath(import.meta.url)));
+const projeto=JSON.parse(await readFile(join(raiz,'package.json'),'utf8'));
+if(typeof projeto.license!=='string'||!projeto.license.trim())throw new Error('Licença do código próprio ausente em package.json.');
 const conferir=process.argv.includes('--check');
 if(process.argv.slice(2).some(a=>a!=='--check'))throw new Error('Uso: node scripts/gerar_avisos.mjs [--check]');
 // Manifesto ausente ou inválido deve falhar, não apagar silenciosamente atribuições.
@@ -30,7 +32,7 @@ for(const pasta of lista.trim().split(/\r?\n/)){
 }
 pacotes.sort((a,b)=>a.nome.localeCompare(b.nome)||a.versao.localeCompare(b.versao));
 const faltantes=pacotes.filter(p=>!p.textos.length).map(p=>`${p.nome}@${p.versao}`);
-let texto='Mani — avisos das dependências de produção\n\nCódigo próprio: MIT © 2026 Ruan Alves. Cada dependência mantém sua licença.\nInventário gerado da árvore npm instalada (inclusive ferramentas transitivas do Expo); não é uma lista exata do código incluído em cada bundle.\nOs 20 candidatos pesquisados no roadmap não foram incorporados por esta pesquisa.\n\n';
+let texto=`Mani — avisos das dependências de produção\n\nCódigo próprio: ${projeto.license} © 2026 Ruan Alves. Cada dependência mantém sua licença.\nInventário gerado da árvore npm instalada (inclusive ferramentas transitivas do Expo); não é uma lista exata do código incluído em cada bundle.\nOs 20 candidatos pesquisados no roadmap não foram incorporados por esta pesquisa.\n\n`;
 for(const p of pacotes){texto+=`\n${'='.repeat(72)}\n${p.nome}@${p.versao} — ${p.licenca}\n`;texto+=p.textos.map(t=>`\n[${t.arquivo}]\n${t.texto}`).join('\n')||'Arquivo de licença não encontrado no pacote instalado; conferir a origem antes de redistribuir este pacote isoladamente.\n';}
 texto+='\nRubik — fonte distribuída no kit Colheita\n\n'+await readFile(join(raiz,'apps/web/assets/brand/tipografia/LICENCA.txt'),'utf8');
 const saidas={
