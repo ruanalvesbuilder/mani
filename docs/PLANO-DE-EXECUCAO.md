@@ -138,6 +138,8 @@ Podem esperar: voz de busca, QR/cartazes, API hospedada se o catálogo estático
 
 ## Próxima rodada concreta
 
+Progresso de 02/12/2026: compartilhamento da ficha nacional, checklist PFPB, leitura opcional por voz, histórico de atualização e gestão web de pacotes por UF já têm implementações parciais e testes documentados. A próxima continuidade deve ligar medicamento e farmácia escolhida no mesmo percurso de preparação, preservando contexto e fontes, e avançar na homologação assistiva/prática. Não contar as implementações parciais como encerramento das metas 6, 8, 9, 10, 23 e 26.
+
 Publicação web em VPS e distribuição Android/iOS têm etapas próprias no [perfil de prontidão](PRONTIDAO.md). Exportação web ou bundle JavaScript não equivalem a instalador assinado ou aprovação nas lojas. A [sprint de apresentação](SPRINT-2026-12-02.md) registra telas reais para o GitHub.
 
 Começar pela revisão de acessibilidade e protótipo verificável de **Antes de sair/compartilhar** (10, 9, 8, 6), preservando capacidades existentes, enquanto se concluem transparência e gestão regional (26, 23). Usar fichas públicas e regras já verificadas, sem introduzir conteúdo clínico novo. Preparar a tarefa por teclado/leitor de tela, ampliar texto, conferir checklist e compartilhar entre dois aparelhos.
