@@ -1,0 +1,348 @@
+{
+  "@react-native/asset-utils@0.88.1": {
+    "arquivo": "licenses/origens/rn088-c30b7f86850d-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/react-native/c30b7f86850d47422637a64c70508e7411dbd8ea/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/@react-native%2fasset-utils/0.88.1",
+    "referencia": "c30b7f86850d47422637a64c70508e7411dbd8ea",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "@react-native/babel-plugin-codegen@0.88.1": {
+    "arquivo": "licenses/origens/rn088-c30b7f86850d-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/react-native/c30b7f86850d47422637a64c70508e7411dbd8ea/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/@react-native%2fbabel-plugin-codegen/0.88.1",
+    "referencia": "c30b7f86850d47422637a64c70508e7411dbd8ea",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "@react-native/codegen@0.88.1": {
+    "arquivo": "licenses/origens/rn088-c30b7f86850d-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/react-native/c30b7f86850d47422637a64c70508e7411dbd8ea/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/@react-native%2fcodegen/0.88.1",
+    "referencia": "c30b7f86850d47422637a64c70508e7411dbd8ea",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "@react-native/community-cli-plugin@0.88.1": {
+    "arquivo": "licenses/origens/rn088-c30b7f86850d-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/react-native/c30b7f86850d47422637a64c70508e7411dbd8ea/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/@react-native%2fcommunity-cli-plugin/0.88.1",
+    "referencia": "c30b7f86850d47422637a64c70508e7411dbd8ea",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "@react-native/debugger-frontend@0.88.1": {
+    "arquivo": "licenses/origens/rn-devtools-dbc1c525fbe7-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/react-native-devtools-frontend/dbc1c525fbe78bf415ff5441ea05d5b2475b2c24/LICENSE",
+    "licenca": "BSD-3-Clause",
+    "pacote_publicado": "https://registry.npmjs.org/@react-native%2fdebugger-frontend/0.88.1",
+    "referencia": "dbc1c525fbe78bf415ff5441ea05d5b2475b2c24",
+    "sha256": "be635b6249bf2e3a9ab088d9be654960253291042824b62dfcf5e955625dc6fe",
+    "vinculo": "BUILD_INFO do pacote publicado aponta exatamente para esta revisão do frontend BSD."
+  },
+  "@react-native/debugger-shell@0.88.1": {
+    "arquivo": "licenses/origens/rn088-c30b7f86850d-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/react-native/c30b7f86850d47422637a64c70508e7411dbd8ea/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/@react-native%2fdebugger-shell/0.88.1",
+    "referencia": "c30b7f86850d47422637a64c70508e7411dbd8ea",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "@react-native/dev-middleware@0.88.1": {
+    "arquivo": "licenses/origens/rn088-c30b7f86850d-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/react-native/c30b7f86850d47422637a64c70508e7411dbd8ea/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/@react-native%2fdev-middleware/0.88.1",
+    "referencia": "c30b7f86850d47422637a64c70508e7411dbd8ea",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "@react-native/gradle-plugin@0.88.1": {
+    "arquivo": "licenses/origens/rn088-c30b7f86850d-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/react-native/c30b7f86850d47422637a64c70508e7411dbd8ea/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/@react-native%2fgradle-plugin/0.88.1",
+    "referencia": "c30b7f86850d47422637a64c70508e7411dbd8ea",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "@react-native/js-polyfills@0.88.1": {
+    "arquivo": "licenses/origens/rn088-c30b7f86850d-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/react-native/c30b7f86850d47422637a64c70508e7411dbd8ea/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/@react-native%2fjs-polyfills/0.88.1",
+    "referencia": "c30b7f86850d47422637a64c70508e7411dbd8ea",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "@react-native/normalize-colors@0.74.89": {
+    "arquivo": "licenses/origens/rn074-a2066d730d93-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/facebook/react-native/a2066d730d933126bbf7055f4e47c575936e62f3/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/@react-native%2fnormalize-colors/0.74.89",
+    "referencia": "a2066d730d933126bbf7055f4e47c575936e62f3",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "@react-native/normalize-colors@0.88.1": {
+    "arquivo": "licenses/origens/rn088-c30b7f86850d-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/react-native/c30b7f86850d47422637a64c70508e7411dbd8ea/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/@react-native%2fnormalize-colors/0.88.1",
+    "referencia": "c30b7f86850d47422637a64c70508e7411dbd8ea",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "@react-native/virtualized-lists@0.88.1": {
+    "arquivo": "licenses/origens/rn088-c30b7f86850d-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/react-native/c30b7f86850d47422637a64c70508e7411dbd8ea/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/@react-native%2fvirtualized-lists/0.88.1",
+    "referencia": "c30b7f86850d47422637a64c70508e7411dbd8ea",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "babel-plugin-react-compiler@1.0.0": {
+    "arquivo": "licenses/origens/react-compiler-5c15c1cd3442-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/facebook/react/5c15c1cd3442f28044217703b5625f98c40042ee/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/babel-plugin-react-compiler/1.0.0",
+    "referencia": "5c15c1cd3442f28044217703b5625f98c40042ee",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "bplist-parser@0.3.1": {
+    "arquivo": "licenses/origens/bplist031-3113315a9bdd-README.md",
+    "fonte": "https://raw.githubusercontent.com/nearinfinity/node-bplist-parser/3113315a9bdd8fa83e369d29af8cabfc3eee8f43/README.md",
+    "licenca": "MIT",
+    "observacao": "README original integral; o texto MIT e o titular aparecem na seção License.",
+    "pacote_publicado": "https://registry.npmjs.org/bplist-parser/0.3.1",
+    "referencia": "3113315a9bdd8fa83e369d29af8cabfc3eee8f43",
+    "sha256": "4a09c55c64d57abe284e09318763dcd69795ed7a201a84edf1bf8774c3b91a8e",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "bplist-parser@0.3.2": {
+    "arquivo": "licenses/origens/bplist032-84abe1c3b552-README.md",
+    "fonte": "https://raw.githubusercontent.com/nearinfinity/node-bplist-parser/84abe1c3b552a807461b28a5a28084ce4f827ce1/README.md",
+    "licenca": "MIT",
+    "observacao": "README original integral; o texto MIT e o titular aparecem na seção License.",
+    "pacote_publicado": "https://registry.npmjs.org/bplist-parser/0.3.2",
+    "referencia": "84abe1c3b552a807461b28a5a28084ce4f827ce1",
+    "sha256": "4a09c55c64d57abe284e09318763dcd69795ed7a201a84edf1bf8774c3b91a8e",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "fb-dotslash@0.5.8": {
+    "arquivo": "licenses/origens/dotslash-8060e2dec764-LICENSE-MIT",
+    "fonte": "https://raw.githubusercontent.com/facebook/dotslash/8060e2dec764bceba5809cf6a15906644aad0078/LICENSE-MIT",
+    "licenca": "MIT",
+    "observacao": "Pacote permite MIT OR Apache-2.0; preservada aqui a alternativa MIT original.",
+    "pacote_publicado": "https://registry.npmjs.org/fb-dotslash/0.5.8",
+    "referencia": "8060e2dec764bceba5809cf6a15906644aad0078",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "flow-estree@0.327.0": {
+    "arquivo": "licenses/origens/flow0327-7e2f5914c23c-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/meta/flow/7e2f5914c23c33a72a64c691c8869ad83ef6209f/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/flow-estree/0.327.0",
+    "referencia": "7e2f5914c23c33a72a64c691c8869ad83ef6209f",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "Tag oficial v0.327.0 do monorepo Flow."
+  },
+  "flow-estree@0.331.0": {
+    "arquivo": "licenses/origens/flow0331-28ebb8819f8f-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/meta/flow/28ebb8819f8f032d469e108ea2458a0442844a47/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/flow-estree/0.331.0",
+    "referencia": "28ebb8819f8f032d469e108ea2458a0442844a47",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "Tag oficial v0.331.0 do monorepo Flow."
+  },
+  "flow-parser@0.327.0": {
+    "arquivo": "licenses/origens/flow0327-7e2f5914c23c-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/meta/flow/7e2f5914c23c33a72a64c691c8869ad83ef6209f/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/flow-parser/0.327.0",
+    "referencia": "7e2f5914c23c33a72a64c691c8869ad83ef6209f",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "Tag oficial v0.327.0 do monorepo Flow."
+  },
+  "flow-parser@0.331.0": {
+    "arquivo": "licenses/origens/flow0331-28ebb8819f8f-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/meta/flow/28ebb8819f8f032d469e108ea2458a0442844a47/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/flow-parser/0.331.0",
+    "referencia": "28ebb8819f8f032d469e108ea2458a0442844a47",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "Tag oficial v0.331.0 do monorepo Flow."
+  },
+  "hermes-compiler@260318099.0.5": {
+    "arquivo": "licenses/origens/hermes-9a115f157858-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/facebook/hermes/9a115f15785851f4ff2747ebb090ddd066fc8ad2/LICENSE",
+    "licenca": "MIT",
+    "observacao": "Licença MIT do projeto Hermes. A distribuição de binários inclui componentes de terceiros; revisar os avisos desses componentes antes de redistribuir o compilador.",
+    "pacote_publicado": "https://registry.npmjs.org/hermes-compiler/260318099.0.5",
+    "referencia": "9a115f15785851f4ff2747ebb090ddd066fc8ad2",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "metro-babel-transformer@0.87.1": {
+    "arquivo": "licenses/origens/metro087-c7597f88c3e5-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/metro/c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/metro-babel-transformer/0.87.1",
+    "referencia": "c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "metro-cache-key@0.87.1": {
+    "arquivo": "licenses/origens/metro087-c7597f88c3e5-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/metro/c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/metro-cache-key/0.87.1",
+    "referencia": "c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "metro-cache@0.87.1": {
+    "arquivo": "licenses/origens/metro087-c7597f88c3e5-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/metro/c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/metro-cache/0.87.1",
+    "referencia": "c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "metro-config@0.87.1": {
+    "arquivo": "licenses/origens/metro087-c7597f88c3e5-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/metro/c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/metro-config/0.87.1",
+    "referencia": "c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "metro-core@0.87.1": {
+    "arquivo": "licenses/origens/metro087-c7597f88c3e5-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/metro/c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/metro-core/0.87.1",
+    "referencia": "c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "metro-file-map@0.87.1": {
+    "arquivo": "licenses/origens/metro087-c7597f88c3e5-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/metro/c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/metro-file-map/0.87.1",
+    "referencia": "c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "metro-minify-terser@0.87.1": {
+    "arquivo": "licenses/origens/metro087-c7597f88c3e5-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/metro/c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/metro-minify-terser/0.87.1",
+    "referencia": "c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "metro-resolver@0.87.1": {
+    "arquivo": "licenses/origens/metro087-c7597f88c3e5-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/metro/c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/metro-resolver/0.87.1",
+    "referencia": "c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "metro-runtime@0.87.1": {
+    "arquivo": "licenses/origens/metro087-c7597f88c3e5-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/metro/c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/metro-runtime/0.87.1",
+    "referencia": "c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "metro-source-map@0.87.1": {
+    "arquivo": "licenses/origens/metro087-c7597f88c3e5-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/metro/c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/metro-source-map/0.87.1",
+    "referencia": "c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "metro-symbolicate@0.87.1": {
+    "arquivo": "licenses/origens/metro087-c7597f88c3e5-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/metro/c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/metro-symbolicate/0.87.1",
+    "referencia": "c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "metro-transform-plugins@0.87.1": {
+    "arquivo": "licenses/origens/metro087-c7597f88c3e5-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/metro/c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/metro-transform-plugins/0.87.1",
+    "referencia": "c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "metro-transform-worker@0.87.1": {
+    "arquivo": "licenses/origens/metro087-c7597f88c3e5-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/metro/c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/metro-transform-worker/0.87.1",
+    "referencia": "c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "metro@0.87.1": {
+    "arquivo": "licenses/origens/metro087-c7597f88c3e5-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/metro/c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/metro/0.87.1",
+    "referencia": "c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "ob1@0.87.1": {
+    "arquivo": "licenses/origens/metro087-c7597f88c3e5-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/react/metro/c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/ob1/0.87.1",
+    "referencia": "c7597f88c3e5b2a0d5e5915dfed2413aadcdfcce",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "react-devtools-core@6.1.5": {
+    "arquivo": "licenses/origens/react-devtools-5d87cd224452-LICENSE",
+    "fonte": "https://raw.githubusercontent.com/facebook/react/5d87cd224452c68d09bef99656b6261e9772a210/LICENSE",
+    "licenca": "MIT",
+    "pacote_publicado": "https://registry.npmjs.org/react-devtools-core/6.1.5",
+    "referencia": "5d87cd224452c68d09bef99656b6261e9772a210",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  },
+  "stream-buffers@2.2.0": {
+    "arquivo": "licenses/origens/stream-buffers-17024f70e010-UNLICENSE",
+    "fonte": "https://raw.githubusercontent.com/samcday/node-stream-buffer/17024f70e0107175ede0ebcfbe9de7102d8be25f/UNLICENSE",
+    "licenca": "Unlicense",
+    "pacote_publicado": "https://registry.npmjs.org/stream-buffers/2.2.0",
+    "referencia": "17024f70e0107175ede0ebcfbe9de7102d8be25f",
+    "sha256": "ca2abdf695884c77ea4b4a5b64ca7b732d9d9dbade4eebc1c2e76c53e9e3bc83",
+    "vinculo": "gitHead da versão publicada no registro npm."
+  }
+}

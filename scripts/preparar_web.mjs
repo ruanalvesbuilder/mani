@@ -17,6 +17,8 @@ await writeFile(join(dist, 'registrar-sw.js'), `if('serviceWorker' in navigator)
 await writeFile(join(dist, 'manifest.webmanifest'), JSON.stringify({ name: 'Mani — Sua saúde, mais perto', short_name: 'Mani', start_url: '/', display: 'standalone', background_color: '#FAF5EA', theme_color: '#34283F', lang: 'pt-BR', description: 'Serviços públicos de saúde em um só lugar.', icons: [{ src: '/icone-app.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }, { src: '/icone-app.png', sizes: '1024x1024', type: 'image/png', purpose: 'any' }] }));
 await copyFile(join(raiz, 'apps/web/assets/brand/marca/icone-app.svg'), join(dist, 'icone-app.svg'));
 await copyFile(join(raiz, 'apps/web/assets/brand/marca/icone-app.png'), join(dist, 'icone-app.png'));
+await copyFile(join(raiz,'THIRD_PARTY_NOTICES.txt'),join(dist,'THIRD_PARTY_NOTICES.txt'));
+await copyFile(join(raiz,'LICENSE'),join(dist,'LICENSE.txt'));
 // Arquivos estáveis de dados: atualização independente do bundle do aplicativo.
 await mkdir(join(dist, 'dados/rede'), { recursive: true });
 for (const uf of ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO']) {
@@ -40,7 +42,7 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;
 const path=new URL(e.request.url).pathname;
 if(path.startsWith('/dados/')||path.endsWith('.mani')){e.respondWith(fetch(e.request).then(async r=>{if(r.ok){const c=await caches.open(CACHE);await c.put(e.request,r.clone());}return r;}).catch(()=>caches.open(CACHE).then(c=>c.match(e.request))));return;}
-if(e.request.mode==='navigate'){e.respondWith(caches.open(CACHE).then(async c=>{const r=await c.match('/index.html');return r?new Response(r.body,{status:200,headers:r.headers}):fetch(e.request);}));return;}
+if(e.request.mode==='navigate'){e.respondWith(caches.open(CACHE).then(async c=>{const r=await c.match(URLS.includes(path)?path:'/index.html');return r?new Response(r.body,{status:200,headers:r.headers}):fetch(e.request);}));return;}
 e.respondWith(caches.open(CACHE).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)));});`);
 await writeFile(join(dist, '_headers'), '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Frame-Options: DENY\n  Permissions-Policy: geolocation=(self), camera=(), microphone=()\n  Content-Security-Policy: default-src \'self\'; script-src \'self\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data:; media-src \'self\'; font-src \'self\' data:; connect-src \'self\'; frame-src https://www.openstreetmap.org https://www.google.com;  worker-src \'self\'; frame-ancestors \'none\'; base-uri \'self\'; object-src \'none\'\n/sw.js\n  Cache-Control: no-cache\n/index.html\n  Cache-Control: no-cache\n');
 await writeFile(join(dist, '_redirects'), '/* /index.html 200\n');

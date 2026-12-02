@@ -1,0 +1,56 @@
+{
+  "jimp-compact@0.16.1": {
+    "status": "parcial",
+    "licenca_declarada": "MIT",
+    "motivo": "O wrapper declara MIT baseada em Jimp no README, mas não publica texto integral próprio. Seu bundle inclui dependências de imagem compactadas cujos avisos não estão individualizados no pacote. Preservar a licença original de Jimp 0.16.1 não comprova cobertura de todos os componentes incorporados.",
+    "evidencias": [
+      {
+        "arquivo": "licenses/origens/jimp-compact-0.16.1-README.md",
+        "fonte": "https://raw.githubusercontent.com/nuxt-community/jimp-compact/c4cdbe12832de484d83d38aa0c14d7709f5ca657/README.md",
+        "sha256": "972c97f9a3650668316b09c45508054ebb51b6630010dde5d64b4c92687e5b29",
+        "referencia": "c4cdbe12832de484d83d38aa0c14d7709f5ca657"
+      },
+      {
+        "arquivo": "licenses/origens/jimp-compact-0.16.1-package.json",
+        "fonte": "https://raw.githubusercontent.com/nuxt-community/jimp-compact/c4cdbe12832de484d83d38aa0c14d7709f5ca657/package.json",
+        "sha256": "d11cd3a89da35e97303110b6466fafc5183d65a92b6986dc084cb6a9e9cf8f31",
+        "referencia": "c4cdbe12832de484d83d38aa0c14d7709f5ca657"
+      },
+      {
+        "arquivo": "licenses/origens/jimp-0.16.1-LICENSE",
+        "fonte": "https://raw.githubusercontent.com/jimp-dev/jimp/909f06eac36ef5ba36ebb1e0853fd006c4da3560/LICENSE",
+        "sha256": "942eab097945c835cf41abcbf1b9a6659c5d0c3493e60c56796d2e045c219278",
+        "referencia": "909f06eac36ef5ba36ebb1e0853fd006c4da3560"
+      }
+    ],
+    "proximo_passo": "Conferir avisos do wrapper e de todas as bibliotecas compactadas, ou substituir/remover a dependência antes de redistribuir o pacote. Não atribuir copyright do wrapper a Oliver Moran."
+  },
+  "structured-headers@0.4.1": {
+    "status": "pendente",
+    "licenca_declarada": "MIT",
+    "motivo": "package.json da revisão publicada declara MIT e lista LICENSE no campo files, mas o arquivo não está presente no commit publicado nem na raiz do pacote instalado. Não há texto integral de licença verificável nessa revisão.",
+    "evidencias": [
+      {
+        "arquivo": "licenses/origens/structured-headers-0.4.1-package.json",
+        "fonte": "https://raw.githubusercontent.com/evert/structured-header/f83b278e51d6b6cf565908342e0ca3f57f5b7bd1/package.json",
+        "sha256": "8b8341d5b99ec9d1acd4806fd0b70ba1dba3483827ecfe871347b401cfb61042",
+        "referencia": "f83b278e51d6b6cf565908342e0ca3f57f5b7bd1"
+      }
+    ],
+    "proximo_passo": "Obter do mantenedor o aviso aplicável a 0.4.1, ou atualizar/substituir a dependência por versão com texto de licença verificável."
+  },
+  "tr46@0.0.3": {
+    "status": "pendente",
+    "licenca_declarada": "MIT",
+    "motivo": "package.json declara MIT, mas o commit publicado não contém arquivo LICENSE nem outro texto integral de licença identificado. A declaração do pacote não fornece o aviso original completo.",
+    "evidencias": [
+      {
+        "arquivo": "licenses/origens/tr46-0.0.3-package.json",
+        "fonte": "https://raw.githubusercontent.com/Sebmaster/tr46.js/a8009f9ce80ff5dbe71dd71e203afe4e4c878d28/package.json",
+        "sha256": "615087f58ee138fd35c2b414c355b72e36e5919725b8aecc1c34f6a5585b9779",
+        "referencia": "a8009f9ce80ff5dbe71dd71e203afe4e4c878d28"
+      }
+    ],
+    "proximo_passo": "Obter o aviso aplicável ao mantenedor/versão, ou atualizar/substituir a cadeia que usa essa versão antiga. Não inventar copyright nem aplicar texto genérico MIT."
+  }
+}
