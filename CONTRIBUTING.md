@@ -14,4 +14,4 @@ Cliente em Expo + React Native + TypeScript; datasets em Python; backend na Mula
 
 Commits pequenos em português. Rode `npm run check`, os testes Python e os testes de navegador ao mudar fluxos. Novos módulos entram primeiro no roadmap.
 
-O código é MIT. Fontes externas mantêm suas condições; a licença do repositório não relicencia documentos de terceiros.
+O código próprio é AGPL-3.0-only. Novas contribuições devem ser compatíveis com essa licença e preservar avisos de autoria. Fontes externas mantêm suas condições; a licença do repositório não relicencia documentos de terceiros.
