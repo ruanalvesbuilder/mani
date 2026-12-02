@@ -7,7 +7,7 @@ import { Medicamento } from './domain';
 import { Botao, Texto, s } from './ui';
 
 export function CompartilharFicha({local,consultadoEm,medicamento}:{local:LocalRede;consultadoEm:string;medicamento?:Medicamento}) {
-  const {avisar,cores}=useMani();
+  const {avisar,cores,escalaTexto}=useMani();
   const [manual,setManual]=useState('');
   const compartilhar=async(preparo=false)=>{
     const texto=preparo&&medicamento?textoPreparoRetirada(local,medicamento,consultadoEm):textoFichaPublica(local,consultadoEm);
@@ -33,6 +33,6 @@ export function CompartilharFicha({local,consultadoEm,medicamento}:{local:LocalR
     <Botao titulo="Compartilhar ficha" tonal icone="share-outline" onPress={()=>compartilhar()}/>
     {medicamento&&<Botao titulo="Compartilhar preparo da retirada" tonal icone="list-outline" onPress={()=>compartilhar(true)}/>}
     <Texto tipo="small" cor={cores.secundario}>{medicamento?'Compartilhar ficha inclui só a farmácia. Compartilhar preparo acrescenta o item e seus documentos. ':''}Escolha o aplicativo no dispositivo; a Mani não envia mensagens automaticamente.</Texto>
-    {!!manual&&<View style={s.grupo}><Texto tipo="label">Selecione e copie a ficha</Texto><TextInput accessibilityLabel="Texto público da ficha para copiar" editable={false} multiline value={manual} style={{color:cores.texto,fontFamily:'ManiTexto',fontSize:16,lineHeight:24,padding:12,borderColor:cores.linha,borderWidth:1,borderRadius:12}}/></View>}
+    {!!manual&&<View style={s.grupo}><Texto tipo="label">Selecione e copie a ficha</Texto><TextInput accessibilityLabel="Texto público da ficha para copiar" editable={false} multiline value={manual} style={{color:cores.texto,fontFamily:'ManiTexto',fontSize:16*escalaTexto,lineHeight:24*escalaTexto,padding:12,borderColor:cores.linha,borderWidth:1,borderRadius:12}}/></View>}
   </View>;
 }

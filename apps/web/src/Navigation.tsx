@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Animated, Image, PanResponder, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Animated, Image, PanResponder, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { createNavigationContainerRef, DarkTheme, DefaultTheme, NavigationContainer, StackActions } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -38,40 +38,40 @@ function Abas() {
 }
 
 function MenuLateral({ativa}:{ativa:keyof TabParams}) {
-  const {cores,escuro,abrir}=useMani();
+  const {cores,escuro,abrir,escalaTexto}=useMani();
   const ir=(nome:keyof TabParams)=>{if(ref.isReady())ref.dispatch(StackActions.popTo('Principal',{screen:nome}));};
-  return <View accessibilityLabel="Menu lateral" style={{width:232,backgroundColor:cores.superficie,borderRightWidth:1,borderColor:cores.linha,padding:20,gap:24}}>
+  return <View accessibilityLabel="Menu lateral" style={{width:232*escalaTexto,flexShrink:0,backgroundColor:cores.superficie,borderRightWidth:1,borderColor:cores.linha}}><ScrollView contentContainerStyle={{padding:20,gap:24,flexGrow:1}}>
     <View style={{paddingVertical:12}}><AssinaturaMarca escuro={escuro}/></View>
-    <View accessibilityRole="tablist" style={{gap:8}}>{abasVisiveis.filter(n=>n!=='Perfil').map(nome=><Pressable key={nome} accessibilityRole="tab" accessibilityLabel={nome==='Inicio'?'Início':nome} aria-selected={ativa===nome} onPress={()=>ir(nome)} style={({pressed})=>({minHeight:52,padding:14,borderRadius:14,gap:12,flexDirection:'row',alignItems:'center',backgroundColor:ativa===nome||pressed?cores.suave:'transparent'})}>{nome==='Mani'?<SimboloMani escuro={escuro}/>:<Icone nome={icones[nome][ativa===nome?1:0]}/>}<Text style={{fontFamily:ativa===nome?'ManiTitulo':'ManiTexto',fontSize:16,color:cores.texto}}>{nome==='Inicio'?'Início':nome==='Mani'?'Fale com a Mani':nome}</Text></Pressable>)}</View>
+    <View accessibilityRole="tablist" style={{gap:8}}>{abasVisiveis.filter(n=>n!=='Perfil').map(nome=><Pressable key={nome} accessibilityRole="tab" accessibilityLabel={nome==='Inicio'?'Início':nome} aria-selected={ativa===nome} onPress={()=>ir(nome)} style={({pressed})=>({minHeight:52,padding:14,borderRadius:14,gap:12,flexDirection:'row',alignItems:'center',backgroundColor:ativa===nome||pressed?cores.suave:'transparent'})}>{nome==='Mani'?<SimboloMani escuro={escuro}/>:<Icone nome={icones[nome][ativa===nome?1:0]}/>}<Text style={{fontFamily:ativa===nome?'ManiTitulo':'ManiTexto',fontSize:16*escalaTexto,lineHeight:22*escalaTexto,flexShrink:1,color:cores.texto}}>{nome==='Inicio'?'Início':nome==='Mani'?'Fale com a Mani':nome}</Text></Pressable>)}</View>
     <View style={{borderTopWidth:1,borderColor:cores.linha,paddingTop:16,gap:8}}>{[
       {nome:'Vacinação',icone:'medkit-outline',tela:'Vacinas'},
       {nome:'Campanhas',icone:'calendar-outline',tela:'Campanhas'},
       {nome:'Contatos',icone:'call-outline',tela:'Contatos'},
-    ].map(a=><Pressable key={a.tela} accessibilityRole="button" accessibilityLabel={a.nome} onPress={()=>ref.navigate(a.tela as 'Vacinas'|'Contatos'|'Campanhas')} style={{minHeight:50,padding:12,flexDirection:'row',alignItems:'center',gap:12}}><Icone nome={a.icone as IconeNome}/><Text style={{fontFamily:'ManiTexto',fontSize:15,color:cores.texto}}>{a.nome}</Text></Pressable>)}</View>
+    ].map(a=><Pressable key={a.tela} accessibilityRole="button" accessibilityLabel={a.nome} onPress={()=>ref.navigate(a.tela as 'Vacinas'|'Contatos'|'Campanhas')} style={{minHeight:50,padding:12,flexDirection:'row',alignItems:'center',gap:12}}><Icone nome={a.icone as IconeNome}/><Text style={{fontFamily:'ManiTexto',fontSize:15*escalaTexto,lineHeight:21*escalaTexto,flexShrink:1,color:cores.texto}}>{a.nome}</Text></Pressable>)}</View>
     <View style={{flex:1}}/>
-    <Pressable accessibilityRole="button" accessibilityLabel="Ligar SAMU 192" onPress={()=>abrir('tel:192')} style={{padding:14,minHeight:50,borderRadius:14,backgroundColor:cores.perigoFundo,flexDirection:'row',alignItems:'center',gap:10}}><Icone nome="call" cor={cores.perigo}/><Text style={{fontFamily:'ManiTitulo',color:cores.perigo}}>SAMU 192</Text></Pressable>
-    <Pressable accessibilityRole="tab" accessibilityLabel="Perfil" aria-selected={ativa==='Perfil'} onPress={()=>ir('Perfil')} style={{padding:14,minHeight:50,borderRadius:14,backgroundColor:ativa==='Perfil'?cores.suave:'transparent',flexDirection:'row',gap:12}}><Icone nome="person-outline"/><Text style={{fontFamily:'ManiTexto',color:cores.texto}}>Perfil</Text></Pressable>
-  </View>;
+    <Pressable accessibilityRole="button" accessibilityLabel="Ligar SAMU 192" onPress={()=>abrir('tel:192')} style={{padding:14,minHeight:50,borderRadius:14,backgroundColor:cores.perigoFundo,flexDirection:'row',alignItems:'center',gap:10}}><Icone nome="call" cor={cores.perigo}/><Text style={{fontFamily:'ManiTitulo',fontSize:14*escalaTexto,lineHeight:20*escalaTexto,flexShrink:1,color:cores.perigo}}>SAMU 192</Text></Pressable>
+    <Pressable accessibilityRole="tab" accessibilityLabel="Perfil" aria-selected={ativa==='Perfil'} onPress={()=>ir('Perfil')} style={{padding:14,minHeight:50,borderRadius:14,backgroundColor:ativa==='Perfil'?cores.suave:'transparent',flexDirection:'row',gap:12}}><Icone nome="person-outline"/><Text style={{fontFamily:'ManiTexto',fontSize:14*escalaTexto,lineHeight:20*escalaTexto,flexShrink:1,color:cores.texto}}>Perfil</Text></Pressable>
+  </ScrollView></View>;
 }
 
 function SimboloMani({escuro,tamanho=32,selecionado=false}:{escuro:boolean;tamanho?:number;selecionado?:boolean}) {
   return <Image accessible={false} source={selecionado?require('../assets/brand/marca/mono-branca/simbolo.png'):escuro?require('../assets/brand/marca/fundo-escuro/simbolo.png'):require('../assets/brand/marca/fundo-claro/simbolo.png')} style={{width:tamanho,height:tamanho}} resizeMode="contain"/>;
 }
 function AbaDoDock({nome,ativa}:{nome:keyof TabParams;ativa:keyof TabParams}){
-  const {cores,escuro}=useMani(),toque=usePressao();
+  const {cores,escuro,escalaTexto}=useMani(),toque=usePressao();
   const selecionada=ativa===nome,central=nome==='Mani',titulo=nome==='Inicio'?'Início':nome;
   return <Animated.View style={[{flex:1},toque.estilo]}><Pressable accessibilityRole="tab" accessibilityLabel={titulo} accessibilityState={{selected:selecionada}} aria-selected={selecionada} onPressIn={toque.pressionar} onPressOut={toque.soltar} onPress={()=>{if(ref.isReady())ref.dispatch(StackActions.popTo('Principal',{screen:nome}));}} style={{minHeight:82,alignItems:'center',justifyContent:'center',gap:7}}>
     <View style={{height:60,justifyContent:'center',alignItems:'center'}}>{central?<View style={[{width:60,height:60,borderRadius:30,backgroundColor:selecionada?'#B95335':'#34283F',alignItems:'center',justifyContent:'center'},relevo(escuro,true)]}><SimboloMani escuro tamanho={40} selecionado={selecionada}/></View>:<View style={{width:48,height:40,borderRadius:14,alignItems:'center',justifyContent:'center',backgroundColor:selecionada?cores.suave:'transparent'}}><Icone nome={icones[nome][selecionada?1:0]} tamanho={24} cor={selecionada?cores.primario:cores.secundario}/></View>}</View>
-    <Text style={{fontFamily:selecionada||central?'ManiTitulo':'ManiTexto',fontSize:13,lineHeight:17,color:selecionada||central?cores.primario:cores.secundario}}>{titulo}</Text>
+    <Text style={{fontFamily:selecionada||central?'ManiTitulo':'ManiTexto',fontSize:13*escalaTexto,lineHeight:17*escalaTexto,maxWidth:'100%',textAlign:'center',color:selecionada||central?cores.primario:cores.secundario}}>{titulo}</Text>
   </Pressable></Animated.View>;
 }
 function BarraInferior({ ativa }: { ativa: keyof TabParams }) {
-  const {cores,escuro}=useMani(),insets=useSafeAreaInsets();
-  return <View style={{backgroundColor:cores.fundo,paddingHorizontal:12,paddingTop:12,paddingBottom:Math.max(insets.bottom,12)}}><View accessibilityRole="tablist" style={[{width:'100%',maxWidth:680,alignSelf:'center',flexDirection:'row',alignItems:'center',paddingHorizontal:6,paddingVertical:8,borderRadius:28,backgroundColor:cores.superficie},relevo(escuro,true)]}>{abasVisiveis.map(nome=><AbaDoDock key={nome} nome={nome} ativa={ativa}/>)}</View></View>;
+  const {cores,escuro,escalaTexto}=useMani(),insets=useSafeAreaInsets();
+  return <View style={{backgroundColor:cores.fundo,paddingHorizontal:escalaTexto>1?4:12,paddingTop:12,paddingBottom:Math.max(insets.bottom,12)}}><View accessibilityRole="tablist" style={[{width:'100%',maxWidth:680,alignSelf:'center',flexDirection:'row',alignItems:'center',paddingHorizontal:escalaTexto>1?0:6,paddingVertical:8,borderRadius:28,backgroundColor:cores.superficie},relevo(escuro,true)]}>{abasVisiveis.map(nome=><AbaDoDock key={nome} nome={nome} ativa={ativa}/>)}</View></View>;
 }
 
 export function Navigation() {
-  const { cores, escuro, mensagem, avisar } = useMani();
+  const { cores, escuro, mensagem, avisar,escalaTexto } = useMani();
   const [ativa, setAtiva] = useState<keyof TabParams>('Inicio');
   const {width}=useWindowDimensions();
   const desktop=Platform.OS==='web'&&width>=1000;
@@ -100,7 +100,7 @@ export function Navigation() {
     }} theme={{ ...base, colors: { ...base.colors, primary: cores.primario, background: cores.fundo, card: cores.superficie, text: cores.texto, border: cores.linha } }} linking={{
       prefixes: ['mani://'], config: { screens: { Principal: { screens: { Inicio: '', Locais: 'locais', Mani:'mani', Buscar: 'buscar', Salvos: 'salvos', Perfil: 'perfil' } }, Soro: 'soro', Medicamento: 'medicamento/:id', Unidade: 'unidade/:id', Fontes: 'fontes', Privacidade: 'privacidade', Expansao: 'sobre',Farmacias:'farmacias',Rede:'rede',LocalRede:'local/:uf/:id',Contatos:'contatos',Vacinas:'vacinas',Campanhas:'campanhas' } },
     }}>
-      <Stack.Navigator screenOptions={{ headerShadowVisible: false, headerTintColor: cores.primario, headerStyle: { backgroundColor: cores.fundo }, headerTitleStyle: { fontFamily: 'ManiTitulo' }, headerBackButtonDisplayMode: 'minimal', gestureEnabled: true, contentStyle: { backgroundColor: cores.fundo } }}>
+      <Stack.Navigator screenOptions={{ headerShadowVisible: false, headerTintColor: cores.primario, headerStyle: { backgroundColor: cores.fundo }, headerTitleStyle: { fontFamily: 'ManiTitulo',fontSize:18*escalaTexto }, headerBackButtonDisplayMode: 'minimal', gestureEnabled: true, contentStyle: { backgroundColor: cores.fundo } }}>
         <Stack.Screen name="Principal" component={Abas} options={{ headerShown: false }} />
         <Stack.Screen name="Soro" component={Soro} options={{ title: 'Soro e atendimento' }} />
         <Stack.Screen name="Medicamento" component={MedicamentoDetalhe} options={{ title: 'Farmácia Popular' }} />
@@ -116,13 +116,13 @@ export function Navigation() {
         <Stack.Screen name="Campanhas" component={CalendarioSaude} options={{title:'Campanhas do mês'}}/>
       </Stack.Navigator>
     </NavigationContainer>
+    {!!mensagem && <View accessibilityLiveRegion="polite" style={[estilos.mensagem, { backgroundColor: cores.suave, borderColor: cores.linha }]}><Text style={{ color: cores.texto, fontSize: 15*escalaTexto, lineHeight: 22*escalaTexto, flex: 1 }}>{mensagem}</Text><Pressable onPress={() => avisar('')} accessibilityRole="button" accessibilityLabel="Fechar mensagem" style={estilos.fechar}><Icone nome="close-outline" tamanho={24} /></Pressable></View>}
     {!desktop&&<BarraInferior ativa={ativa} />}
-    {!!mensagem && <View accessibilityLiveRegion="polite" style={[estilos.mensagem, { backgroundColor: cores.suave, borderColor: cores.linha }]}><Text style={{ color: cores.texto, fontSize: 15, lineHeight: 22, flex: 1 }}>{mensagem}</Text><Pressable onPress={() => avisar('')} accessibilityRole="button" accessibilityLabel="Fechar mensagem" style={estilos.fechar}><Icone nome="close-outline" tamanho={24} /></Pressable></View>}
     </View>
   </View>;
 }
 const estilos = StyleSheet.create({
   central: { width: 54, height: 54, borderRadius: 27, justifyContent: 'center', alignItems: 'center' },
-  mensagem: { position: 'absolute', bottom: 92, left: 16, right: 16, maxWidth: 640, alignSelf: 'center', padding: 16, borderRadius: 14, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  mensagem: { width:'95%', maxWidth: 640, alignSelf: 'center', marginVertical:8, padding: 16, borderRadius: 14, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 10 },
   fechar: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
 });

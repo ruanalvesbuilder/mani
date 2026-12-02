@@ -2,6 +2,79 @@ import { expect, test } from '@playwright/test';
 import redeMetadata from '../../data/rede-metadata.json';
 import { readFileSync } from 'node:fs';
 
+test('preferências ampliam leitura, mudam contraste e persistem juntas',async({page})=>{
+ await page.emulateMedia({colorScheme:'light'});
+ await page.goto('/perfil');
+ const grande=page.getByRole('switch',{name:'Letra grande',exact:true}),contraste=page.getByRole('switch',{name:'Mais contraste',exact:true});
+ await expect(grande).toBeEnabled();
+ const alvo=await grande.boundingBox();expect(alvo!.height).toBeGreaterThanOrEqual(44);expect(alvo!.width).toBeGreaterThanOrEqual(44);
+ await grande.click();await contraste.click();
+ const texto=page.getByText('Você não precisa de conta para buscar informação pública de saúde.',{exact:true});
+ await expect(texto).toHaveCSS('font-size','21.25px');
+ await expect(contraste).toBeChecked();
+ await expect(texto).toHaveCSS('color','rgb(52, 40, 63)');
+ await expect(page.getByRole('heading',{level:1,name:/Seu espaço na Mani/})).toHaveCSS('color','rgb(36, 27, 45)');
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('mani.leitura')??'{}'))).toEqual({letraGrande:true,altoContraste:true});
+ await page.reload();await expect(grande).toBeChecked();await expect(contraste).toBeChecked();
+ await expect(texto).toHaveCSS('font-size','21.25px');
+ await grande.click();await contraste.click();
+ await expect(texto).toHaveCSS('font-size','17px');
+});
+
+test('falha ao guardar leitura mantém ajuste apenas na sessão',async({page})=>{
+ await page.addInitScript(()=>{
+   const gravar=Storage.prototype.setItem;
+   Storage.prototype.setItem=function(chave,valor){if(chave==='mani.leitura')throw new DOMException('Sem espaço','QuotaExceededError');gravar.call(this,chave,valor);};
+ });
+ await page.goto('/perfil');
+ const grande=page.getByRole('switch',{name:'Letra grande',exact:true});
+ await expect(grande).toBeEnabled();await grande.click();
+ await expect(grande).toBeChecked();
+ await expect(page.getByText('O ajuste está ativo nesta sessão, mas não conseguimos guardá-lo neste dispositivo.',{exact:true})).toBeVisible();
+ const fechar=await page.getByRole('button',{name:'Fechar mensagem',exact:true}).boundingBox();
+ const menu=await page.getByRole('tab',{name:'Início',exact:true}).boundingBox();
+ if(menu!.y>fechar!.y)expect(fechar!.y+fechar!.height).toBeLessThanOrEqual(menu!.y);
+ await page.reload();await expect(grande).not.toBeChecked();
+});
+
+test('texto ampliado mantém busca e ficha sem corte horizontal em 320 px',async({page},info)=>{
+ await page.addInitScript(()=>localStorage.setItem('mani.leitura',JSON.stringify({letraGrande:true,altoContraste:true})));
+ await page.emulateMedia({colorScheme:'dark'});
+ await page.setViewportSize({width:320,height:740});
+ await page.goto('/buscar');
+ const campo=page.getByRole('textbox',{name:'Nome ou princípio ativo'});
+ await expect(campo).toHaveCSS('font-size','21.25px');await campo.fill('hidroclorotiazida');
+ await page.getByRole('button').filter({hasText:'hidroclorotiazida'}).first().click();
+ const titulo=page.getByRole('heading',{level:1,name:/hidroclorotiazida/});
+ await expect(titulo).toBeVisible();
+ expect(await titulo.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+ const checklist=page.getByRole('checkbox',{name:/Documento oficial com foto e CPF/});
+ await checklist.click();await expect(checklist).toBeChecked();
+ const abas=page.getByRole('tab');await expect(abas).toHaveCount(5);
+ for(const aba of await abas.all()){
+   const caixa=await aba.boundingBox();expect(caixa!.x).toBeGreaterThanOrEqual(0);expect(caixa!.x+caixa!.width).toBeLessThanOrEqual(321);
+   const rotulo=await aba.getByText(await aba.getAttribute('aria-label')??'',{exact:true}).boundingBox();
+   expect(rotulo!.x).toBeGreaterThanOrEqual(caixa!.x-1);expect(rotulo!.x+rotulo!.width).toBeLessThanOrEqual(caixa!.x+caixa!.width+1);
+ }
+ await page.screenshot({path:`artifacts/leitura-grande-${info.project.name}.png`,fullPage:true});
+ await page.getByRole('tab',{name:'Mani',exact:true}).click();
+ const mensagem=page.getByRole('textbox',{name:'Mensagem para a Mani'});
+ await expect(mensagem).toHaveCSS('font-size','21.25px');await mensagem.fill('Preciso de um remédio');
+ await page.getByRole('button',{name:'Enviar mensagem',exact:true}).click();
+ await expect(mensagem).toHaveValue('');
+});
+
+test('menu lateral permite alcançar Perfil em janela baixa com letra grande',async({page})=>{
+ await page.addInitScript(()=>localStorage.setItem('mani.leitura',JSON.stringify({letraGrande:true,altoContraste:true})));
+ await page.setViewportSize({width:1200,height:600});await page.goto('/');
+ await page.getByRole('tab',{name:'Perfil',exact:true}).click();
+ await expect(page.getByRole('tab',{name:'Perfil',exact:true})).toHaveAttribute('aria-selected','true');
+ await expect(page.getByRole('heading',{level:1,name:/Seu espaço na Mani/})).toBeVisible();
+ await expect(page.getByRole('switch',{name:'Letra grande',exact:true})).toBeChecked();
+ await page.setViewportSize({width:1440,height:900});
+ await page.screenshot({path:`artifacts/preferencias-leitura-${test.info().project.name}.png`,fullPage:true});
+});
+
 test('medicamento acompanha escolha da farmácia, recarga e preparo explícito',async({page},info)=>{
   await page.addInitScript(()=>{
     Object.defineProperty(navigator,'share',{value:undefined,configurable:true});

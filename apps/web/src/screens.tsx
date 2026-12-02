@@ -15,6 +15,7 @@ import { TransparenciaBase } from './TransparenciaBase';
 import { ChecklistRetirada } from './ChecklistRetirada';
 import { OuvirFicha } from './OuvirFicha';
 import { leituraMedicamento,leituraSoro } from './leitura-domain';
+import { AjustesLeitura } from './AjustesLeitura';
 import { Mascote } from './Mascote';
 import { useLocalizacaoAutomatica } from './LocalizacaoContext';
 
@@ -154,6 +155,7 @@ export function Perfil() {
   const geo = useLocalizacaoAutomatica();
   const proximas = geo.posicao ? filtrarUnidades(unidades, '', '', geo.posicao).filter(u => u.distancia !== null && u.distancia <= 50) : [];
   return <Pagina><View style={s.grupo}><Texto tipo="title">Seu espaço{ '\n' }na Mani.</Texto><Texto cor={cores.secundario}>Você não precisa de conta para buscar informação pública de saúde.</Texto></View>
+    <AjustesLeitura/>
     <View><Linha titulo="Emergência e contatos" detalhe="192 · SAMU, 190 · Polícia e outros números" icone="call-outline" onPress={()=>nav.navigate('Contatos')}/><Linha titulo="Salvos" detalhe="Suas referências neste dispositivo" icone="bookmark-outline" onPress={()=>nav.navigate('Principal',{screen:'Salvos'})}/><Linha titulo="Região e cobertura" detalhe="27 UFs · soro em piloto MT" icone="location-outline" onPress={() => nav.navigate('Principal', { screen: 'Locais' })} /><Linha titulo="Fontes e atualização" detalhe={`Base instalada ${VERSAO_BASE}`} icone="document-text-outline" onPress={() => nav.navigate('Fontes')} /><Linha titulo="Privacidade" detalhe="O que fica no seu dispositivo" icone="lock-closed-outline" onPress={() => nav.navigate('Privacidade')} /><Linha titulo="Fale com a Mani" detalhe="Guia de acesso aos serviços" icone="chatbubble-ellipses-outline" onPress={()=>nav.navigate('Principal',{screen:'Mani'})}/><Linha titulo="Vacinação e campanhas" detalhe="Atualizações dentro da Mani" icone="medkit-outline" onPress={()=>nav.navigate('Vacinas')}/><Linha titulo="Sobre e próximos módulos" detalhe="Conheça o caminho da Mani" icone="information-circle-outline" onPress={() => nav.navigate('Expansao')} /></View>
     <Linha titulo="Campanhas do mês" detalhe="Calendário de conscientização ao longo do ano" icone="calendar-outline" onPress={()=>nav.navigate('Campanhas')}/><Texto tipo="small" cor={cores.secundario}>Aparência acompanha o dispositivo: {escuro ? 'escura' : 'clara'}. Identidade Mani Colheita.</Texto>
   </Pagina>;

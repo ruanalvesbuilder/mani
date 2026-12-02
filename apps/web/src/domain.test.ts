@@ -2,6 +2,25 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { medicamentos, unidades } from './catalog';
 import { buscarMedicamentos, distanciaKm, filtrarUnidades, normalizar, rotaEndereco, telefoneUri } from './domain';
+import { coresLeitura,preferenciasLeitura } from './leitura-preferencias';
+
+test('preferências de leitura aceitam somente booleanos e descartam campos extras',()=>{
+ assert.deepEqual(preferenciasLeitura({letraGrande:true,altoContraste:true,consulta:'privada'}),{letraGrande:true,altoContraste:true});
+ for(const valor of [null,undefined,[],true,'true',{letraGrande:'true',altoContraste:1}])assert.deepEqual(preferenciasLeitura(valor),{letraGrande:false,altoContraste:false});
+});
+
+test('paletas de leitura preservam contraste dos pares textuais essenciais',()=>{
+ const luminancia=(hex:string)=>{
+   const rgb=hex.slice(1).match(/../g)!.map(c=>parseInt(c,16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4);
+   return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+ };
+ const contraste=(a:string,b:string)=>{const x=luminancia(a),y=luminancia(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+ for(const escuro of [false,true])for(const alto of [false,true]){
+   const c=coresLeitura(escuro,alto);
+   for(const [frente,fundo] of [[c.texto,c.fundo],[c.texto,c.superficie],[c.secundario,c.fundo],[c.secundario,c.superficie],[c.secundario,c.suave],[c.branco,c.primario],[c.superficie,c.perigo],[c.perigo,c.perigoFundo]])assert.ok(contraste(frente,fundo)>=4.5,`${escuro}/${alto}: ${frente} em ${fundo}`);
+   if(alto)assert.ok(contraste(c.linha,c.fundo)>=3);
+ }
+});
 
 test('busca tolera acentos, caixa e erro de digitação sem inventar cobertura', () => {
   const resultados = buscarMedicamentos(medicamentos, 'metiformina');

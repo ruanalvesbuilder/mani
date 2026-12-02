@@ -9,9 +9,9 @@ export function Icone({ nome, tamanho = 24, cor }: { nome: IconeNome; tamanho?: 
   const { cores } = useMani(); return <Ionicons name={nome} size={tamanho} color={cor ?? cores.primario} accessible={false} />;
 }
 export function Texto({ children, tipo = 'body', cor }: React.PropsWithChildren<{ tipo?: 'title' | 'heading' | 'body' | 'small' | 'label'; cor?: string }>) {
-  const { cores } = useMani();
+  const { cores,escalaTexto } = useMani();
   const nivel = tipo === 'title' ? 1 : tipo === 'heading' ? 2 : undefined;
-  return <Text accessibilityRole={nivel ? 'header' : undefined} aria-level={nivel} style={[s[tipo], { fontFamily: ['title', 'heading', 'label'].includes(tipo) ? 'ManiTitulo' : 'ManiTexto', color: cor ?? cores.texto }]}>{children}</Text>;
+  return <Text accessibilityRole={nivel ? 'header' : undefined} aria-level={nivel} style={[s[tipo], { fontSize:s[tipo].fontSize*escalaTexto,lineHeight:s[tipo].lineHeight*escalaTexto,fontFamily: ['title', 'heading', 'label'].includes(tipo) ? 'ManiTitulo' : 'ManiTexto', color: cor ?? cores.texto }]}>{children}</Text>;
 }
 export function Botao({ titulo, onPress, icone, tonal = false, perigo = false, disabled = false, expandido }: { titulo: string; onPress: () => void; icone?: IconeNome; tonal?: boolean; perigo?: boolean; disabled?: boolean; expandido?:boolean }) {
   const { cores,escuro } = useMani(); const fundo = perigo ? cores.perigo : tonal ? cores.suave : cores.primario;
@@ -21,7 +21,7 @@ export function Botao({ titulo, onPress, icone, tonal = false, perigo = false, d
   </Pressable>;
 }
 export function Campo({ valor, mudar, placeholder, label }: { valor: string; mudar: (v: string) => void; placeholder: string; label: string }) {
-  const { cores } = useMani(); return <View style={{ gap: 8 }}><Texto tipo="label">{label}</Texto><View style={[s.campo, { borderColor: cores.linha, backgroundColor: cores.superficie }]}><Icone nome="search-outline" tamanho={21} /><TextInput accessibilityLabel={label} placeholder={placeholder} placeholderTextColor={cores.secundario} value={valor} onChangeText={mudar} style={[s.input, { color: cores.texto,fontFamily:'ManiTexto' }]} autoCorrect={false} maxLength={100} /></View></View>;
+  const { cores,escalaTexto } = useMani(); return <View style={{ gap: 8 }}><Texto tipo="label">{label}</Texto><View style={[s.campo, { borderColor: cores.linha, backgroundColor: cores.superficie }]}><Icone nome="search-outline" tamanho={21} /><TextInput accessibilityLabel={label} placeholder={placeholder} placeholderTextColor={cores.secundario} value={valor} onChangeText={mudar} style={[s.input, { color: cores.texto,fontFamily:'ManiTexto',fontSize:17*escalaTexto,minWidth:0 }]} autoCorrect={false} maxLength={100} /></View></View>;
 }
 export function AtalhoServico({titulo,detalhe,icone,onPress}:{titulo:string;detalhe:string;icone:IconeNome;onPress:()=>void}) {
   const {cores,escuro}=useMani(),toque=usePressao();

@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { AccessibilityInfo, Image, Platform, Text, View } from 'react-native';
+import { useMani } from './context';
 
-export function Marca({ escuro }: { escuro: boolean }) {
-  return <Image accessibilityLabel="Mani" source={escuro ? require('../assets/brand/marca/fundo-escuro/mani.png') : require('../assets/brand/marca/fundo-claro/mani.png')} style={{ width: 184, height: 66 }} resizeMode="contain" />;
+export function Marca({ escuro,escala=1 }: { escuro: boolean;escala?:number }) {
+  return <Image accessibilityLabel="Mani" source={escuro ? require('../assets/brand/marca/fundo-escuro/mani.png') : require('../assets/brand/marca/fundo-claro/mani.png')} style={{ width: 184*escala, height: 66*escala }} resizeMode="contain" />;
 }
 export function AssinaturaMarca({escuro}:{escuro:boolean}) {
-  return <View style={{width:184,alignItems:'flex-start'}}><Marca escuro={escuro}/><Text style={{marginLeft:65,marginTop:-9,fontFamily:'ManiTexto',fontSize:10,lineHeight:15,color:escuro?'#D6C8DD':'#665970'}}>Cuidado que cria raízes.</Text></View>;
+  const {escalaTexto,leitura,cores}=useMani();
+  return <View style={{width:184*escalaTexto,alignItems:'flex-start'}}><Marca escuro={escuro} escala={escalaTexto}/><Text style={{marginLeft:65*escalaTexto,marginTop:-9*escalaTexto,fontFamily:'ManiTexto',fontSize:10*escalaTexto,lineHeight:15*escalaTexto,color:escuro&&!leitura.altoContraste?'#D6C8DD':cores.secundario}}>Cuidado que cria raízes.</Text></View>;
 }
 
 export function CarregandoMarca({ escuro = false }: { escuro?: boolean }) {

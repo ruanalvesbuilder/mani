@@ -19,8 +19,8 @@ import { medicamentoDoPercurso } from './percurso-domain';
 import { ChecklistRetirada } from './ChecklistRetirada';
 
 export function SeletorUF({uf,mudar}:{uf:string;mudar:(v:string)=>void}) {
-  const {cores}=useMani();
-  return <View style={{gap:6,minWidth:130}}><Texto tipo="label">Estado</Texto><View style={{borderWidth:1,borderColor:cores.linha,borderRadius:14,overflow:'hidden',backgroundColor:cores.superficie}}><Picker accessibilityLabel="Estado" selectedValue={uf} onValueChange={v=>mudar(String(v))} style={{color:cores.texto,minHeight:52,fontFamily:'ManiTexto'}}>{estadosRede.map(e=><Picker.Item key={e} label={e} value={e}/>)}</Picker></View></View>;
+  const {cores,escalaTexto}=useMani();
+  return <View style={{gap:6,minWidth:130}}><Texto tipo="label">Estado</Texto><View style={{borderWidth:1,borderColor:cores.linha,borderRadius:14,overflow:'hidden',backgroundColor:cores.superficie}}><Picker accessibilityLabel="Estado" selectedValue={uf} onValueChange={v=>mudar(String(v))} style={{color:cores.texto,minHeight:52*escalaTexto,fontSize:17*escalaTexto,fontFamily:'ManiTexto'}}>{estadosRede.map(e=><Picker.Item key={e} label={e} value={e}/>)}</Picker></View></View>;
 }
 
 export function EscolherTipo({valor,mudar,farmacias=false}:{valor:string;mudar:(v:string)=>void;farmacias?:boolean}) {

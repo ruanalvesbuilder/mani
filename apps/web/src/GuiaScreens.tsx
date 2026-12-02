@@ -19,7 +19,7 @@ function SugestaoMani({titulo,icone,onPress}:{titulo:string;icone:React.Componen
 }
 
 export function GuiaMani() {
-  const {cores,escuro,abrir}=useMani(),nav=useNavigation<NativeStackNavigationProp<RootParams>>(),{width}=useWindowDimensions(),enviarToque=usePressao();
+  const {cores,escuro,abrir,escalaTexto}=useMani(),nav=useNavigation<NativeStackNavigationProp<RootParams>>(),{width}=useWindowDimensions(),enviarToque=usePressao();
   const [texto,setTexto]=useState(''),[mensagens,setMensagens]=useState<Array<{usuario:string;resposta:RespostaGuia}>>([]);
   const scroll=useRef<React.ComponentRef<typeof ScrollView>>(null);
   const agir=(a:AcaoGuia)=>{
@@ -32,7 +32,7 @@ export function GuiaMani() {
   };
   const enviar=(valor=texto)=>{if(!valor.trim())return;setMensagens(m=>[...m,{usuario:valor.trim(),resposta:responderGuia(valor)}].slice(-20));setTexto('');};
   return <KeyboardAvoidingView style={{flex:1,backgroundColor:cores.fundo}} behavior={Platform.OS==='ios'?'padding':undefined}>
-    <View style={{backgroundColor:cores.superficie,paddingHorizontal:20,paddingVertical:12}}><View style={{width:'100%',maxWidth:880,alignSelf:'center',flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:12}}><View style={{gap:2}}><Texto tipo="label">Fale com a Mani</Texto><Texto tipo="small" cor={cores.secundario}>Um caminho até o cuidado.</Texto></View><Botao titulo="192" tonal icone="call-outline" onPress={()=>abrir('tel:192')}/></View></View>
+    <View style={{backgroundColor:cores.superficie,paddingHorizontal:20,paddingVertical:12}}><View style={{width:'100%',maxWidth:880,alignSelf:'center',flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:12}}><View style={{gap:2,flex:1,minWidth:0}}><Texto tipo="label">Fale com a Mani</Texto><Texto tipo="small" cor={cores.secundario}>Um caminho até o cuidado.</Texto></View><Botao titulo="192" tonal icone="call-outline" onPress={()=>abrir('tel:192')}/></View></View>
     <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={{padding:width>=1000?32:20,gap:28,flexGrow:1}}>
       <View style={{width:'100%',maxWidth:880,alignSelf:'center',gap:28,flex:1}}>
         {!mensagens.length&&<>
@@ -53,7 +53,7 @@ export function GuiaMani() {
         {!!mensagens.length&&<Botao titulo="Limpar conversa" tonal onPress={()=>setMensagens([])}/>}
       </View>
     </ScrollView>
-    <View style={{paddingHorizontal:20,paddingTop:12,paddingBottom:14,backgroundColor:cores.fundo,gap:9}}><View style={[{flexDirection:'row',gap:10,width:'100%',maxWidth:880,alignSelf:'center',alignItems:'flex-end',backgroundColor:cores.superficie,borderRadius:24,padding:8},relevo(escuro,true)]}><TextInput value={texto} onChangeText={setTexto} accessibilityLabel="Mensagem para a Mani" placeholder="Conte com a Mani…" placeholderTextColor={cores.secundario} maxLength={600} multiline style={{flex:1,minHeight:48,maxHeight:120,padding:12,color:cores.texto,fontSize:17,fontFamily:'ManiTexto'}}/><Animated.View style={enviarToque.estilo}><Pressable accessibilityRole="button" accessibilityLabel="Enviar mensagem" onPress={()=>enviar()} onPressIn={enviarToque.pressionar} onPressOut={enviarToque.soltar} disabled={!texto.trim()} style={[{width:48,height:48,borderRadius:24,backgroundColor:cores.primario,alignItems:'center',justifyContent:'center',opacity:texto.trim()?1:.4},texto.trim()?relevo(escuro):{}]}><Icone nome="arrow-up" cor={cores.branco}/></Pressable></Animated.View></View><View style={{width:'100%',maxWidth:880,alignSelf:'center'}}><Texto tipo="small" cor={cores.secundario}>Não envie CPF, receitas ou dados pessoais.</Texto></View></View>
+    <View style={{paddingHorizontal:20,paddingTop:12,paddingBottom:14,backgroundColor:cores.fundo,gap:9}}><View style={[{flexDirection:'row',gap:10,width:'100%',maxWidth:880,alignSelf:'center',alignItems:'flex-end',backgroundColor:cores.superficie,borderRadius:24,padding:8},relevo(escuro,true)]}><TextInput value={texto} onChangeText={setTexto} accessibilityLabel="Mensagem para a Mani" placeholder="Conte com a Mani…" placeholderTextColor={cores.secundario} maxLength={600} multiline style={{flex:1,minHeight:48*escalaTexto,maxHeight:120*escalaTexto,padding:12,color:cores.texto,fontSize:17*escalaTexto,lineHeight:26*escalaTexto,fontFamily:'ManiTexto'}}/><Animated.View style={enviarToque.estilo}><Pressable accessibilityRole="button" accessibilityLabel="Enviar mensagem" onPress={()=>enviar()} onPressIn={enviarToque.pressionar} onPressOut={enviarToque.soltar} disabled={!texto.trim()} style={[{width:48,height:48,borderRadius:24,backgroundColor:cores.primario,alignItems:'center',justifyContent:'center',opacity:texto.trim()?1:.4},texto.trim()?relevo(escuro):{}]}><Icone nome="arrow-up" cor={cores.branco}/></Pressable></Animated.View></View><View style={{width:'100%',maxWidth:880,alignSelf:'center'}}><Texto tipo="small" cor={cores.secundario}>Não envie CPF, receitas ou dados pessoais.</Texto></View></View>
   </KeyboardAvoidingView>;
 }
 
