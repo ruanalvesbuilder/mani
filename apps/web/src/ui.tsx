@@ -9,7 +9,9 @@ export function Icone({ nome, tamanho = 24, cor }: { nome: IconeNome; tamanho?: 
   const { cores } = useMani(); return <Ionicons name={nome} size={tamanho} color={cor ?? cores.primario} accessible={false} />;
 }
 export function Texto({ children, tipo = 'body', cor }: React.PropsWithChildren<{ tipo?: 'title' | 'heading' | 'body' | 'small' | 'label'; cor?: string }>) {
-  const { cores } = useMani(); return <Text style={[s[tipo], { fontFamily: ['title', 'heading', 'label'].includes(tipo) ? 'ManiTitulo' : 'ManiTexto', color: cor ?? cores.texto }]}>{children}</Text>;
+  const { cores } = useMani();
+  const nivel = tipo === 'title' ? 1 : tipo === 'heading' ? 2 : undefined;
+  return <Text accessibilityRole={nivel ? 'header' : undefined} aria-level={nivel} style={[s[tipo], { fontFamily: ['title', 'heading', 'label'].includes(tipo) ? 'ManiTitulo' : 'ManiTexto', color: cor ?? cores.texto }]}>{children}</Text>;
 }
 export function Botao({ titulo, onPress, icone, tonal = false, perigo = false, disabled = false, expandido }: { titulo: string; onPress: () => void; icone?: IconeNome; tonal?: boolean; perigo?: boolean; disabled?: boolean; expandido?:boolean }) {
   const { cores,escuro } = useMani(); const fundo = perigo ? cores.perigo : tonal ? cores.suave : cores.primario;

@@ -3,8 +3,20 @@ import { test } from 'node:test';
 import { cidadeSugerida, filtrarRede, mapaUrl, validarPacoteRede, LocalRede } from './rede-domain';
 import { detectarCidade, responderGuia } from './guia-domain';
 import { resumoAlteracoes } from './transparencia-domain';
+import { textoFichaPublica } from './ficha-publica';
 
 const base:LocalRede={id:'farmacia-1',nome:'Farmácia Central',uf:'MT',municipio:'Cuiabá',bairro:'Centro',endereco:'Rua Um, 10',tipo:'farmacia',latitude:null,longitude:null,telefone:null};
+
+test('ficha compartilhada preserva procedência e não inclui dados extras da sessão',()=>{
+ const texto=textoFichaPublica({...base,consulta:'receita particular',posicaoUsuario:'segredo'} as LocalRede,'2026-12-02');
+ assert.match(texto,/Farmácia Central/);assert.match(texto,/02\/12\/2026/);
+ assert.match(texto,/Fonte: https:/);assert.match(texto,/Confirme estoque/);
+ assert.match(texto,/sem coordenadas verificadas/);assert.match(texto,/Telefone não informado/);
+ assert.ok(!texto.includes('segredo'));assert.ok(!texto.includes('receita particular'));
+ const ponto=textoFichaPublica({...base,latitude:-15.6,longitude:-56.1,telefone:'1234'},'2026-12-02');
+ assert.match(ponto,/destination=-15.6%2C-56.1/);assert.match(ponto,/Ponto cadastral/);
+ assert.match(ponto,/Telefone: 1234/);
+});
 test('transparência distingue comparação ausente de cadastros inalterados',()=>{
  assert.match(resumoAlteracoes()[0],/não disponível/);
  const zero={incluidos:0,removidos:0,alterados:0};

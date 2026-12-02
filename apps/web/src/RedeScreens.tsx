@@ -11,6 +11,7 @@ import { cidadeSugerida, enderecoCompleto, estadosRede, filtrarRede, fonteLocal,
 import { dataBrasileira, formatarDistancia, telefoneUri } from './domain';
 import { Botao, Campo, Carregando, Icone, Linha, Pagina, Texto, Vazio, s } from './ui';
 import { MapaLocal } from './MapaLocal';
+import { CompartilharFicha } from './CompartilharFicha';
 
 export function SeletorUF({uf,mudar}:{uf:string;mudar:(v:string)=>void}) {
   const {cores}=useMani();
@@ -74,6 +75,7 @@ export function FichaRede() {
     {item.cnpj&&<Texto tipo="small" cor={cores.secundario}>CNPJ: {item.cnpj}</Texto>}
     <Texto tipo="small" cor={cores.secundario}>Fonte: {item.tipo==='farmacia'?'Ministério da Saúde — PFPB':'Cadastro Nacional de Estabelecimentos de Saúde'} · consultada em {dataBrasileira(dados?.consultado_em??redeMetadata.consultado_em)}</Texto>
     <Botao titulo="Ver documento de origem" tonal icone="document-text-outline" onPress={()=>abrir(fonteLocal(item))}/>
+    <CompartilharFicha local={item} consultadoEm={dados?.consultado_em??redeMetadata.consultado_em}/>
   </Pagina>;
 }
 

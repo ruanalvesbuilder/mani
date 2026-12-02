@@ -1,5 +1,58 @@
 import { expect, test } from '@playwright/test';
 import redeMetadata from '../../data/rede-metadata.json';
+import { readFileSync } from 'node:fs';
+
+test('compartilhar ficha permite copiar quando integração não está disponível',async({page})=>{
+  await page.addInitScript(()=>{
+    Object.defineProperty(navigator,'share',{value:undefined,configurable:true});
+    Object.defineProperty(navigator,'clipboard',{value:undefined,configurable:true});
+  });
+  const farmacia=JSON.parse(readFileSync('data/rede/MT.mani','utf-8')).farmacias[0];
+  await page.goto(`/local/MT/${farmacia.id}`);
+  await page.getByRole('button',{name:'Compartilhar ficha',exact:true}).click();
+  const texto=page.getByRole('textbox',{name:'Texto público da ficha para copiar'});
+  await expect(texto).toBeVisible();
+  await expect(texto).toHaveValue(new RegExp(farmacia.nome.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
+  await expect(texto).toHaveValue(/Fonte: https:/);
+  await expect(texto).toHaveValue(/Cadastro não confirma atendimento/);
+  await expect(texto).toHaveValue(/Em emergência, ligue 192/);
+});
+
+test('compartilhamento web prepara a ficha sem enviar automaticamente',async({page})=>{
+  await page.addInitScript(()=>{
+    Object.defineProperty(navigator,'share',{value:async(dados:ShareData)=>{
+      document.documentElement.dataset.fichaCompartilhada=dados.text;
+    },configurable:true});
+  });
+  const farmacia=JSON.parse(readFileSync('data/rede/MT.mani','utf-8')).farmacias[0];
+  await page.goto(`/local/MT/${farmacia.id}`);
+  await page.getByRole('button',{name:'Compartilhar ficha',exact:true}).click();
+  const texto=await page.locator('html').getAttribute('data-ficha-compartilhada');
+  expect(texto).toContain(farmacia.nome);
+  expect(texto).toContain('Base consultada em');
+  expect(texto).toContain('Confirme estoque');
+  await expect(page.getByRole('textbox',{name:'Texto público da ficha para copiar'})).toHaveCount(0);
+});
+
+test('títulos estruturam a leitura e busca funciona somente por teclado', async ({page}) => {
+  await page.goto('/buscar');
+  await expect(page.getByRole('heading',{level:1,name:/Encontre seu medicamento/})).toBeVisible();
+  const campo=page.getByRole('textbox',{name:'Nome ou princípio ativo'});
+  // Tab parte do documento: não usar focus() para contornar a ordem real.
+  let encontrou=false;
+  for(let i=0;i<35;i++){
+    await page.keyboard.press('Tab');
+    if(await campo.evaluate(el=>el===document.activeElement)){encontrou=true;break;}
+  }
+  expect(encontrou).toBe(true);
+  await page.keyboard.type('losartana');
+  await expect(page.getByRole('heading',{level:2,name:'1 item encontrado',exact:true})).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button',{name:/losartana potássica 50mg/})).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading',{level:1,name:'losartana potássica 50mg',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{level:2,name:'O que levar',exact:true})).toBeVisible();
+});
 
 test('início, cinco abas, busca com erro e documento de retirada', async ({ page }, info) => {
   const erros: string[] = [];
