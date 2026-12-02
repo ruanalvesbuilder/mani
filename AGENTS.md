@@ -44,6 +44,7 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
   - [x] Identidade Colheita, Rubik, ícone e mascote; animação web com fallback
   - [ ] Pacote regional e sincronização pela Mula
 - [ ] Ciclo 3 — lançamento
+  - [x] Galeria real mobile/desktop, sprint de apresentação e perfil de prontidão VPS/Android/iOS documentados em 02/12/2026
   - [x] Roadmap de expansão e checklist de publicação
   - [x] Workflow de atualização preparado para 06:00 Cuiabá
   - [x] Workflow em main e primeira execução diária bem-sucedida; atualiza somente o GitHub

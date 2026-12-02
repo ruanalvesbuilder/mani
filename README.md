@@ -6,6 +6,16 @@ Aplicativo gratuito e independente de utilidade pública: encontrar serviços de
 
 ## Produto
 
+## Telas reais e sprint atual
+
+Capturas da versão web exportada em 02/12/2026, com navegação adaptada a celular e computador. Veja a [galeria e validação da sprint](docs/SPRINT-2026-12-02.md) e o [perfil de prontidão para VPS, Android e iOS](docs/PRONTIDAO.md).
+
+<p><img src="docs/imagens/celular-inicio.png" alt="Mani: início no celular com assinatura abaixo do nome" width="280"> <img src="docs/imagens/celular-medicamento.png" alt="Mani: ficha de medicamento no celular" width="280"></p>
+
+![Mani no computador com menu lateral](docs/imagens/desktop-inicio.png)
+
+## Plataforma
+
 Uma base **Expo (React Native) + TypeScript** para navegador, Android e iOS. Backend na **Mula sem Cabeça** (projeto 06); datasets preparados e validados em Python. O Android já tem bundle exportável, mas ainda não tem APK/AAB assinado nem homologação em aparelho físico.
 
 No celular, cinco abas: **Início · Locais · Mani · Buscar · Perfil**; Salvos fica em Perfil. Na web a partir de 1000px, um menu lateral substitui o rodapé. A Mani central abre um guia local de serviços, em tela própria, sem chat flutuante. A consulta não exige cadastro. Identidade Mani Colheita aprovada: logo, mascote, Rubik e paleta ameixa/terracota/folha/papel. A assinatura proposta, já aplicada na interface para avaliação, é **“Cuidado que cria raízes.”**

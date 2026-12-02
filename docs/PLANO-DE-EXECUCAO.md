@@ -138,6 +138,8 @@ Podem esperar: voz de busca, QR/cartazes, API hospedada se o catálogo estático
 
 ## Próxima rodada concreta
 
+Publicação web em VPS e distribuição Android/iOS têm etapas próprias no [perfil de prontidão](PRONTIDAO.md). Exportação web ou bundle JavaScript não equivalem a instalador assinado ou aprovação nas lojas. A [sprint de apresentação](SPRINT-2026-12-02.md) registra telas reais para o GitHub.
+
 Começar pela revisão de acessibilidade e protótipo verificável de **Antes de sair/compartilhar** (10, 9, 8, 6), preservando capacidades existentes, enquanto se concluem transparência e gestão regional (26, 23). Usar fichas públicas e regras já verificadas, sem introduzir conteúdo clínico novo. Preparar a tarefa por teclado/leitor de tela, ampliar texto, conferir checklist e compartilhar entre dois aparelhos.
 
 Essa antecipação de produto é autorizada e não altera a ordem de fechamento: primeiro registrar o teste prático da Base (entregas 1–2), depois homologar Produto (3–6) e por fim Lançamento (7–8). Recursos opcionais podem ser retirados do recorte de lançamento com pendência registrada; recursos inseguros não entram silenciosamente. Atualizar Estado de AGENTS ao concluir cada passo e levar entregas validadas à main em commits pequenos e descritivos em português.
