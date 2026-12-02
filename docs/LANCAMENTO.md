@@ -36,7 +36,7 @@ Os ciclos permanecem abertos até a homologação prática. Esta lista não ates
 - [ ] Montar `/soro` e `/remedio` na Mula e testar sincronização remota.
 - [ ] Domínio, HTTPS, cabeçalhos e reescrita de rotas na hospedagem escolhida.
 - [x] Workflow preparado para atualização diária 06:00 Cuiabá (10:00 UTC), com validação antes de registrar dados.
-- [ ] Confirmar workflow na branch padrão/main, primeira execução e permissões; somente então declarar atualização diária ativa.
+- [x] Workflow na main, com [primeira execução bem-sucedida](https://github.com/ruanalvesbuilder/mani/actions/runs/46801280073); atualiza o GitHub.
 - [ ] Confirmar deploy após atualização de dados, responsável, alerta de falhas e rollback.
 - [ ] Verificar que clientes antigos/offline exibem a data efetiva da base e limites de atualização.
 - [ ] Revisar privacidade e registros técnicos do provedor.
@@ -71,6 +71,8 @@ A hospedagem precisa servir `index.html` nas rotas do aplicativo e preservar arq
 
 ## Situação desta entrega
 
-Hospedagem e publicação estão em trabalho; configuração de workflow não comprova operação em produção. A matriz final de E2E e o deploy precisam ser concluídos e registrados pelo responsável da entrega. Este checklist não declara testes pendentes como aprovados.
+Atualizador GitHub diário ativo, distinto da publicação do Site estático, que é um snapshot e ainda está pendente. A prévia foi configurada como privada do proprietário; isso não é lançamento público. Evidência atual: tipagem, 8 TS, 14 Python e 22 E2E aprovados, revisão visual independente ship após três correções, web e bundle Android exportados. CI push/PR main adicionada, ainda em verificação. Aparelho físico, revisão clínica, acessibilidade e assinatura Android continuam pendentes.
 
 Antes de abrir o repositório, revisar dados, histórico e atribuições conforme [ECOSSISTEMA-MIT.md](ECOSSISTEMA-MIT.md). Nenhum projeto pesquisado ali foi automaticamente incorporado.
+
+Antes da distribuição pública, revisar condições das fontes e três lacunas integrais de aviso npm (jimp-compact, structured-headers, tr46), apesar do inventário de 479 dependências e 38 avisos com fontes/hashes já registrados. Ver [CANDIDATA.md](CANDIDATA.md), `THIRD_PARTY_NOTICES.txt`, `DEPENDENCIAS.json` e `../licenses/origens.json`. Os 20 projetos MIT pesquisados continuam candidatos, sem código transplantado nesta entrega.

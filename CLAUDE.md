@@ -13,11 +13,11 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
 - **Escopo ampliado explicitamente pelo mantenedor em 01/12/2026:** rede nacional 27 UFs, farmácias, guia local, vacinação/campanhas, contatos e navegação responsiva. Ideias além desta autorização vão ao roadmap; não inventar integração ou estoque.
 - Segurança e LGPD desde o início: nenhuma chave no app/front nem no repositório (só `.env`, ignorado pelo Git); dados pessoais anonimizados.
 - App em **Expo (React Native) + TypeScript**; testes automatizados nas regras principais.
-- Commits pequenos e descritivos, em português; atualizar o GitHub ao concluir mudanças autorizadas e explicar trabalho, validações e pendências ao mantenedor.
+- Commits pequenos, descritivos e em português. Entregas validadas devem chegar à main que a página padrão do GitHub mostra; atualizar o GitHub e explicar trabalho, validações e pendências ao mantenedor.
 - Guia Mani determinístico local, sem LLM, diagnóstico ou tratamento; sem chat flutuante. Conversa só na sessão.
 - Mobile: Início/Locais/Mani/Buscar/Perfil; Salvos em Perfil. Web: menu lateral a partir de 1000px. Preservar kit Colheita, Rubik e contraste por tema. O ícone de Mani é o símbolo oficial de mandioca em marca/fundo-claro|fundo-escuro/simbolo.png; não reutilizar a silhueta da mascote rejeitada como ícone de navegação.
 - Campanhas mensais: mês automático com escolha manual, fontes oficiais e limites de conscientização. Contatos via tel:, sem SMS ou despacho integrado.
-- Não declarar atualização diária ou deploy ativos antes de confirmar workflow na branch padrão/main, execução e URL publicada. Nunca incluir segredos no repositório.
+- Atualizador diário já ativo na main, com primeira execução confirmada; ele atualiza o GitHub. Site estático é snapshot: não anunciar atualização automática ou publicação sem novo deploy confirmado. Nunca incluir segredos no repositório.
 - Consultar docs/ECOSSISTEMA-MIT.md antes de aproveitar projetos; pesquisa não significa código incorporado, e cada material mantém sua licença.
 - Ao terminar um passo, atualizar a seção **Estado** abaixo.
 
@@ -44,7 +44,10 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
 - [ ] Ciclo 3 — lançamento
   - [x] Roadmap de expansão e checklist de publicação
   - [x] Workflow de atualização preparado para 06:00 Cuiabá
-  - [ ] Confirmar workflow em main, execução e atualização publicada
+  - [x] Workflow em main e primeira execução diária bem-sucedida; atualiza somente o GitHub
+  - [ ] CI push/PR main em verificação; publicação do snapshot ainda pendente
   - [ ] Backend hospedado, revisão final, distribuição Android assinada e publicação
 
 Visão confirmada: utilidade pública de saúde para população geral, navegador e celular. Novos módulos em docs/ROADMAP.md. Repositório permanece privado.
+
+Estado técnico da candidata: tipagem + 8 TS, 14 Python e 22 E2E aprovados; revisão visual ship; web e bundle Android exportados. Os três ciclos permanecem abertos para aparelho físico, revisão de saúde, acessibilidade, APK/AAB assinado, backend e integrações autorizadas. Consultar docs/VOZ-DA-MANI.md e docs/CANDIDATA.md. Inventário de 479 dependências e 38 avisos de fontes com hashes registrados; revisar lacunas de jimp-compact, structured-headers e tr46 antes de distribuição pública.

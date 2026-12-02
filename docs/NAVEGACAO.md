@@ -37,7 +37,7 @@ O campo de mensagem fica no fluxo da própria tela, junto à área de conversa; 
 
 Pedido automático uma vez por sessão; a posição é efêmera e não vai ao backend. Negativa/falha mantém a busca manual. A rede nacional sugere município/UF pela proximidade e aceita troca manual. Distância cadastral em linha reta não equivale a rota. Soro mostra as oito referências ordenadas, sem filtro padrão de 50km; quando nenhuma está até essa distância, avisa e oferece pronto atendimento local. Esse aviso não descreve toda a rede nacional.
 
-Atualizar relê salvos e invalida pacotes em memória. A web tenta a versão em `/dados/rede/{UF}.json`, com fallback para o pacote incluído/cache; o nativo lê o asset empacotado. Isso não equivale à sincronização versionada pela Mula, ainda pendente. A publicação diária depende de workflow na branch padrão e implantação confirmados.
+Atualizar relê salvos e invalida pacotes em memória. A web tenta a versão em `/dados/rede/{UF}.json`, com fallback para o pacote incluído/cache; o nativo lê o asset empacotado. Isso não equivale à sincronização versionada pela Mula, ainda pendente. O workflow diário já atualiza arquivos validados na main do GitHub; o Site estático é um snapshot e precisa de nova publicação para receber essas alterações. Não há atualização automática da hospedagem por esse workflow.
 
 ## Gestos e acessibilidade
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T03:09:10.448462+00:00",
+  "generatedAt": "2026-12-02T03:22:08.600442+00:00",
   "title": "Design System: Mani",
   "extensions": {
     "colorMeta": {
@@ -286,7 +286,8 @@
       "motionBehavior": "Mascote: loop silencioso, pausa fora da área visível e poster em movimento reduzido ou erro. Loader: estático em movimento reduzido ou fora da web. AtalhoServico: escala 0.97 com 90ms de entrada e 160ms de retorno, respeitando redução de movimento; fonte ui.tsx.",
       "previewStates": "Hover sem alteração e foco nativo nos snippets não estabelecem estados customizados no app.",
       "guide": "apps/web/src/GuiaScreens.tsx: tela própria, sem overlay de chat; respostas locais de sessão",
-      "navigationSymbol": "Navigation.tsx: SimboloMani usa marca/fundo-claro|fundo-escuro/simbolo.png. Centro: símbolo fundo-escuro 36px em círculo ameixa fixo 54px nos dois temas. Lateral: versão conforme tema. Silhueta da mascote rejeitada para navegação."
+      "navigationSymbol": "Navigation.tsx: SimboloMani usa marca/fundo-claro|fundo-escuro/simbolo.png. Centro: símbolo fundo-escuro 36px em círculo ameixa fixo 54px nos dois temas. Lateral: versão conforme tema. Silhueta da mascote rejeitada para navegação.",
+      "voice": "docs/VOZ-DA-MANI.md e apps/web/src/voz.ts: acolhedora, direta, adulta; história como lenda com fonte Fiocruz; clareza antes da marca em urgência."
     }
   },
   "components": [
@@ -354,7 +355,7 @@
   ],
   "narrative": {
     "northStar": "Colheita",
-    "overview": "O kit Colheita aprovado pelo mantenedor dá à Mani uma presença brasileira e acolhedora: papel quente, ameixa, Rubik e o mascote original. A interface usa essa identidade em controles simples e sinalização legível para consulta no celular e no navegador. Fonte: `PRODUCT.md`, Brand Commitments; `apps/web/App.tsx`, OWN-WORLD e carregamento de fontes; `apps/web/src/Brand.tsx`.\n\nA marca é autoridade do usuário. O registro descreve a implementação atual e usa os arquivos oficiais fornecidos pelo mantenedor. A composição de uma primeira tela e o seed bba2d1d2 não são regras para todas as superfícies. Fontes: contrato em `apps/web/App.tsx` e `apps/web/src/Brand.tsx`.",
+    "overview": "O kit Colheita aprovado pelo mantenedor dá à Mani uma presença brasileira e acolhedora: papel quente, ameixa, Rubik e o mascote original. A interface usa essa identidade em controles simples e sinalização legível para consulta no celular e no navegador. Fonte: `PRODUCT.md`, Brand Commitments; `apps/web/App.tsx`, OWN-WORLD e carregamento de fontes; `apps/web/src/Brand.tsx`.\n\nA marca é autoridade do usuário. O registro descreve a implementação atual e usa os arquivos oficiais fornecidos pelo mantenedor. A composição de uma primeira tela e o seed bba2d1d2 não são regras para todas as superfícies. Fontes: contrato em `apps/web/App.tsx` e `apps/web/src/Brand.tsx`.\n\nA voz que acompanha essa identidade é acolhedora, direta e adulta, sem infantilização. A história da personagem é apresentada como lenda com fonte Fiocruz; em urgência, clareza precede expressão de marca. Fonte: `docs/VOZ-DA-MANI.md` e `apps/web/src/voz.ts`.",
     "keyCharacteristics": [
       "Papel e ameixa na interface clara; papéis semânticos próprios no escuro.",
       "Rubik local, hierarquia curta e texto de leitura amplo.",

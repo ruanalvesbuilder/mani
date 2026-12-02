@@ -11,7 +11,7 @@ Consulta interna de 41 itens Farmácia Popular, farmácias participantes, rede C
 ## Evidências
 
 - Tipagem TypeScript e oito testes de regras/API passaram.
-- Treze testes Python passaram, incluindo integridade dos 27 pacotes regionais.
+- Quatorze testes Python passaram, incluindo integridade dos 27 pacotes regionais e hashes dos avisos de terceiros.
 - Vinte e dois testes de navegador passaram em celular e desktop, incluindo localização negada, geolocalização paulista, cache offline, chat, medicamentos, ficha/mapa e campanhas.
 - Exportação web e bundle Android foram gerados. Bundle não é APK/AAB assinado.
 - Revisão visual independente: **ship**, após resolver seleção desktop, tipografia dos campos e documentação. Isso não certifica o conteúdo do provedor de mapas nem constitui auditoria completa de acessibilidade.

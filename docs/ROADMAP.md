@@ -43,7 +43,8 @@ Em 01/12/2026, o usuário autorizou antecipar telas e funções enquanto a base 
 - [x] Notícias de vacinação por RSS oficial e contatos por tel:.
 - [x] Seleção automática do mês atual, seletor de 12 meses e 32 temas de conscientização importados da PortosRio, com fonte e limites de oferta local.
 - [ ] Revisar vigência e contexto editorial dos temas mensais antes de divulgação; a seleção não cobre todas as campanhas brasileiras.
-- [ ] Confirmar workflow diário na branch padrão e primeira execução; acompanhar falhas e versão publicada. Configurado para 06:00 Cuiabá, sem operação em produção atestada.
+- [x] Workflow diário na main, às 06:00 Cuiabá; [primeira execução concluída](https://github.com/ruanalvesbuilder/mani/actions/runs/46801280073). Atualiza somente arquivos no GitHub.
+- [ ] Automatizar publicação do snapshot após atualização validada, com alerta e rollback; integração pela Mula continua pendente.
 - [ ] Hospedagem, pacote Android assinado e publicação. Nenhuma publicação foi feita nesta etapa.
 
 ## Expansão priorizada
@@ -95,11 +96,19 @@ Não foi identificada nesta pesquisa uma API pública que autorize terceiros a l
 
 ## Próximas entregas verificáveis
 
+As [37 ideias do mantenedor](IDEIAS-37.md) estão registradas com estado real, dependências e critérios. A próxima entrega prioriza compartilhar ficha, Antes de sair, leitura pelo sistema, letra grande/contraste, pacote UF e transparência (itens 6, 8, 9, 10, 23 e 26); case e imprensa (33 e 35) avançam como documentação conforme a maturidade. Isso não implementa os 37 itens agora nem inclui módulos clínicos sem verificação no fechamento da candidata atual.
+
 1. Homologar a rede nacional e o guia em celular simples: negativa de localização, cidades homônimas, coordenadas ausentes, teclado, leitor de tela, texto ampliado e claro/escuro.
-2. Concluir operação de atualização com comparação de versões, alertas de falha, rollback e conferência editorial de campanhas; confirmar workflow em main e implantação antes de chamar o serviço de ativo.
+2. Concluir operação de atualização com comparação de versões, alertas de falha, rollback e conferência editorial de campanhas; o atualizador GitHub já está ativo; validar implantação do snapshot e sua atualização separadamente.
 3. Versionar pacotes regionais pela Mula: tamanho e data visíveis, download explícito, hash, atualização e recuperação offline; testar Android físico e gerar APK/AAB assinado.
 4. Conferir Anvisa e RENAME com profissional farmacêutico, distinguindo registro sanitário, apresentação, elenco, componente e acesso real.
 5. Entregar sangue e hemocentros com fontes locais, requisitos revisados e caminho oficial; desenvolver órgãos/tecidos/medula sem expor lista individual. Qualquer dado pessoal exige autorização formal, consentimento quando aplicável, autenticação, auditoria, minimização e responsabilidade definidas.
 6. Abrir correções comunitárias moderadas com origem, revisão e data, sem publicação automática de alegações clínicas ou de estoque. Revisar licenças e atribuições a cada incorporação.
 
 O [estudo do ecossistema](ECOSSISTEMA-MIT.md) prioriza referências para acessibilidade, testes e qualidade CNES; é pesquisa, não código incorporado. Avaliar cada candidato pelo ganho concreto, compatibilidade e licença da revisão escolhida, preservando avisos e contribuindo correções quando possível.
+
+## Candidata e personalidade
+
+[VOZ-DA-MANI.md](VOZ-DA-MANI.md) registra acolhimento e história com fonte Fiocruz; o guia local já inclui saudações e apresentação da personagem, sem avaliação clínica. Evolução conversacional exige escopo e avaliação próprios, sem presumir LLM ou integração pessoal.
+
+Evidência técnica atual: tipagem, 8 TS, 14 Python e 22 E2E aprovados; revisão visual ship e exportações web/Android. CI push/PR main adicionada, em verificação; publicação privada do Site ainda pendente. Os critérios de campo, saúde, acessibilidade, assinatura, backend e parceria continuam abertos. A [candidata](CANDIDATA.md) e o [checklist](LANCAMENTO.md) detalham limites. Revisar as três lacunas de avisos integrais e condições dos dados antes da distribuição pública; 20 projetos pesquisados não significam código incorporado.

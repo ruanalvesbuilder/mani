@@ -91,6 +91,8 @@ O kit Colheita aprovado pelo mantenedor dá à Mani uma presença brasileira e a
 
 A marca é autoridade do usuário. O registro descreve a implementação atual e usa os arquivos oficiais fornecidos pelo mantenedor. A composição de uma primeira tela e o seed bba2d1d2 não são regras para todas as superfícies. Fontes: contrato em `apps/web/App.tsx` e `apps/web/src/Brand.tsx`.
 
+A voz que acompanha essa identidade é acolhedora, direta e adulta, sem infantilização. A história da personagem é apresentada como lenda com fonte Fiocruz; em urgência, clareza precede expressão de marca. Fonte: `docs/VOZ-DA-MANI.md` e `apps/web/src/voz.ts`.
+
 **Key Characteristics:**
 
 - Papel e ameixa na interface clara; papéis semânticos próprios no escuro.

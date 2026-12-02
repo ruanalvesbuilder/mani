@@ -76,7 +76,7 @@ Os catálogos públicos vêm junto com o pacote. Salvos usam SQLite no aplicativ
 
 A web exportada instala um service worker: o primeiro acesso e a conclusão do cache precisam de internet. Depois, a base pode reabrir offline. Os pacotes da rede são separados por UF; a consulta depende do carregamento do pacote disponível. Mapas externos, PDFs e portais continuam precisando de conexão. Atualizar relê os salvos e invalida a versão em memória para consultar novamente o pacote disponível. Sincronização versionada pela Mula e gestão de download offline regional ainda estão pendentes; não há promessa de atualização instantânea de um cliente desconectado.
 
-`scripts/atualizar_bases.py` baixa PFPB/CNES/IBGE, importa notícias de vacinação e valida os resultados; uma queda superior a 20% na contagem exige revisão. O workflow `.github/workflows/atualizar-bases.yml` está configurado para 10:00 UTC (**06:00 em Cuiabá**) e execução manual. A operação diária em produção depende de confirmar o arquivo na branch padrão/main e observar execução bem-sucedida; ainda não está atestada. Publicação da web também continua em trabalho.
+`scripts/atualizar_bases.py` baixa PFPB/CNES/IBGE, importa notícias de vacinação e valida os resultados; uma queda superior a 20% na contagem exige revisão. O workflow `.github/workflows/atualizar-bases.yml` está configurado para 10:00 UTC (**06:00 em Cuiabá**) e execução manual. Atualizador diário ativo na `main`, às 06:00 Cuiabá (10:00 UTC), com [primeira execução bem-sucedida](https://github.com/ruanalvesbuilder/mani/actions/runs/46801280073). Ele atualiza arquivos validados no GitHub; o Site estático é um snapshot e precisa de nova publicação para receber commits posteriores de dados. Não há deploy automático nem sincronização pela Mula. A prévia foi criada com acesso privado do proprietário, mas a publicação ainda está pendente; isso não altera a intenção de utilidade pública futura.
 
 Campanhas seleciona o mês atual automaticamente, oferece os 12 meses e retorno ao atual. Os 32 temas são uma seleção importada da publicação PortosRio, com fonte e link ao calendário da Saúde; não representam todas as campanhas brasileiras, agenda municipal ou confirmação de atendimento.
 
@@ -102,3 +102,11 @@ Veja [fontes e limites](docs/FONTES.md), [contrato de dados](docs/DADOS.md), [na
 ## Localização automática
 
 Ao entrar no Início, em Locais ou Soro, a Mani solicita localização uma vez por sessão. Na rede nacional, sugere município/UF e permite alteração manual; distâncias em linha reta aparecem apenas para registros com coordenadas cadastrais. A referência municipal não representa o ponto de uma farmácia. Soro mostra as oito referências MT ordenadas, sem filtro padrão de 50 km; se nenhuma estiver até essa distância, avisa e oferece pronto atendimento local. Negar ou não conseguir localizar não bloqueia a consulta por município. Coordenadas do usuário ficam só na memória, sem envio ao backend ou gravação.
+
+## Candidata técnica e voz da Mani
+
+A [situação da candidata](docs/CANDIDATA.md) separa validação técnica de lançamento público: TypeScript, 8 testes TS, 14 Python e 22 E2E aprovados; exportação web e bundle Android gerados. Revisão visual independente: ship após três correções. Android físico, revisão profissional de saúde, acessibilidade e APK/AAB assinado continuam pendentes. A CI de push/PR para main foi adicionada em `.github/workflows/verificar.yml` e ainda está em verificação.
+
+A [voz e história da Mani](docs/VOZ-DA-MANI.md) orientam a personagem acolhedora, direta e adulta. A origem da mandioca é apresentada como lenda, com referência Fiocruz; o guia local responde também a saudações e à história, sem autoridade clínica.
+
+Atribuições: [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt), [inventário de 479 dependências](docs/DEPENDENCIAS.json) e [38 avisos obtidos nas fontes com hashes](licenses/origens.json). Antes da distribuição pública, revisar as lacunas integrais de `jimp-compact`, `structured-headers` e `tr46` descritas na candidata. Os 20 projetos do estudo MIT são candidatos, sem código transplantado nesta entrega; código próprio permanece MIT.

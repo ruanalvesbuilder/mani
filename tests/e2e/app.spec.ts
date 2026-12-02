@@ -56,6 +56,10 @@ test('base web abre offline após instalação do cache', async ({ page, context
   await expect(page.getByText('1 item encontrado')).toBeVisible();
   await page.getByRole('button', { name: /losartana potássica 50mg/ }).click();
   await expect(page.getByText('O que levar', { exact: true })).toBeVisible();
+  await page.goto('/LICENSE.txt');
+  await expect(page.locator('body')).toContainText('MIT License');
+  await page.goto('/THIRD_PARTY_NOTICES.txt');
+  await expect(page.locator('body')).toContainText('Mani — avisos das dependências de produção');
 });
 
 test('identidade clara e escura respeita movimento reduzido', async ({ page }, info) => {

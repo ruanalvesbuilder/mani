@@ -57,8 +57,14 @@ Fontes iniciais para vacinação, sangue, órgãos, transplantes e estabelecimen
 2. Preservar original e hash. Não sobrescrever silenciosamente uma versão histórica.
 3. Importar, comparar diferenças e conferir unidades/apresentações com a fonte.
 4. Rodar testes e revisão editorial de saúde.
-5. Publicar pacote somente após revisão. Distribuição versionada pela Mula ainda não está implementada. O workflow diário está configurado para 10:00 UTC/06:00 Cuiabá; confirmar presença na branch padrão e execução bem-sucedida antes de anunciar operação ativa. `atualizar_bases.py` recusa queda superior a 20% nas contagens antes de publicar a atualização. Falha não deve substituir a versão publicada por uma extração incompleta.
+5. Publicar pacote somente após revisão. Distribuição versionada pela Mula ainda não está implementada. Atualizador diário ativo na `main`, às 06:00 Cuiabá (10:00 UTC), com [primeira execução bem-sucedida](https://github.com/ruanalvesbuilder/mani/actions/runs/46801280073). Ele atualiza arquivos validados no GitHub; o Site estático é um snapshot e precisa de nova publicação para receber commits posteriores de dados. Não há deploy automático nem sincronização pela Mula. `atualizar_bases.py` recusa queda superior a 20% nas contagens antes de publicar a atualização. Falha não deve substituir a versão publicada por uma extração incompleta.
 
 ## Licenças e reaproveitamento
 
 O [ecossistema pesquisado](ECOSSISTEMA-MIT.md) separa licenças de código, dados, ícones, marcas e serviços. A pesquisa não incorpora código de terceiros nem concede acesso a sistemas autenticados do SUS. Antes de reaproveitar material, fixar revisão, conferir condições, preservar titulares/avisos e registrar o trecho incorporado.
+
+## História e avisos de dependências
+
+A história da personagem se inspira na lenda da mandioca, conforme [Museu da Vida/Fiocruz](https://invivo.fiocruz.br/historia/mandioca-povos-originarios/); contexto e voz em [VOZ-DA-MANI.md](VOZ-DA-MANI.md). A lenda tem versões e não representa autoridade cultural ou clínica.
+
+O inventário em `docs/DEPENDENCIAS.json` cobre 479 dependências; `THIRD_PARTY_NOTICES.txt` preserva avisos encontrados e `licenses/origens.json` registra 38 avisos obtidos nas fontes com hashes. Restam três lacunas integrais do empacotamento npm: jimp-compact@0.16.1, structured-headers@0.4.1 e tr46@0.0.3, detalhadas em [CANDIDATA.md](CANDIDATA.md). Não inferir titular ausente nem considerar a revisão de licenças encerrada.
