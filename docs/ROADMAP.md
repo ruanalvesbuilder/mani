@@ -1,6 +1,6 @@
 # Roadmap da Mani — saúde pública, mais perto
 
-Atualizado em 01/12/2026. Visão confirmada pelo mantenedor: um aplicativo gratuito de utilidade pública que reúne serviços oficiais de saúde, com linguagem simples, identidade própria e acesso pelo navegador e pelo celular. Android usa a mesma base Expo + TypeScript. Kit Mani Colheita recebido e aprovado pelo mantenedor em 01/12/2026.
+Atualizado em 02/12/2026. Visão confirmada pelo mantenedor: um aplicativo gratuito de utilidade pública que reúne serviços oficiais de saúde, com linguagem simples, identidade própria e acesso pelo navegador e pelo celular. Android usa a mesma base Expo + TypeScript. Kit Mani Colheita recebido e aprovado pelo mantenedor em 01/12/2026. Código próprio AGPL-3.0-only; avisos e condições de terceiros preservados.
 
 ## Os três ciclos
 
@@ -29,13 +29,15 @@ Em 01/12/2026, o usuário autorizou antecipar telas e funções enquanto a base 
 - [x] Cruzar as oito unidades do piloto com coordenadas cadastrais do CNES e ordenar proximidade.
 - [x] Solicitar localização automaticamente, tratar negativa/falha e ordenar referências; em Soro, avisar se nenhuma está até 50 km sem filtrar por padrão.
 - [ ] Conferir integralmente MT, validar dados em campo e cruzar malha estadual.
-- [x] Importar 27.538 farmácias participantes e 51.629 unidades CNES/SUS nas 27 UFs; cruzar coordenadas de 9.475 farmácias.
+- [x] Importar 27.538 farmácias participantes e 51.636 unidades CNES/SUS nas 27 UFs; cruzar coordenadas de 9.485 farmácias, conforme metadados consultados em 02/12/2026.
 - [ ] Conferir amostras por UF, alterações de cadastro e regras de acesso com serviços locais.
 - [ ] Cruzar registros Anvisa para nomes comerciais, concentração e apresentação sem inferir equivalência clínica.
 - [ ] Incorporar RENAME com distinção entre presença na lista, componente de assistência e acesso real.
 - [ ] Sincronizar bases regionais pelo backend Mula; atualização do conteúdo separada da atualização do app.
 - [ ] Testar 30 receitas reais anonimizadas com apoio farmacêutico. As 30 consultas automatizadas atuais são sintéticas.
 - [ ] Teste offline e de acessibilidade em celular Android físico simples.
+- [x] Exercitar busca/checklist, retomada de conversa e recuperação offline em Firefox e WebKit automatizados; [cobertura selecionada e limites](COMPATIBILIDADE.md).
+- [ ] Reforçar a borda do checklist desmarcado no WebKit e conferir contraste, foco e cores forçadas; a aprovação funcional não encerra essa revisão visual.
 - [x] Aplicar kit Colheita, Rubik, ícone, mascote e animação web com redução de movimento; fallback estático nativo.
 - [x] Ampliar a rede geral e farmácias para 27 UFs, por autorização explícita do mantenedor em 01/12/2026.
 - [ ] Ampliar especificamente as referências de soro além das oito unidades MT, com conferência por fonte estadual.

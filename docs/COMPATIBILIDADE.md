@@ -2,6 +2,8 @@
 
 Em 02/12/2026, quatro percursos foram executados no Firefox 159.0 e no WebKit 27.2 pelo Playwright em Windows. Os oito cenários passaram, sem omissões nesses projetos. A regressão completa passou com 87 testes e três omissões específicas de plataforma nos projetos Chromium.
 
+A [CI da revisão 05b643a](https://github.com/ruanalvesbuilder/mani/actions/runs/46994922443) também terminou com sucesso: 87 aprovados e três omissões, contra o Docker em Ubuntu 24.04. Os logs confirmam Firefox 159.0 e WebKit 27.2; os oito cenários selecionados passaram nos dois ambientes.
+
 ## Cobertura selecionada
 
 - Busca por teclado, abertura da ficha e marcação/desmarcação do checklist com espaço.
