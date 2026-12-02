@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Image, PanResponder, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Animated, Image, PanResponder, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { createNavigationContainerRef, DarkTheme, DefaultTheme, NavigationContainer, StackActions } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -12,6 +12,7 @@ import { Farmacias, LocaisBrasil, FichaRede } from './RedeScreens';
 import { GuiaMani, ContatosRapidos, Vacinacao } from './GuiaScreens';
 import { AssinaturaMarca } from './Brand';
 import { CalendarioSaude } from './CalendarioScreen';
+import { relevo, usePressao } from './efeitos';
 
 const Tabs = createBottomTabNavigator<TabParams>();
 const Stack = createNativeStackNavigator<RootParams>();
@@ -53,24 +54,20 @@ function MenuLateral({ativa}:{ativa:keyof TabParams}) {
   </View>;
 }
 
-function SimboloMani({escuro,tamanho=32}:{escuro:boolean;tamanho?:number}) {
-  return <Image accessible={false} source={escuro?require('../assets/brand/marca/fundo-escuro/simbolo.png'):require('../assets/brand/marca/fundo-claro/simbolo.png')} style={{width:tamanho,height:tamanho}} resizeMode="contain"/>;
+function SimboloMani({escuro,tamanho=32,selecionado=false}:{escuro:boolean;tamanho?:number;selecionado?:boolean}) {
+  return <Image accessible={false} source={selecionado?require('../assets/brand/marca/mono-branca/simbolo.png'):escuro?require('../assets/brand/marca/fundo-escuro/simbolo.png'):require('../assets/brand/marca/fundo-claro/simbolo.png')} style={{width:tamanho,height:tamanho}} resizeMode="contain"/>;
+}
+function AbaDoDock({nome,ativa}:{nome:keyof TabParams;ativa:keyof TabParams}){
+  const {cores,escuro}=useMani(),toque=usePressao();
+  const selecionada=ativa===nome,central=nome==='Mani',titulo=nome==='Inicio'?'Início':nome;
+  return <Animated.View style={[{flex:1},toque.estilo]}><Pressable accessibilityRole="tab" accessibilityLabel={titulo} accessibilityState={{selected:selecionada}} aria-selected={selecionada} onPressIn={toque.pressionar} onPressOut={toque.soltar} onPress={()=>{if(ref.isReady())ref.dispatch(StackActions.popTo('Principal',{screen:nome}));}} style={{minHeight:82,alignItems:'center',justifyContent:'center',gap:7}}>
+    <View style={{height:60,justifyContent:'center',alignItems:'center'}}>{central?<View style={[{width:60,height:60,borderRadius:30,backgroundColor:selecionada?'#B95335':'#34283F',alignItems:'center',justifyContent:'center'},relevo(escuro,true)]}><SimboloMani escuro tamanho={40} selecionado={selecionada}/></View>:<View style={{width:48,height:40,borderRadius:14,alignItems:'center',justifyContent:'center',backgroundColor:selecionada?cores.suave:'transparent'}}><Icone nome={icones[nome][selecionada?1:0]} tamanho={24} cor={selecionada?cores.primario:cores.secundario}/></View>}</View>
+    <Text style={{fontFamily:selecionada||central?'ManiTitulo':'ManiTexto',fontSize:13,lineHeight:17,color:selecionada||central?cores.primario:cores.secundario}}>{titulo}</Text>
+  </Pressable></Animated.View>;
 }
 function BarraInferior({ ativa }: { ativa: keyof TabParams }) {
-  const { cores } = useMani(), insets = useSafeAreaInsets();
-  return <View style={{ backgroundColor: cores.superficie, borderTopWidth: 1, borderTopColor: cores.linha, paddingBottom: Math.max(insets.bottom, 8), paddingTop: 8 }}>
-    <View accessibilityRole="tablist" style={{ flexDirection: 'row', width: '100%', maxWidth: 920, alignSelf: 'center' }}>
-      {abasVisiveis.map(nome => {
-        const selecionada = ativa === nome, titulo = nome === 'Inicio' ? 'Início' : nome;
-        return <Pressable key={nome} accessibilityRole="tab" accessibilityLabel={titulo} accessibilityState={{ selected: selecionada }} aria-selected={selecionada} onPress={() => {
-          if (ref.isReady()) ref.dispatch(StackActions.popTo('Principal', { screen: nome }));
-        }} style={({ pressed }) => [{ flex: 1, minHeight: 58, gap: 4, alignItems: 'center', justifyContent: 'center', borderRadius: 12, backgroundColor: selecionada ? cores.suave : 'transparent', opacity: pressed ? .7 : 1 }]}>
-          {nome === 'Mani' ? <View style={[estilos.central, { backgroundColor: '#34283F' }]}><SimboloMani escuro tamanho={36}/></View> : <Icone nome={icones[nome][selecionada ? 1 : 0]} cor={selecionada ? cores.primario : cores.secundario} />}
-          <Text style={{ color: selecionada ? cores.primario : cores.secundario, fontSize: 12, fontFamily: selecionada ? 'ManiTitulo' : 'ManiTexto' }}>{titulo}</Text>
-        </Pressable>;
-      })}
-    </View>
-  </View>;
+  const {cores,escuro}=useMani(),insets=useSafeAreaInsets();
+  return <View style={{backgroundColor:cores.fundo,paddingHorizontal:12,paddingTop:12,paddingBottom:Math.max(insets.bottom,12)}}><View accessibilityRole="tablist" style={[{width:'100%',maxWidth:680,alignSelf:'center',flexDirection:'row',alignItems:'center',paddingHorizontal:6,paddingVertical:8,borderRadius:28,backgroundColor:cores.superficie},relevo(escuro,true)]}>{abasVisiveis.map(nome=><AbaDoDock key={nome} nome={nome} ativa={ativa}/>)}</View></View>;
 }
 
 export function Navigation() {
