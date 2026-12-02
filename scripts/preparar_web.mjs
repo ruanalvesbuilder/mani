@@ -38,10 +38,10 @@ const versao = hash.digest('hex').slice(0, 12);
 const urls = arquivos.map(p => '/' + relative(dist, p).replaceAll('\\', '/'));
 await writeFile(join(dist, 'sw.js'), `const CACHE='mani-${versao}';const URLS=${JSON.stringify(urls)};
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(URLS)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mani-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mani-')&&k!==CACHE&&k!=='mani-rede-pacotes-v1').map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;
 const path=new URL(e.request.url).pathname;
-if(path.startsWith('/dados/')||path.endsWith('.mani')){e.respondWith(fetch(e.request).then(async r=>{if(r.ok){const c=await caches.open(CACHE);await c.put(e.request,r.clone());}return r;}).catch(()=>caches.open(CACHE).then(c=>c.match(e.request))));return;}
+if(path.startsWith('/dados/')||path.endsWith('.mani')){e.respondWith(fetch(e.request));return;}
 if(e.request.mode==='navigate'){e.respondWith(caches.open(CACHE).then(async c=>{const r=await c.match(URLS.includes(path)?path:'/index.html');return r?new Response(r.body,{status:200,headers:r.headers}):fetch(e.request);}));return;}
 e.respondWith(caches.open(CACHE).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)));});`);
 await writeFile(join(dist, '_headers'), '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Frame-Options: DENY\n  Permissions-Policy: geolocation=(self), camera=(), microphone=()\n  Content-Security-Policy: default-src \'self\'; script-src \'self\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data:; media-src \'self\'; font-src \'self\' data:; connect-src \'self\'; frame-src https://www.openstreetmap.org https://www.google.com;  worker-src \'self\'; frame-ancestors \'none\'; base-uri \'self\'; object-src \'none\'\n/sw.js\n  Cache-Control: no-cache\n/index.html\n  Cache-Control: no-cache\n');

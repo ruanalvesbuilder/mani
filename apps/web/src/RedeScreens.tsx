@@ -12,6 +12,7 @@ import { dataBrasileira, formatarDistancia, telefoneUri } from './domain';
 import { Botao, Campo, Carregando, Icone, Linha, Pagina, Texto, Vazio, s } from './ui';
 import { MapaLocal } from './MapaLocal';
 import { CompartilharFicha } from './CompartilharFicha';
+import { OfflineUF } from './OfflineUF';
 
 export function SeletorUF({uf,mudar}:{uf:string;mudar:(v:string)=>void}) {
   const {cores}=useMani();
@@ -53,6 +54,7 @@ export function RedeNacional({ farmacias=false }: {farmacias?:boolean}) {
       </View>:<Vazio titulo="Nenhum resultado nesta seleção" detalhe="Tente outro município ou remova o filtro. Ausência na base não significa ausência de atendimento."/>}
     </>}
     {!!erro&&<Botao titulo="Tentar carregar novamente" tonal onPress={recarregar}/>}
+    <OfflineUF key={uf} uf={uf} dados={dados} recarregar={recarregar}/>
     <Texto tipo="small" cor={cores.secundario}>Distâncias em linha reta aparecem somente quando há coordenadas cadastrais. Consulta da base em {dataBrasileira(dados?.consultado_em??redeMetadata.consultado_em)}.</Texto>
   </Pagina>;
 }

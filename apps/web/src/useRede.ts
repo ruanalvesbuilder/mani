@@ -20,5 +20,5 @@ export function useRede(uf: string) {
     };
     void carregar();return()=>{ativo=false;};
   },[uf,tentativa,revisaoDados]);
-  return {dados,erro,carregando,recarregar:()=>setTentativa(v=>v+1)};
+  return {dados,erro,carregando,recarregar:()=>{memoria.delete(uf);setTentativa(v=>v+1);}};
 }

@@ -2,6 +2,71 @@ import { expect, test } from '@playwright/test';
 import redeMetadata from '../../data/rede-metadata.json';
 import { readFileSync } from 'node:fs';
 
+test('pacote regional preserva versão íntegra após falha e permite remoção offline',async({page,context},info)=>{
+  await page.goto('/farmacias?uf=MT&municipio=Rondon%C3%B3polis');
+  await expect(page.getByText('Pacote salvo neste navegador.',{exact:false})).toBeVisible();
+  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
+  await page.reload();
+  await expect(page.getByText('Pacote salvo neste navegador.',{exact:false})).toBeVisible();
+  await page.getByRole('heading',{name:'Este estado sem internet',exact:true}).scrollIntoViewIfNeeded();
+  await page.screenshot({path:`artifacts/offline-${info.project.name}.png`,fullPage:true});
+  // Novo script URL força uma instalação/ativação sem modificar arquivos do build.
+  await page.evaluate(async()=>{
+    const mudou=new Promise<void>(resolve=>navigator.serviceWorker.addEventListener('controllerchange',()=>resolve(),{once:true}));
+    await navigator.serviceWorker.register('/sw.js?teste-pacote-regional=2');
+    await mudou;
+  });
+  const salvoAntes=await page.evaluate(async()=>{
+    const resposta=await (await caches.open('mani-rede-pacotes-v1')).match(new URL('/__mani_offline__/MT',location.origin).href);
+    return resposta?.text();
+  });
+  expect(salvoAntes).toBeTruthy();
+  await context.setOffline(true);
+  await page.getByRole('button',{name:'Atualizar pacote offline',exact:true}).click();
+  await expect(page.getByText('Não foi possível concluir.',{exact:false})).toBeVisible();
+  const salvoDepois=await page.evaluate(async()=>{
+    const resposta=await (await caches.open('mani-rede-pacotes-v1')).match(new URL('/__mani_offline__/MT',location.origin).href);
+    return resposta?.text();
+  });
+  expect(salvoDepois).toBe(salvoAntes);
+  await page.reload();
+  await expect(page.getByText('Pacote salvo neste navegador.',{exact:false})).toBeVisible();
+  await expect(page.getByText(/farmácias participantes/).last()).toBeVisible();
+  await page.getByRole('button',{name:'Remover pacote offline deste estado',exact:true}).click();
+  await expect(page.getByText('Pacote removido deste navegador.',{exact:false})).toBeVisible();
+  await page.reload();
+  await expect(page.getByText('Não conseguimos carregar este estado',{exact:true})).toBeVisible();
+});
+
+test.describe('integridade com resposta de rede controlada',()=>{
+test.use({serviceWorkers:'block'});
+test('consulta online continua quando conferência criptográfica não está disponível',async({page})=>{
+  await page.addInitScript(()=>Object.defineProperty(crypto,'subtle',{value:undefined,configurable:true}));
+  await page.goto('/farmacias?uf=MT');
+  await expect(page.getByText('O armazenamento offline precisa de HTTPS ou localhost',{exact:false})).toBeVisible();
+  await expect(page.getByText(/farmácias participantes/).last()).toBeVisible();
+  await expect(page.getByRole('button',{name:'Baixar estado para usar offline',exact:true})).toHaveCount(0);
+});
+test('pacote regional rejeita resposta corrompida sem substituir cópia salva',async({page})=>{
+  await page.goto('/farmacias?uf=MT');
+  await expect(page.getByText('Pacote salvo neste navegador.',{exact:false})).toBeVisible();
+  const original=readFileSync('data/rede/MT.mani','utf-8');
+  const alterado=original.replace(/"cnpj":"[0-9]/,s=>s.slice(0,-1)+(s.endsWith('0')?'1':'0'));
+  expect(alterado).not.toBe(original);
+  expect(Buffer.byteLength(alterado)).toBe(Buffer.byteLength(original));
+  await page.route('**/dados/rede/MT.json',route=>route.fulfill({status:200,contentType:'application/json',body:alterado}));
+  await page.route('**/*.mani',route=>route.fulfill({status:200,contentType:'application/json',body:alterado}));
+  await page.getByRole('button',{name:'Atualizar pacote offline',exact:true}).click();
+  await expect(page.getByText('Não foi possível concluir.',{exact:false})).toBeVisible();
+  await expect(page.getByText('Pacote salvo neste navegador.',{exact:false})).toBeVisible();
+  const preservado=await page.evaluate(async()=>{
+    const resposta=await (await caches.open('mani-rede-pacotes-v1')).match(new URL('/__mani_offline__/MT',location.origin).href);
+    return resposta?.text();
+  });
+  expect(preservado).toBe(original);
+});
+});
+
 test('antes de sair separa documentos e não persiste a marcação',async({page},info)=>{
   await page.goto('/medicamento/pfpb-losartana-potassica-50mg');
   await expect(page.getByRole('heading',{level:2,name:'Antes de sair',exact:true})).toBeVisible();
