@@ -14,7 +14,9 @@
     "build": "npm run build --workspace @mani/app",
     "preview": "serve -s apps/web/dist -l tcp://127.0.0.1:4173",
     "test:e2e": "playwright test",
-    "check": "npm run typecheck && npm test"
+    "check": "npm run typecheck && npm test",
+    "avisos:gerar": "node scripts/gerar_avisos.mjs",
+    "avisos:conferir": "node scripts/gerar_avisos.mjs --check"
   },
   "overrides": {
     "@expo/fingerprint": {
