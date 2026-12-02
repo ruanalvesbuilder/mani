@@ -59,3 +59,5 @@ Verificação web de versão implementada com página aberta/conectada, limite e
 Compatibilidade selecionada: oito cenários Firefox/WebKit aprovados localmente, além de 79 Chromium; não equivale a aparelhos físicos. Ver docs/COMPATIBILIDADE.md.
 
 Checklist web com contorno de tema e foco separado, cores de sistema no contraste forçado; 12 cenários direcionados e CI completa com 87 E2E aprovados. Prévia/Docker local na revisão 84ff2d5; ver docs/COMPATIBILIDADE.md e docs/ENTREGA-2026-12-02.md. Homologação física/assistiva pendente.
+
+Gerador de avisos corrigido: licença própria lida do manifesto AGPL-3.0-only, textos dos terceiros preservados. Três testes de controle, CI com 87 E2E e 27 verificações Docker aprovados; prévia/Docker na revisão 6b0b079. Permanecem duas lacunas integrais; ver docs/CONTROLE-DE-AVISOS.md.
