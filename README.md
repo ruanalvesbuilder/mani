@@ -18,7 +18,7 @@ O mantenedor ampliou explicitamente o escopo em 01/12/2026: além de Soro e Rem�
 | --- | --- | --- |
 | Soro | Localização automática, proximidade, filtro por acidente/município, ficha, telefone, rota e 192 fixo | Recorte de 8 unidades em 7 municípios de MT; coordenadas cadastrais CNES; estoque não confirmado; referências para lagarta pendentes |
 | Remédio | Busca tolerante, apresentação, fonte, documentos e acesso às farmácias participantes | 41 itens do elenco Farmácia Popular; marcas Anvisa e RENAME pendentes |
-| Rede nacional | 27.538 farmácias PFPB e 51.629 unidades CNES/SUS; filtros por UF, município, tipo, nome/bairro e fichas com mapa/rota | 9.475 farmácias têm coordenadas cruzadas com CNES; as demais usam endereço. Cadastro não confirma disponibilidade |
+| Rede nacional | Farmácias PFPB e unidades CNES/SUS nas 27 UFs; filtros por município, tipo, nome/bairro e fichas com mapa/rota | Contagens e datas acompanham os metadados da versão. Coordenadas cruzadas são identificadas; as demais farmácias usam endereço. Cadastro não confirma disponibilidade |
 | Mani | Guia determinístico local com caminhos para serviços, medicamentos, vacinação e contatos | Sem LLM, diagnóstico ou tratamento; conversa apenas na sessão, sem envio para modelo externo |
 | Vacinação, campanhas e contatos | Notícias oficiais, unidades de imunização, 32 temas de conscientização nos 12 meses e números públicos por ligação | Notícia não confirma campanha local ou dose; ligação depende do dispositivo, sem despacho ou SMS |
 | Comum | Salvos locais, fontes, privacidade, claro/escuro e cache web | Sem sincronização remota; precisa homologar Android físico |
@@ -71,6 +71,8 @@ npm run build:android --workspace @mani/app
 A exportação Android é JavaScript + assets, não um instalador assinado. O build web fica em `apps/web/dist`; Android em `apps/web/dist-android`.
 
 ## Offline e atualização
+
+O atualizador agora restaura as saídas anteriores se um importador ou validador falhar. Compara registros por ID e conteúdo, conserva as últimas 30 verificações aprovadas e mostra data, diferenças e histórico na tela Fontes. A comparação não transforma correção cadastral em confirmação de abertura, fechamento ou estoque. Veja [recuperação e transparência](docs/ATUALIZACAO-SEGURA.md).
 
 Os catálogos públicos vêm junto com o pacote. Salvos usam SQLite no aplicativo nativo e armazenamento local na web. Não persistimos buscas, localização, receitas ou prontuários.
 

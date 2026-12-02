@@ -32,7 +32,7 @@ def atualizar(root=ROOT, executar=None):
         executar('scripts/validar_rede.py')
         executar('scripts/validar_dados.py','--exigir-dados')
         diferencas=comparar_rede(antes,resumo_rede(root))
-        status=dict(verificado_em=datetime.now(timezone.utc).isoformat(),resultado='validado',fontes=novo['fontes'],totais=novo['totais'],diferencas=diferencas,observacao='PFPB, CNES, notícias de vacinação e calendário de conscientização. Estoque não é confirmado; referências de soro continuam no piloto MT.')
+        status=dict(verificado_em=datetime.now(timezone.utc).isoformat(),resultado='validado',fontes=novo['fontes'],totais=novo['totais'],diferencas=diferencas,observacao='Farmácias participantes PFPB, CNES, notícias de vacinação e campanhas de conscientização. O elenco de medicamentos e o piloto de soro mantêm revisão própria; não são sincronizados por este atualizador. Estoque não é confirmado.')
         (root/'data/atualizacao.json').write_bytes((json.dumps(status,ensure_ascii=False,indent=2)+'\n').encode('utf-8'))
         registrar_historico(root,status,diferencas)
 

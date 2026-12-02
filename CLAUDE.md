@@ -28,6 +28,7 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
   - [x] Elenco Farmácia Popular: 41 itens, original e importação reproduzível
   - [x] Recorte de 8 unidades oficiais de soro de MT, com fonte e página
   - [x] Validador, busca tolerante e adaptador API testados
+  - [x] Recuperação das saídas em falhas do atualizador e histórico agregado de diferenças; testes de perda de cobertura e falha tardia
   - [x] Coordenadas cadastrais das 8 unidades cruzadas com o CNES
   - [x] Rede nacional: 27.538 farmácias, 51.629 unidades CNES/SUS, 27 UFs e 9.475 farmácias com coordenadas
   - [ ] Conferência integral de MT, amostras nacionais, validação de campo, Anvisa e RENAME
@@ -46,7 +47,7 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
   - [x] Roadmap de expansão e checklist de publicação
   - [x] Workflow de atualização preparado para 06:00 Cuiabá
   - [x] Workflow em main e primeira execução diária bem-sucedida; atualiza somente o GitHub
-  - [ ] CI push/PR main em verificação; publicação do snapshot ainda pendente
+  - [x] CI push/PR main aprovada e prévia privada publicada; conferir revisão publicada antes de anunciar nova implantação
   - [ ] Backend hospedado, revisão final, distribuição Android assinada e publicação
 
 Visão confirmada: utilidade pública de saúde para população geral, navegador e celular. Novos módulos em docs/ROADMAP.md. Repositório permanece privado.
