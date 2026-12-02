@@ -149,3 +149,5 @@ Essa antecipação de produto é autorizada e não altera a ordem de fechamento:
 Rodada posterior: recuperação de mapas externos implementada com nova tentativa, alternativa textual e testes de demora, resposta 503 e falta de conexão em celular/desktop. [Evidências](MAPAS-E-RECUPERACAO.md). Seguem pendentes zoom real, revisão assistiva e homologação prática.
 
 Conferência posterior: zoom real do Chromium em 200% e 400% validado no percurso busca → checklist por teclado. Corrigida marcação por espaço na web. Os demais fluxos ampliados, contraste forçado e leitores de tela seguem pendentes; ver [método e limites](ZOOM-E-TECLADO.md).
+
+Rodada posterior: contraste forçado emulado no Chromium corrigido e testado em quatro combinações de tema/tamanho. Ainda faltam temas reais do sistema, demais fluxos e homologação assistiva/física. [Método e capturas](CONTRASTE-FORCADO.md).

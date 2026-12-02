@@ -62,8 +62,10 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
 
 Visão confirmada: utilidade pública de saúde para população geral, navegador e celular. Novos módulos em docs/ROADMAP.md. Repositório permanece privado.
 
-Estado técnico da candidata: tipagem + 15 TS, 31 Python e 63 E2E aprovados; revisão visual ship; web e bundle Android exportados. Os três ciclos permanecem abertos para aparelho físico, revisão de saúde, acessibilidade, APK/AAB assinado, backend e integrações autorizadas. Consultar docs/VOZ-DA-MANI.md e docs/CANDIDATA.md. Inventário de 480 dependências e 38 avisos de fontes com hashes registrados; revisar lacunas de jimp-compact, structured-headers e tr46 antes de distribuição pública.
+Estado técnico da candidata: tipagem + 15 TS, 31 Python e 67 E2E aprovados; revisão visual ship; web e bundle Android exportados. Os três ciclos permanecem abertos para aparelho físico, revisão de saúde, acessibilidade, APK/AAB assinado, backend e integrações autorizadas. Consultar docs/VOZ-DA-MANI.md e docs/CANDIDATA.md. Inventário de 480 dependências e 38 avisos de fontes com hashes registrados; revisar lacunas de jimp-compact, structured-headers e tr46 antes de distribuição pública.
 
-Recuperação de mapas: endereço/contato preservados, recarga explícita e estados sem promessa de disponibilidade; 63 E2E aprovados localmente. Perfil distingue versão do catálogo das datas de cada fonte. Detalhes em docs/MAPAS-E-RECUPERACAO.md.
+Recuperação de mapas: endereço/contato preservados, recarga explícita e estados sem promessa de disponibilidade; 67 E2E aprovados localmente. Perfil distingue versão do catálogo das datas de cada fonte. Detalhes em docs/MAPAS-E-RECUPERACAO.md.
 
 Checklist web corrigido para marcação por espaço e clique no rótulo, com controle HTML. Zoom real Chromium 200%/400% validado na busca e no checklist; não equivale a homologação assistiva geral. Evidências em docs/ZOOM-E-TECLADO.md.
+
+Contraste forçado web: seleção/foco com cores de sistema, bordas e controle de leitura HTML exposto; quatro cenários Chromium aprovados, sem equivaler a teste dos temas reais do Windows ou auditoria assistiva. Evidências em docs/CONTRASTE-FORCADO.md.

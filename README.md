@@ -138,3 +138,5 @@ O [plano de execução das 37 metas](docs/PLANO-DE-EXECUCAO.md) organiza Base, P
 Recuperação de mapas externos, alternativas sem conexão e limites dos eventos de carregamento: [evidências e capturas](docs/MAPAS-E-RECUPERACAO.md).
 
 [Zoom real e teclado](docs/ZOOM-E-TECLADO.md): busca e checklist conferidos em 200% e 400% no Chromium desktop; marcação web funciona com barra de espaço.
+
+[Contraste forçado do navegador](docs/CONTRASTE-FORCADO.md): cores de sistema, seleção e foco, com capturas e limites dos testes emulados.
