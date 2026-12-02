@@ -1,7 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, ActivityIndicator, Animated, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import React, { useState } from 'react';
+import { ActivityIndicator, Animated, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useMani } from './context';
+import { relevo, usePressao } from './efeitos';
 
 export type IconeNome = React.ComponentProps<typeof Ionicons>['name'];
 export function Icone({ nome, tamanho = 24, cor }: { nome: IconeNome; tamanho?: number; cor?: string }) {
@@ -11,9 +12,9 @@ export function Texto({ children, tipo = 'body', cor }: React.PropsWithChildren<
   const { cores } = useMani(); return <Text style={[s[tipo], { fontFamily: ['title', 'heading', 'label'].includes(tipo) ? 'ManiTitulo' : 'ManiTexto', color: cor ?? cores.texto }]}>{children}</Text>;
 }
 export function Botao({ titulo, onPress, icone, tonal = false, perigo = false, disabled = false }: { titulo: string; onPress: () => void; icone?: IconeNome; tonal?: boolean; perigo?: boolean; disabled?: boolean }) {
-  const { cores } = useMani(); const fundo = perigo ? cores.perigo : tonal ? cores.suave : cores.primario;
+  const { cores,escuro } = useMani(); const fundo = perigo ? cores.perigo : tonal ? cores.suave : cores.primario;
   const cor = tonal ? cores.texto : perigo ? cores.superficie : cores.branco;
-  return <Pressable accessibilityRole="button" accessibilityLabel={titulo} accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} style={({ pressed }) => [s.botao, { backgroundColor: fundo, opacity: disabled ? .5 : pressed ? .75 : 1 }]}>
+  return <Pressable accessibilityRole="button" accessibilityLabel={titulo} accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} style={({ pressed }) => [s.botao, !disabled&&!tonal&&relevo(escuro), { backgroundColor: fundo, opacity: disabled ? .5 : pressed ? .85 : 1,transform:[{translateY:pressed?1:0}] }]}>
     {icone && <Icone nome={icone} cor={cor} tamanho={20} />}<Texto tipo="label" cor={cor}>{titulo}</Texto>
   </Pressable>;
 }
@@ -21,10 +22,8 @@ export function Campo({ valor, mudar, placeholder, label }: { valor: string; mud
   const { cores } = useMani(); return <View style={{ gap: 8 }}><Texto tipo="label">{label}</Texto><View style={[s.campo, { borderColor: cores.linha, backgroundColor: cores.superficie }]}><Icone nome="search-outline" tamanho={21} /><TextInput accessibilityLabel={label} placeholder={placeholder} placeholderTextColor={cores.secundario} value={valor} onChangeText={mudar} style={[s.input, { color: cores.texto,fontFamily:'ManiTexto' }]} autoCorrect={false} maxLength={100} /></View></View>;
 }
 export function AtalhoServico({titulo,detalhe,icone,onPress}:{titulo:string;detalhe:string;icone:IconeNome;onPress:()=>void}) {
-  const {cores}=useMani(),escala=useRef(new Animated.Value(1)).current,reduzir=useRef(true);
-  useEffect(()=>{void AccessibilityInfo.isReduceMotionEnabled().then(v=>{reduzir.current=v;});const sub=AccessibilityInfo.addEventListener('reduceMotionChanged',v=>{reduzir.current=v;});return()=>sub.remove();},[]);
-  const animar=(valor:number)=>{if(!reduzir.current)Animated.timing(escala,{toValue:valor,duration:valor===1?160:90,useNativeDriver:true}).start();};
-  return <Animated.View style={{flexGrow:1,flexBasis:150,transform:[{scale:escala}]}}><Pressable accessibilityRole="button" accessibilityLabel={titulo} onPress={onPress} onPressIn={()=>animar(.97)} onPressOut={()=>animar(1)} style={({pressed})=>({minHeight:150,padding:18,borderRadius:16,backgroundColor:pressed?cores.suave:cores.superficie,gap:10})}><View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}><View style={{width:48,height:48,borderRadius:24,backgroundColor:cores.suave,justifyContent:'center',alignItems:'center'}}><Icone nome={icone} tamanho={26}/></View><Icone nome="arrow-forward-outline" tamanho={18} cor={cores.secundario}/></View><Texto tipo="label">{titulo}</Texto><Texto tipo="small" cor={cores.secundario}>{detalhe}</Texto></Pressable></Animated.View>;
+  const {cores,escuro}=useMani(),toque=usePressao();
+  return <Animated.View style={[{flexGrow:1,flexBasis:150},toque.estilo]}><Pressable accessibilityRole="button" accessibilityLabel={titulo} onPress={onPress} onPressIn={toque.pressionar} onPressOut={toque.soltar} style={({pressed})=>({flex:1,minHeight:156,padding:20,borderRadius:16,backgroundColor:pressed?cores.suave:cores.superficie,gap:12,...relevo(escuro)})}><View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}><View style={[{width:48,height:48,borderRadius:16,backgroundColor:cores.primario,justifyContent:'center',alignItems:'center'},relevo(escuro)]}><Icone nome={icone} cor={cores.branco} tamanho={26}/></View><Icone nome="chevron-forward" tamanho={18} cor={cores.secundario}/></View><Texto tipo="label">{titulo}</Texto><Texto tipo="small" cor={cores.secundario}>{detalhe}</Texto></Pressable></Animated.View>;
 }
 export function Pagina({ children, atualizar = false }: React.PropsWithChildren<{ atualizar?: boolean }>) {
   const { width } = useWindowDimensions();
