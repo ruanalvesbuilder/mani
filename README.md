@@ -81,7 +81,7 @@ python scripts/importar_calendario.py
 python scripts/validar_rede.py
 python scripts/validar_dados.py --exigir-dados
 python -m unittest discover -s tests -v
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 npm run test:e2e
 npm run build:android --workspace @mani/app
 ```

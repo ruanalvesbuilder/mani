@@ -59,7 +59,7 @@ python scripts/validar_dados.py --exigir-dados
 python -m unittest discover -s tests -v
 npm run check
 npm run build
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 npm run test:e2e
 npm run build:android --workspace @mani/app
 npm audit
