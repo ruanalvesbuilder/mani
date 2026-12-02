@@ -4,11 +4,7 @@ import regras from '../../../data/regras-retirada.json';
 import { dataBrasileira, normalizar } from './domain';
 import { useMani } from './context';
 import { Botao, Icone, Texto, s } from './ui';
-
-export function documentosRetirada(apresentacao:string) {
-  const nome=normalizar(apresentacao);
-  return [regras.documento,...(nome.includes('absorvente')?regras.absorvente:nome.includes('fralda')?regras.fralda:regras.medicamento)];
-}
+import { documentosRetirada } from './retirada-domain';
 
 export function ChecklistRetirada({apresentacao}:{apresentacao:string}) {
   const {cores,abrir}=useMani();

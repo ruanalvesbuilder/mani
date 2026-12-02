@@ -4,8 +4,23 @@ import { cidadeSugerida, filtrarRede, mapaUrl, validarPacoteRede, LocalRede } fr
 import { detectarCidade, responderGuia } from './guia-domain';
 import { resumoAlteracoes } from './transparencia-domain';
 import { textoFichaPublica } from './ficha-publica';
+import { leituraLocal,leituraMedicamento,leituraSoro } from './leitura-domain';
+import { medicamentos,unidades } from './catalog';
 
 const base:LocalRede={id:'farmacia-1',nome:'Farmácia Central',uf:'MT',municipio:'Cuiabá',bairro:'Centro',endereco:'Rua Um, 10',tipo:'farmacia',latitude:null,longitude:null,telefone:null};
+
+test('leitura mantém documentos por item, datas e limites sem URLs ou estado pessoal',()=>{
+ const texto=leituraLocal({...base,conversa:'informacao privada'} as LocalRede,'2026-12-02');
+ assert.match(texto,/2 de dezembro de 2026/);assert.match(texto,/Confirme estoque/);
+ assert.match(texto,/Telefone não informado/);assert.ok(!texto.includes('http'));
+ assert.ok(!texto.includes('informacao privada'));
+ const absorvente=leituraMedicamento(medicamentos.find(m=>m.id==='pfpb-absorvente-higienico')!);
+ assert.match(absorvente,/Autorização do Programa Dignidade Menstrual/);
+ assert.ok(!absorvente.includes('Receita médica dentro da validade'));
+ assert.match(leituraSoro(unidades[0]),/^Em emergência, ligue cento e noventa e dois/);
+ assert.match(leituraSoro(unidades[0]),/não confirma disponibilidade atual de soro/);
+ assert.match(leituraLocal(base,'2026-02-31'),/data não informada/);
+});
 
 test('ficha compartilhada preserva procedência e não inclui dados extras da sessão',()=>{
  const texto=textoFichaPublica({...base,consulta:'receita particular',posicaoUsuario:'segredo'} as LocalRede,'2026-12-02');

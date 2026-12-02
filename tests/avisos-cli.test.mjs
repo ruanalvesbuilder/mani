@@ -1,5 +1,5 @@
 // Executar no ambiente Windows x64 de referência, após npm ci.
-// A CI usa checkout isolado. Nunca rodar em paralelo com o gerador de avisos.
+// A CI usa checkout isolado. Não rodar junto do gerador ou de builds que leiam avisos.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile,writeFile } from 'node:fs/promises';

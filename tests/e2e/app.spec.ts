@@ -2,6 +2,54 @@ import { expect, test } from '@playwright/test';
 import redeMetadata from '../../data/rede-metadata.json';
 import { readFileSync } from 'node:fs';
 
+test('voz só inicia por comando e para ao sair da ficha',async({page})=>{
+  await page.addInitScript(()=>Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{
+    getVoices:()=>[],
+    speak:(fala:SpeechSynthesisUtterance)=>{document.documentElement.dataset.vozTexto=fala.text;document.documentElement.dataset.vozIdioma=fala.lang;},
+    cancel:()=>{document.documentElement.dataset.vozParadas=String(Number(document.documentElement.dataset.vozParadas??0)+1);}
+  }}));
+  await page.goto('/medicamento/pfpb-losartana-potassica-50mg');
+  expect(await page.locator('html').getAttribute('data-voz-texto')).toBeNull();
+  await page.getByRole('button',{name:'Ouvir ficha',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Parar leitura',exact:true})).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-voz-idioma','pt-BR');
+  await expect(page.locator('html')).toHaveAttribute('data-voz-texto',/Receita médica dentro da validade/);
+  await page.getByRole('button',{name:'Parar leitura',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Ouvir ficha',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Ouvir ficha',exact:true}).click();
+  await page.evaluate(()=>{
+    Object.defineProperty(document,'visibilityState',{value:'hidden',configurable:true});
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await expect(page.getByRole('button',{name:'Ouvir ficha',exact:true})).toBeVisible();
+  await page.evaluate(()=>{
+    Object.defineProperty(document,'visibilityState',{value:'visible',configurable:true});
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await page.getByRole('button',{name:'Ouvir ficha',exact:true}).click();
+  const antes=Number(await page.locator('html').getAttribute('data-voz-paradas'));
+  await page.getByRole('tab',{name:'Perfil',exact:true}).click();
+  await expect(page.getByRole('heading',{level:1,name:/Seu espaço na Mani/})).toBeVisible();
+  await expect.poll(async()=>Number(await page.locator('html').getAttribute('data-voz-paradas'))).toBeGreaterThan(antes);
+});
+
+test('voz indisponível não impede ler a ficha',async({page})=>{
+  await page.addInitScript(()=>Object.defineProperty(window,'speechSynthesis',{value:undefined,configurable:true}));
+  await page.goto('/medicamento/pfpb-losartana-potassica-50mg');
+  await expect(page.getByRole('button',{name:'Ouvir ficha',exact:true})).toBeDisabled();
+  await expect(page.getByText('A voz do sistema não está disponível neste navegador.',{exact:false})).toBeVisible();
+  await expect(page.getByRole('heading',{level:2,name:'O que levar',exact:true})).toBeVisible();
+});
+
+test('falha do mecanismo de voz oferece recuperação por texto',async({page})=>{
+  await page.addInitScript(()=>Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>[],cancel:()=>{},speak:(fala:SpeechSynthesisUtterance)=>{queueMicrotask(()=>fala.dispatchEvent(new Event('error')));}}}));
+  await page.goto('/medicamento/pfpb-losartana-potassica-50mg');
+  await page.getByRole('button',{name:'Ouvir ficha',exact:true}).click();
+  await expect(page.getByText('Não conseguimos iniciar ou continuar a voz.',{exact:false})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Ouvir ficha',exact:true})).toBeEnabled();
+  await expect(page.getByRole('heading',{level:2,name:'O que levar',exact:true})).toBeVisible();
+});
+
 test('pacote regional preserva versão íntegra após falha e permite remoção offline',async({page,context},info)=>{
   await page.goto('/farmacias?uf=MT&municipio=Rondon%C3%B3polis');
   await expect(page.getByText('Pacote salvo neste navegador.',{exact:false})).toBeVisible();

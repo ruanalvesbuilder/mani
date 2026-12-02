@@ -13,6 +13,8 @@ import { Botao, Campo, Carregando, Icone, Linha, Pagina, Texto, Vazio, s } from 
 import { MapaLocal } from './MapaLocal';
 import { CompartilharFicha } from './CompartilharFicha';
 import { OfflineUF } from './OfflineUF';
+import { OuvirFicha } from './OuvirFicha';
+import { leituraLocal } from './leitura-domain';
 
 export function SeletorUF({uf,mudar}:{uf:string;mudar:(v:string)=>void}) {
   const {cores}=useMani();
@@ -71,6 +73,7 @@ export function FichaRede() {
   if(!item)return <Pagina><Vazio titulo="Local não encontrado" detalhe={erro||'Volte à busca e escolha uma unidade da base atual.'}/></Pagina>;
   const destino=item.latitude!==null&&item.longitude!==null?`${item.latitude},${item.longitude}`:enderecoCompleto(item);
   return <Pagina><Texto tipo="small" cor={cores.secundario}>{tipoLocal[item.tipo]??'Unidade de saúde'} · {item.uf}</Texto><Texto tipo="title">{item.nome}</Texto><Texto>{enderecoCompleto(item)}</Texto>
+    <OuvirFicha texto={leituraLocal(item,dados?.consultado_em??redeMetadata.consultado_em)}/>
     {item.telefone?<Botao titulo={`Ligar: ${item.telefone}`} icone="call-outline" onPress={()=>abrir(telefoneUri(item.telefone!))}/>:<Texto tipo="small" cor={cores.secundario}>Telefone não informado nesta base.</Texto>}
     <MapaLocal local={item}/><Botao titulo="Traçar rota" icone="navigate-outline" onPress={()=>abrir(`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destino)}`)}/>
     <Texto>{item.tipo==='farmacia'?'Participante na lista consultada do Farmácia Popular. Confirme o estoque e as regras de retirada antes de sair.':'Unidade cadastrada no CNES que informa atendimento ao SUS. Confirme serviços, horários e condições de acesso com a unidade.'}</Texto>

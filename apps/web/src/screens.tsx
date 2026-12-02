@@ -13,6 +13,8 @@ import { redeMetadata } from './rede-domain';
 import { FONTE_HISTORIA, HISTORIA_MANI } from './voz';
 import { TransparenciaBase } from './TransparenciaBase';
 import { ChecklistRetirada } from './ChecklistRetirada';
+import { OuvirFicha } from './OuvirFicha';
+import { leituraMedicamento,leituraSoro } from './leitura-domain';
 import { Mascote } from './Mascote';
 import { useLocalizacaoAutomatica } from './LocalizacaoContext';
 
@@ -78,6 +80,7 @@ export function MedicamentoDetalhe() {
   if (!item) return <Pagina><Vazio titulo="Item não encontrado" detalhe="Volte à busca para consultar o elenco instalado." /></Pagina>;
   return <Pagina><Texto tipo="title">{item.apresentacao}</Texto><Texto cor={cores.secundario}>Este item consta no elenco consultado do Farmácia Popular. A apresentação e as condições da receita precisam corresponder às regras do programa.</Texto>
     <View style={[local.regiao, { backgroundColor: cores.suave }]}><Icone nome="checkmark-circle-outline" /><Texto tipo="label">Gratuito conforme as regras do programa</Texto></View>
+    <OuvirFicha texto={leituraMedicamento(item)}/>
     <ChecklistRetirada key={item.id} apresentacao={item.apresentacao}/>
     <FarmaciasDoMedicamento />
     <Fonte url={item.fonte} data={item.atualizado_em} /><Fonte url={FONTE_FARMACIA} data={CONSULTADO_EM} />
@@ -131,6 +134,7 @@ export function UnidadeDetalhe() {
   return <View style={{ flex: 1 }}><View style={[local.samuFixo, { backgroundColor: cores.perigoFundo }]}><Texto tipo="label" cor={cores.perigo}>Em emergência, ligue para o SAMU.</Texto><BotaoSAMU /></View><Pagina>
     <Texto tipo="title">{item.nome}</Texto><Texto tipo="heading">{item.municipio} · {item.uf}</Texto>
     <View style={s.grupo}><Texto>{item.endereco}</Texto><Texto>{item.telefone}</Texto><Botao titulo="Ligar para a unidade" icone="call-outline" onPress={() => abrir(telefoneUri(item.telefone))} /><Botao titulo="Buscar rota pelo endereço" tonal icone="navigate-outline" onPress={() => abrir(rotaEndereco(item))} /><Texto tipo="small" cor={cores.secundario}>Abre um mapa externo e exige internet. O endereço veio da lista oficial; coordenadas cadastrais consultadas no CNES. Confira o destino antes de seguir a rota.</Texto></View>
+    <OuvirFicha texto={leituraSoro(item)}/>
     <Botao titulo={salvos.includes(item.id) ? 'Remover dos salvos' : 'Salvar unidade neste dispositivo'} tonal disabled={!pronto} icone={salvos.includes(item.id) ? 'bookmark' : 'bookmark-outline'} onPress={() => alternarSalvo(item.id)} />
     <Vazio titulo="Referência não é confirmação de estoque" detalhe="Esta unidade aparece na lista oficial de atendimento. A Mani não confirma disponibilidade atual de soro, horários ou tempo de espera. Ligue antes de se deslocar, sem atrasar uma emergência." />
     <Fonte url={item.fonte} data={item.atualizado_em} pagina={item.fonte_pagina} />{item.coordenadas_fonte && <View style={s.grupo}><Texto tipo="small" cor={cores.secundario}>Coordenadas cadastrais CNES · consultadas em {dataBrasileira(item.coordenadas_consultado_em ?? CONSULTADO_EM)}{item.coordenadas_atualizado_em ? ` · cadastro atualizado em ${dataBrasileira(item.coordenadas_atualizado_em)}` : ''}</Texto><Botao titulo="Consultar cadastro CNES" tonal icone="open-outline" onPress={() => abrir(item.coordenadas_fonte!)} /></View>}<Texto tipo="small" cor={cores.secundario}>A data acima é da publicação da página que disponibiliza o arquivo, não de uma confirmação pela unidade. Consulta realizada em 01/12/2026.</Texto>
