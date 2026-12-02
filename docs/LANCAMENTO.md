@@ -75,7 +75,7 @@ Atualizador GitHub diário ativo, distinto do Site estático. A prévia privada 
 
 Antes de abrir o repositório, revisar dados, histórico e atribuições conforme [ECOSSISTEMA-MIT.md](ECOSSISTEMA-MIT.md). Nenhum projeto pesquisado ali foi automaticamente incorporado.
 
-Antes da distribuição pública, revisar condições das fontes e três lacunas integrais de aviso npm (jimp-compact, structured-headers, tr46), apesar do inventário de 479 dependências e 38 avisos com fontes/hashes já registrados. Ver [CANDIDATA.md](CANDIDATA.md), `THIRD_PARTY_NOTICES.txt`, `DEPENDENCIAS.json` e `../licenses/origens.json`. Os 20 projetos MIT pesquisados continuam candidatos, sem código transplantado nesta entrega.
+Antes da distribuição pública, revisar condições das fontes e duas lacunas integrais de aviso npm (jimp-compact, tr46), apesar do inventário de 480 dependências e 38 avisos com fontes/hashes já registrados. Ver [CANDIDATA.md](CANDIDATA.md), `THIRD_PARTY_NOTICES.txt`, `DEPENDENCIAS.json` e `../licenses/origens.json`. Os 20 projetos MIT pesquisados continuam candidatos, sem código transplantado nesta entrega.
 
 ## Plano das próximas entregas
 

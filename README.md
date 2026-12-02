@@ -129,7 +129,7 @@ A [situação da candidata](docs/CANDIDATA.md) separa validação técnica de la
 
 A [voz e história da Mani](docs/VOZ-DA-MANI.md) orientam a personagem acolhedora, direta e adulta. A origem da mandioca é apresentada como lenda, com referência Fiocruz; o guia local responde também a saudações e à história, sem autoridade clínica.
 
-Atribuições: [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt), [inventário de 480 dependências](docs/DEPENDENCIAS.json) e [38 avisos obtidos nas fontes com hashes](licenses/origens.json). Antes da distribuição pública, revisar as lacunas integrais de `jimp-compact`, `structured-headers` e `tr46` descritas na candidata. Os 20 projetos do estudo MIT são candidatos, sem código transplantado nesta entrega; código próprio permanece MIT.
+Atribuições: [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt), [inventário de 480 dependências](docs/DEPENDENCIAS.json) e [38 avisos obtidos nas fontes com hashes](licenses/origens.json). Antes da distribuição pública, revisar as lacunas integrais de `jimp-compact` e `tr46` descritas na candidata. Os 20 projetos do estudo MIT são candidatos, sem código transplantado nesta entrega; código próprio permanece MIT.
 
 ## Plano das próximas entregas
 

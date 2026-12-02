@@ -10,7 +10,17 @@ O inventário atual é da instalação **Windows x64, Node 24**, incluindo ferra
 
 Passar nessa checagem significa que os relatórios correspondem à instalação de referência e seus avisos coletados. Não significa que todas as licenças estão completas ou que a distribuição foi aprovada. As lacunas em `sem_arquivo_de_licenca` continuam visíveis.
 
-## Revisão das três lacunas em 02/12/2026
+## Estado atual após substituição de structured-headers
+
+O inventário continua com **480 dependências** e agora registra duas lacunas integrais: `jimp-compact@0.16.1` e `tr46@0.0.3`. `structured-headers@0.4.1` foi substituído por `0.5.0`, cujo pacote publicado inclui `LICENSE`; seu texto integral está em `THIRD_PARTY_NOTICES.txt`. O lockfile fixa o tarball e sua integridade. O hash do arquivo de licença e a evidência histórica permanecem em `licenses/origens/PENDENCIAS.json`.
+
+A substituição é um override **somente de `@expo/cli@58.1.22`**, pois a faixa original `^0.4.1` não inclui `0.5.0`. Não significa suporte oficial dessa combinação pelo Expo. Ao mudar a versão do CLI, reavaliar a resolução, os avisos e os testes. Não transplantamos o aviso novo para a versão antiga nem alteramos as outras dependências do lockfile.
+
+`npm run test:expo` verifica o consumidor real `getCodeSigningInfoAsync`: cabeçalho válido sem projeto EAS, rejeição de sintaxe/tipos incorretos, chave interna Expo Go e o formato de dicionário utilizado no manifesto. Os três testes não geram chaves nem usam credenciais; assinatura criptográfica/EAS e aparelho físico não estão homologados por eles. A CI executa esses testes nos jobs Windows e Linux. Instalação limpa, avisos, tipagem, exportações web/Android e regressão de navegador também foram conferidos.
+
+Fontes: [tarball publicado de 0.5.0](https://registry.npmjs.org/structured-headers/-/structured-headers-0.5.0.tgz) e [revisão informada pelo registro npm](https://github.com/evert/structured-header/tree/09da58dc435c943295be271e4ac829ad411906b6). A existência de um aviso nesse pacote não aprova toda a distribuição ou resolve as outras duas lacunas.
+
+## Registro histórico: três lacunas antes da substituição
 
 | Dependência instalada | Cadeia/resultado | Próximo passo |
 | --- | --- | --- |

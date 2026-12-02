@@ -26,7 +26,17 @@
     "proximo_passo": "Conferir avisos do wrapper e de todas as bibliotecas compactadas, ou substituir/remover a dependência antes de redistribuir o pacote. Não atribuir copyright do wrapper a Oliver Moran."
   },
   "structured-headers@0.4.1": {
-    "status": "pendente",
+    "status": "substituida",
+    "resolucao": {
+      "versao_instalada": "0.5.0",
+      "escopo": "Override restrito a @expo/cli@58.1.22; reavaliar ao atualizar o CLI.",
+      "fonte_pacote": "https://registry.npmjs.org/structured-headers/-/structured-headers-0.5.0.tgz",
+      "git_head_publicado": "09da58dc435c943295be271e4ac829ad411906b6",
+      "arquivo_licenca_no_pacote": "LICENSE",
+      "sha256_licenca": "e897643af2c5e3027bf40e8d254f92ec9f96b248aba160e7110d21862dbd684d",
+      "aviso_preservado": "THIRD_PARTY_NOTICES.txt",
+      "validacao": "tests/expo-headers.test.mjs; exportações web/Android e regressão de navegador. Não equivale a homologação de assinatura EAS ou aparelho físico."
+    },
     "licenca_declarada": "MIT",
     "motivo": "package.json da revisão publicada declara MIT e lista LICENSE no campo files, mas o arquivo não está presente no commit publicado nem na raiz do pacote instalado. Não há texto integral de licença verificável nessa revisão.",
     "evidencias": [
@@ -37,7 +47,7 @@
         "referencia": "f83b278e51d6b6cf565908342e0ca3f57f5b7bd1"
       }
     ],
-    "proximo_passo": "Obter do mantenedor o aviso aplicável a 0.4.1, ou atualizar/substituir a dependência por versão com texto de licença verificável."
+    "proximo_passo": "Manter a versão substituta testada e seu aviso integral. A revisão antiga permanece registrada apenas como evidência histórica; não aplicar retroativamente a ela o aviso da 0.5.0."
   },
   "tr46@0.0.3": {
     "status": "pendente",

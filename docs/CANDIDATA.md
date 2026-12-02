@@ -28,7 +28,7 @@ O manifesto da prévia privada está em `.openai/hosting.json`. `npm run build` 
 
 Código próprio: [MIT](../LICENSE), Ruan Alves. `THIRD_PARTY_NOTICES.txt` preserva avisos encontrados na árvore npm de produção instalada, incluindo ferramentas de build. `docs/DEPENDENCIAS.json` registra versões e arquivos; `licenses/origens.json` vincula avisos ausentes do pacote npm a fontes verificadas e hashes. Rubik mantém sua licença OFL. Materiais governamentais e mapas têm condições próprias.
 
-Três lacunas de aviso integral no empacotamento npm precisam de revisão antes da distribuição pública: `jimp-compact@0.16.1`, `structured-headers@0.4.1` e `tr46@0.0.3`. A ausência de arquivo no pacote não autoriza inventar um titular. Veja as evidências em `licenses/`. A licença raiz de ferramentas como Hermes não substitui os avisos adicionais dos binários.
+Duas lacunas de aviso integral no empacotamento npm precisam de revisão antes da distribuição pública: `jimp-compact@0.16.1` e `tr46@0.0.3`. `structured-headers` passou para `0.5.0`, com aviso integral publicado e override/testes específicos do Expo CLI; [método e limites](CONTROLE-DE-AVISOS.md). A ausência de arquivo no pacote não autoriza inventar um titular. Veja as evidências em `licenses/`. A licença raiz de ferramentas como Hermes não substitui os avisos adicionais dos binários.
 
 Os [20 projetos pesquisados](ECOSSISTEMA-MIT.md) são candidatos separados das dependências efetivamente usadas. Nenhum código foi transplantado desses candidatos nesta entrega.
 

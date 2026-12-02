@@ -3442,9 +3442,11 @@
     },
     {
       "nome": "structured-headers",
-      "versao": "0.4.1",
+      "versao": "0.5.0",
       "licenca": "MIT",
-      "avisos": []
+      "avisos": [
+        "LICENSE"
+      ]
     },
     {
       "nome": "styleq",
@@ -3840,7 +3842,6 @@
   ],
   "sem_arquivo_de_licenca": [
     "jimp-compact@0.16.1",
-    "structured-headers@0.4.1",
     "tr46@0.0.3"
   ]
 }
