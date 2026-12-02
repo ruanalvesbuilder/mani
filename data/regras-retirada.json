@@ -1,0 +1,23 @@
+{
+  "fonte": "https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular",
+  "consultado_em": "2026-12-02",
+  "revisao": "Conferência documental automatizada; revisão humana e teste prático pendentes.",
+  "documento": "Documento oficial com foto e CPF, ou documento de identidade que informe o CPF.",
+  "medicamento": [
+    "Receita médica dentro da validade, emitida pelo SUS ou por serviço particular."
+  ],
+  "fralda": [
+    "Prescrição, laudo ou atestado médico indicando a necessidade de fralda geriátrica para incontinência.",
+    "O acesso é para pessoa com 60 anos ou mais ou pessoa com deficiência. No caso de deficiência, o documento médico deve informar o CID."
+  ],
+  "absorvente": [
+    "Autorização do Programa Dignidade Menstrual, digital ou impressa, dentro da validade de 180 dias. Obtenha a autorização pelo Meu SUS Digital ou peça orientação na UBS.",
+    "O acesso depende dos critérios do Programa Dignidade Menstrual. Não é necessário apresentar receita médica para este item."
+  ],
+  "representante": [
+    "Para pessoa acamada ou impossibilitada de comparecer: leve a receita válida e os documentos do beneficiário e de quem vai representá-lo.",
+    "Para o beneficiário: documento com foto e CPF. Se for menor, a orientação oficial permite certidão de nascimento ou RG.",
+    "Para o representante: documento com foto e CPF e comprovação de representação. A fonte prevê sentença judicial, procuração pública, procuração particular com firma reconhecida ou assinatura eletrônica, ou identidade civil que comprove responsabilidade pelo menor.",
+    "A procuração deve dar plenos poderes ou poderes específicos para obter medicamentos ou fraldas pelo PFPB. Confira com a farmácia qual comprovação se aplica ao seu caso."
+  ]
+}

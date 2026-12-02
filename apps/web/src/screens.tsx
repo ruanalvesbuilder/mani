@@ -12,6 +12,7 @@ import { AssinaturaMarca } from './Brand';
 import { redeMetadata } from './rede-domain';
 import { FONTE_HISTORIA, HISTORIA_MANI } from './voz';
 import { TransparenciaBase } from './TransparenciaBase';
+import { ChecklistRetirada } from './ChecklistRetirada';
 import { Mascote } from './Mascote';
 import { useLocalizacaoAutomatica } from './LocalizacaoContext';
 
@@ -75,13 +76,9 @@ export function MedicamentoDetalhe() {
   const { cores, abrir } = useMani();
   const item = medicamentos.find(m => m.id === params.id);
   if (!item) return <Pagina><Vazio titulo="Item não encontrado" detalhe="Volte à busca para consultar o elenco instalado." /></Pagina>;
-  const absorvente = item.apresentacao.includes('absorvente'), fralda = item.apresentacao.includes('fralda');
   return <Pagina><Texto tipo="title">{item.apresentacao}</Texto><Texto cor={cores.secundario}>Este item consta no elenco consultado do Farmácia Popular. A apresentação e as condições da receita precisam corresponder às regras do programa.</Texto>
     <View style={[local.regiao, { backgroundColor: cores.suave }]}><Icone nome="checkmark-circle-outline" /><Texto tipo="label">Gratuito conforme as regras do programa</Texto></View>
-    <View style={s.grupo}><Texto tipo="heading">O que levar</Texto><Texto>Documento oficial com foto e CPF.</Texto><Texto>{absorvente ? 'Autorização do Programa Dignidade Menstrual, emitida no Meu SUS Digital. Confira os critérios de acesso na fonte oficial.' : 'Receita médica dentro da validade, emitida pelo SUS ou por serviço particular.'}</Texto>
-      {fralda && <Texto>Para fraldas: idade a partir de 60 anos ou pessoa com deficiência, com prescrição, laudo ou atestado que indique a necessidade. Há documentação específica para pessoas com deficiência.</Texto>}
-      <Texto tipo="small" cor={cores.secundario}>Representantes, menores e pessoas impossibilitadas de comparecer têm regras próprias. Confira a orientação oficial antes de sair.</Texto>
-    </View>
+    <ChecklistRetirada key={item.id} apresentacao={item.apresentacao}/>
     <FarmaciasDoMedicamento />
     <Fonte url={item.fonte} data={item.atualizado_em} /><Fonte url={FONTE_FARMACIA} data={CONSULTADO_EM} />
   </Pagina>;

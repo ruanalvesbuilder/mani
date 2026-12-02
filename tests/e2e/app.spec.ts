@@ -2,6 +2,38 @@ import { expect, test } from '@playwright/test';
 import redeMetadata from '../../data/rede-metadata.json';
 import { readFileSync } from 'node:fs';
 
+test('antes de sair separa documentos e não persiste a marcação',async({page},info)=>{
+  await page.goto('/medicamento/pfpb-losartana-potassica-50mg');
+  await expect(page.getByRole('heading',{level:2,name:'Antes de sair',exact:true})).toBeVisible();
+  const receita=page.getByRole('checkbox',{name:/Receita médica dentro da validade/});
+  await expect(receita).not.toBeChecked();
+  await receita.click();
+  await expect(receita).toBeChecked();
+  await receita.click();
+  await expect(receita).not.toBeChecked();
+  await receita.click();
+  await page.getByRole('button',{name:'Vou retirar para outra pessoa',exact:true}).click();
+  await expect(page.getByText(/Para pessoa acamada ou impossibilitada/)).toBeVisible();
+  await expect(page.getByRole('button',{name:'Ocultar regras para representantes',exact:true})).toHaveAttribute('aria-expanded','true');
+  await page.screenshot({path:`artifacts/antes-de-sair-${info.project.name}.png`,fullPage:true});
+  await page.reload();
+  await expect(page.getByRole('checkbox',{name:/Receita médica dentro da validade/})).not.toBeChecked();
+  await page.setViewportSize({width:320,height:740});
+  const representar=page.getByRole('button',{name:'Vou retirar para outra pessoa',exact:true});
+  const caixa=await representar.boundingBox();
+  expect(caixa!.x+caixa!.width).toBeLessThanOrEqual(320);
+  const texto=await representar.getByText('Vou retirar para outra pessoa',{exact:true}).boundingBox();
+  expect(texto!.x+texto!.width).toBeLessThanOrEqual(caixa!.x+caixa!.width);
+  await page.goto('/medicamento/pfpb-absorvente-higienico');
+  await expect(page.getByRole('checkbox',{name:/Autorização do Programa Dignidade Menstrual/})).toBeVisible();
+  await expect(page.getByRole('checkbox',{name:/Receita médica dentro da validade/})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Vou retirar para outra pessoa',exact:true})).toHaveCount(0);
+  await page.goto('/medicamento/pfpb-fralda-geriatrica');
+  await expect(page.getByRole('checkbox',{name:/Prescrição, laudo ou atestado/})).toBeVisible();
+  await expect(page.getByRole('checkbox',{name:/60 anos ou mais/})).toBeVisible();
+  await expect(page.getByText(/consultadas em 02\/12\/2026/)).toBeVisible();
+});
+
 test('compartilhar ficha permite copiar quando integração não está disponível',async({page})=>{
   await page.addInitScript(()=>{
     Object.defineProperty(navigator,'share',{value:undefined,configurable:true});
@@ -68,7 +100,7 @@ test('início, cinco abas, busca com erro e documento de retirada', async ({ pag
   await page.getByRole('button', { name: /cloridrato de metformina 850mg/ }).click();
   await expect(page.getByText('O que levar', { exact: true })).toBeVisible();
   await expect(page.getByRole('tab')).toHaveCount(5);
-  await expect(page.getByText('Documento oficial com foto e CPF.', { exact: true })).toBeVisible();
+  await expect(page.getByRole('checkbox',{name:'Documento oficial com foto e CPF, ou documento de identidade que informe o CPF.',exact:true})).toBeVisible();
   await page.screenshot({ path: `artifacts/mani-${info.project.name}-medicamento.png`, fullPage: true });
   await page.getByRole('tab', { name: 'Locais', exact: true }).click();
   await expect(page.getByRole('textbox', { name: 'Município', exact: true })).toBeVisible();

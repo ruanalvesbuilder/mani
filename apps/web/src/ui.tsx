@@ -17,7 +17,7 @@ export function Botao({ titulo, onPress, icone, tonal = false, perigo = false, d
   const { cores,escuro } = useMani(); const fundo = perigo ? cores.perigo : tonal ? cores.suave : cores.primario;
   const cor = tonal ? cores.texto : perigo ? cores.superficie : cores.branco;
   return <Pressable accessibilityRole="button" accessibilityLabel={titulo} accessibilityState={{ disabled,expanded:expandido }} aria-expanded={expandido} disabled={disabled} onPress={onPress} style={({ pressed }) => [s.botao, !disabled&&!tonal&&relevo(escuro), { backgroundColor: fundo, opacity: disabled ? .5 : pressed ? .85 : 1,transform:[{translateY:pressed?1:0}] }]}>
-    {icone && <Icone nome={icone} cor={cor} tamanho={20} />}<Texto tipo="label" cor={cor}>{titulo}</Texto>
+    {icone && <Icone nome={icone} cor={cor} tamanho={20} />}<View style={{flexShrink:1}}><Texto tipo="label" cor={cor}>{titulo}</Texto></View>
   </Pressable>;
 }
 export function Campo({ valor, mudar, placeholder, label }: { valor: string; mudar: (v: string) => void; placeholder: string; label: string }) {
