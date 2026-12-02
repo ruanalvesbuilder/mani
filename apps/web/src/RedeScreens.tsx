@@ -20,7 +20,7 @@ export function SeletorUF({uf,mudar}:{uf:string;mudar:(v:string)=>void}) {
 export function EscolherTipo({valor,mudar,farmacias=false}:{valor:string;mudar:(v:string)=>void;farmacias?:boolean}) {
   const {cores}=useMani();
   const opcoes=farmacias?[['','Todas as farmácias']]:[['','Todos'],['ubs','UBS'],['urgencia','Pronto atendimento'],['hospital','Hospitais'],['hemoterapia','Hemoterapia'],['imunizacao','Imunização']];
-  return <View style={s.row}>{opcoes.map(([v,t])=><Pressable key={v} accessibilityRole="button" accessibilityLabel={`Filtrar ${t}`} accessibilityState={{selected:valor===v}} onPress={()=>mudar(v)} style={{paddingHorizontal:16,paddingVertical:12,minHeight:48,borderRadius:24,backgroundColor:valor===v?cores.primario:cores.suave}}><Texto tipo="label" cor={valor===v?cores.branco:cores.texto}>{t}</Texto></Pressable>)}</View>;
+  return <View style={s.row}>{opcoes.map(([v,t])=><Pressable key={v} accessibilityRole="button" accessibilityLabel={`Filtrar ${t}`} accessibilityState={{selected:valor===v}} aria-pressed={valor===v} onPress={()=>mudar(v)} style={{paddingHorizontal:16,paddingVertical:12,minHeight:48,borderRadius:24,backgroundColor:valor===v?cores.primario:cores.suave}}><Texto tipo="label" cor={valor===v?cores.branco:cores.texto}>{t}</Texto></Pressable>)}</View>;
 }
 
 export function RedeNacional({ farmacias=false }: {farmacias?:boolean}) {

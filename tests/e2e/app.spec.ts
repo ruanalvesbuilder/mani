@@ -40,6 +40,8 @@ test('soro não afirma estoque nem inventa atendimento para lagarta', async ({ p
   await page.goto('/soro');
   await expect(page.getByRole('button', { name: '192', exact: true })).toBeVisible();
   await page.getByRole('radio', { name: 'Lagarta', exact: true }).click();
+  await expect(page.getByRole('radio',{name:'Lagarta',exact:true})).toBeChecked();
+  await expect(page.getByRole('radio',{name:'Cobra',exact:true})).not.toBeChecked();
   await expect(page.getByText('Referências para lagarta ainda não verificadas')).toBeVisible();
   await page.getByRole('radio', { name: 'Cobra', exact: true }).click();
   await page.getByRole('textbox', { name: 'Filtrar por município' }).fill('cidade inexistente');
@@ -80,6 +82,8 @@ test('localização automática mostra referências próximas sem digitar a cida
   await expect(page.getByRole('button', { name: /CIATOX/ })).toBeVisible();
   await page.getByRole('tab', { name: 'Locais', exact: true }).click();
   await expect(page.getByRole('combobox', {name:'Estado'})).toHaveValue('MT');
+  await expect(page.getByRole('button',{name:'Filtrar Todos',exact:true})).toHaveAttribute('aria-pressed','true');
+  await expect(page.getByRole('button',{name:'Filtrar UBS',exact:true})).toHaveAttribute('aria-pressed','false');
   await expect(page.getByRole('textbox', {name:'Município',exact:true})).toHaveValue('Cuiabá');
   const unidades = page.getByRole('button').filter({ hasText: /km em linha reta/ });
   await expect(unidades.first()).toBeVisible();
@@ -137,6 +141,11 @@ test('medicamento abre farmácias, endereço e mapa dentro da Mani',async({page,
  await expect(page.getByText(/farmácias participantes/).last()).toBeVisible();
  if(info.project.name==='desktop'){
    await expect(page.locator('iframe')).toHaveCount(1);
+   const linhas=page.getByRole('button').filter({hasText:/Rondonópolis ·/i});
+   await expect(linhas.first()).toHaveAttribute('aria-pressed','true');
+   await linhas.nth(1).click();
+   await expect(linhas.nth(1)).toHaveAttribute('aria-pressed','true');
+   await expect(linhas.first()).toHaveAttribute('aria-pressed','false');
    await page.getByRole('button',{name:'Ver ficha completa',exact:true}).click();
  }else await page.getByRole('button').filter({hasText:/Rondonópolis ·/i}).first().click();
  await expect(page.getByRole('button',{name:'Traçar rota',exact:true})).toBeVisible();
