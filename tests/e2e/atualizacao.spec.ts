@@ -31,7 +31,11 @@ async function servidor(){
  });
  await new Promise<void>(resolve=>server.listen(0,'127.0.0.1',resolve));
  const endereco=server.address();if(!endereco||typeof endereco==='string')throw new Error('Porta não disponível');
- return {url:`http://127.0.0.1:${endereco.port}`,mudar:(erro=false)=>{nova=true;falhar=erro;},fechar:()=>new Promise<void>((resolve,reject)=>server.close(erro=>erro?reject(erro):resolve()))};
+ return {url:`http://127.0.0.1:${endereco.port}`,mudar:(erro=false)=>{nova=true;falhar=erro;},fechar:()=>new Promise<void>((resolve,reject)=>{
+   // Depois de fechar a página, o worker ainda pode manter conexões da origem.
+   // Parar novas aceitações antes de encerrar as conexões desta fixture isolada.
+   server.close(erro=>erro?reject(erro):resolve());server.closeAllConnections();
+ })};
 }
 
 test('nova versão preserva conversa até reabrir e mantém pacote regional offline',async({page,context},info)=>{
@@ -83,7 +87,7 @@ test('nova versão preserva conversa até reabrir e mantém pacote regional offl
   const cachesSalvos=await page.evaluate(()=>caches.keys());
   expect(cachesSalvos).toContain('mani-rede-pacotes-v1');expect(cachesSalvos).toContain('mani-fffffffffff2');
   expect(cachesSalvos.filter(k=>/^mani-[a-f0-9]{12}$/.test(k))).toHaveLength(2);
- }finally{await context.setOffline(false);await page.close();await s.fechar();}
+ }finally{await context.setOffline(false);await page.close();await test.step('encerrar servidor isolado de atualização',()=>s.fechar());}
 });
 
 test('instalação incompleta preserva a versão anterior para consulta offline',async({page,context})=>{
@@ -96,5 +100,5 @@ test('instalação incompleta preserva a versão anterior para consulta offline'
   await context.setOffline(true);await page.goto(s.url+'/buscar');
   await page.getByRole('textbox',{name:'Nome ou princípio ativo'}).fill('losartana');
   await expect(page.getByText('1 item encontrado',{exact:true})).toBeVisible();
- }finally{await context.setOffline(false);await page.close();await s.fechar();}
+ }finally{await context.setOffline(false);await page.close();await test.step('encerrar servidor isolado de atualização',()=>s.fechar());}
 });
