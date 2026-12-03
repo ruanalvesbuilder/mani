@@ -21,8 +21,8 @@ for(const tema of ['light','dark'] as const)test(`contraste forçado ${tema} pre
     if(await campo.evaluate(el=>el===document.activeElement)){alcançou=true;break;}
   }
   expect(alcançou).toBe(true);
-  await expect(campo).toHaveCSS('outline-style','solid');
-  await expect(campo).toHaveCSS('outline-width','3px');
+  await expect(campo.locator('..')).toHaveCSS('outline-style','solid');
+  await expect(campo.locator('..')).toHaveCSS('outline-width','3px');
   await page.keyboard.type('losartana');await page.keyboard.press('Tab');
   const resultado=page.getByRole('button',{name:/losartana potássica 50mg/});
   await expect(resultado).toBeFocused();

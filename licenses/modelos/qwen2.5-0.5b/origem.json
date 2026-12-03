@@ -1,0 +1,9 @@
+{
+  "modelo": "qwen2.5:0.5b",
+  "manifesto_prefixo": "a8b0c5157701",
+  "fonte": "https://ollama.com/library/qwen2.5:0.5b",
+  "licenca": "Apache-2.0",
+  "coleta": "ollama show --license qwen2.5:0.5b",
+  "sha256_licenca": "c156170b718ec29139d3653d40ed1986fd92fb7e0959b5c71f3c48f62e6636f4",
+  "observacao": "Modelo opcional baixado no servidor; pesos não incorporados ao app nem ao Git. Revalidar ao atualizar o modelo."
+}

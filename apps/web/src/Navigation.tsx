@@ -44,9 +44,9 @@ function MenuLateral({ativa,recolhido}:{ativa:keyof TabParams;recolhido:boolean}
   const {cores,escuro,abrir,escalaTexto}=useMani();
   const {height}=useWindowDimensions();
   const ir=(nome:keyof TabParams)=>{if(ref.isReady())ref.dispatch(StackActions.popTo('Principal',{screen:nome}));};
-  return <View nativeID="mani-menu" accessibilityLabel="Menu lateral" style={{width:(recolhido?88:232)*escalaTexto,height:Math.max(0,height-24),minHeight:0,marginVertical:12,marginLeft:12,flexShrink:0,backgroundColor:cores.superficie,borderRightWidth:1,borderColor:cores.linha}}><ScrollView style={{flex:1,minHeight:0}} contentContainerStyle={{padding:recolhido?12:20,gap:24,flexGrow:1}}>
+  return <View nativeID="mani-menu" accessibilityLabel="Menu lateral" style={{width:(recolhido?88:280)*escalaTexto,height:Math.max(0,height-24),minHeight:0,marginVertical:12,marginLeft:12,flexShrink:0,backgroundColor:cores.superficie,borderRightWidth:1,borderColor:cores.linha}}><ScrollView style={{flex:1,minHeight:0}} contentContainerStyle={{padding:recolhido?12:20,gap:16,flexGrow:1}}>
     <View style={{paddingVertical:12,alignItems:recolhido?'center':'flex-start'}}>{recolhido?<SimboloMani escuro={escuro} tamanho={40}/>:<AssinaturaMarca escuro={escuro}/>}</View>
-    <View accessibilityRole="tablist" style={{gap:8}}>{abasVisiveis.filter(n=>n!=='Perfil').map(nome=><Pressable {...dicaWeb(nome==='Mani'?'Fale com a Mani':nome==='Inicio'?'Início':nome)} key={nome} accessibilityRole="tab" accessibilityLabel={nome==='Inicio'?'Início':nome} aria-selected={ativa===nome} onPress={()=>ir(nome)} style={({pressed})=>({minHeight:52,padding:14,borderRadius:14,gap:recolhido?0:12,flexDirection:'row',alignItems:'center',justifyContent:recolhido?'center':'flex-start',backgroundColor:ativa===nome||pressed?cores.suave:'transparent'})}>{nome==='Mani'?<SimboloMani escuro={escuro}/>:<Icone nome={icones[nome][ativa===nome?1:0]}/>}{!recolhido&&<Text style={{fontFamily:ativa===nome?'ManiTitulo':'ManiTexto',fontSize:16*escalaTexto,lineHeight:22*escalaTexto,flexShrink:1,color:cores.texto}}>{nome==='Inicio'?'Início':nome==='Mani'?'Fale com a Mani':nome}</Text>}</Pressable>)}</View>
+    <View accessibilityRole="tablist" style={{gap:4}}>{abasVisiveis.filter(n=>n!=='Perfil').map(nome=><Pressable {...dicaWeb(nome==='Mani'?'Fale com a Mani':nome==='Inicio'?'Início':nome)} key={nome} accessibilityRole="tab" accessibilityLabel={nome==='Inicio'?'Início':nome} aria-selected={ativa===nome} onPress={()=>ir(nome)} style={({pressed})=>({minHeight:48,padding:12,borderRadius:14,gap:recolhido?0:12,flexDirection:'row',alignItems:'center',justifyContent:recolhido?'center':'flex-start',backgroundColor:ativa===nome||pressed?cores.suave:'transparent'})}>{nome==='Mani'?<SimboloMani escuro={escuro}/>:<Icone nome={icones[nome][ativa===nome?1:0]}/>}{!recolhido&&<Text style={{fontFamily:ativa===nome?'ManiTitulo':'ManiTexto',fontSize:16*escalaTexto,lineHeight:22*escalaTexto,flexShrink:1,color:cores.texto}}>{nome==='Inicio'?'Início':nome==='Mani'?'Fale com a Mani':nome}</Text>}</Pressable>)}</View>
     <View style={{borderTopWidth:1,borderColor:cores.linha,paddingTop:16,gap:8}}>{[
       {nome:'Vacinação',icone:'medkit-outline',tela:'Vacinas'},
       {nome:'Campanhas',icone:'calendar-outline',tela:'Campanhas'},
@@ -95,13 +95,13 @@ export function Navigation() {
       setTelaAtual(estado?.routes[estado.index]?.name??'Principal');
       const principal = estado?.routes.find(r => r.name === 'Principal');
       const aba = principal?.state?.routes[principal.state.index ?? 0]?.name;
-      if (aba && aba in icones) setAtiva(aba==='Salvos'?'Perfil':aba as keyof TabParams);
+      if (estado?.routes[estado.index]?.name === 'Principal' && aba && aba in icones) setAtiva(aba==='Salvos'?'Perfil':aba as keyof TabParams);
       else if (estado) setAtiva(abaDaFicha[estado.routes[estado.index]?.name] ?? 'Inicio');
     }} onStateChange={estado => {
       setTelaAtual(estado?.routes[estado.index]?.name??'Principal');
       const principal = estado?.routes.find(r => r.name === 'Principal');
       const aba = principal?.state?.routes[principal.state.index ?? 0]?.name;
-      if (aba && aba in icones) setAtiva(aba==='Salvos'?'Perfil':aba as keyof TabParams);
+      if (estado?.routes[estado.index]?.name === 'Principal' && aba && aba in icones) setAtiva(aba==='Salvos'?'Perfil':aba as keyof TabParams);
       else if (estado) setAtiva(abaDaFicha[estado.routes[estado.index]?.name] ?? 'Inicio');
     }} theme={{ ...base, colors: { ...base.colors, primary: cores.primario, background: cores.fundo, card: cores.superficie, text: cores.texto, border: cores.linha } }} linking={{
       prefixes: ['mani://'], config: { screens: { Principal: { screens: { Inicio: '', Locais: 'locais', Mani:'mani', Buscar: 'buscar', Salvos: 'salvos', Perfil: 'perfil' } }, Soro: 'soro', Medicamento: 'medicamento/:id', Unidade: 'unidade/:id', Fontes: 'fontes', Privacidade: 'privacidade', Expansao: 'sobre',Farmacias:'farmacias',Rede:'rede',LocalRede:'local/:uf/:id',Contatos:'contatos',Vacinas:'vacinas',Campanhas:'campanhas',CompararChat:'comparar-chat' } },

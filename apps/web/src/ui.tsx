@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ActivityIndicator, Animated, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, Animated, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useMani } from './context';
 import { relevo, usePressao, superficieVidro } from './efeitos';
@@ -21,7 +21,7 @@ export function Botao({ titulo, onPress, icone, tonal = false, perigo = false, d
   </Pressable>;
 }
 export function Campo({ valor, mudar, placeholder, label }: { valor: string; mudar: (v: string) => void; placeholder: string; label: string }) {
-  const { cores,escalaTexto } = useMani(); return <View style={{ gap: 8 }}><Texto tipo="label">{label}</Texto><View style={[s.campo, { borderColor: cores.linha, backgroundColor: cores.superficie }]}><Icone nome="search-outline" tamanho={21} /><TextInput accessibilityLabel={label} placeholder={placeholder} placeholderTextColor={cores.secundario} value={valor} onChangeText={mudar} style={[s.input, { color: cores.texto,fontFamily:'ManiTexto',fontSize:17*escalaTexto,minWidth:0 }]} autoCorrect={false} maxLength={100} /></View></View>;
+  const { cores,escalaTexto } = useMani(); return <View style={{ gap: 8 }}><Texto tipo="label">{label}</Texto><View {...(Platform.OS==='web'?{dataSet:{'mani-campo':'busca'}}:{})} style={[s.campo, { borderColor: cores.linha, backgroundColor: cores.superficie }]}><Icone nome="search-outline" tamanho={21} /><TextInput accessibilityLabel={label} placeholder={placeholder} placeholderTextColor={cores.secundario} value={valor} onChangeText={mudar} style={[s.input, { color: cores.texto,fontFamily:'ManiTexto',fontSize:17*escalaTexto,minWidth:0 }]} autoCorrect={false} maxLength={100} /></View></View>;
 }
 export function AtalhoServico({titulo,detalhe,icone,onPress}:{titulo:string;detalhe:string;icone:IconeNome;onPress:()=>void}) {
   const {cores,escuro}=useMani(),toque=usePressao();
@@ -32,7 +32,7 @@ export function Pagina({ children, atualizar = false }: React.PropsWithChildren<
   const { cores, atualizar: reler } = useMani(); const [carregando, setCarregando] = useState(false);
   const refresh = async () => { setCarregando(true); await reler(); setCarregando(false); };
   return <ScrollView style={{ flex: 1, backgroundColor: cores.fundo }} keyboardShouldPersistTaps="handled" contentContainerStyle={s.conteudo} refreshControl={atualizar ? <RefreshControl refreshing={carregando} onRefresh={refresh} tintColor={cores.primario} /> : undefined}>
-    <View style={[s.miolo,{maxWidth:width>=1000?1160:920}]}>{children}<View style={[s.aviso, { borderTopColor: cores.linha }]}><Texto tipo="small" cor={cores.secundario}>Não é orientação médica. Em uma emergência, ligue 192. Mani é um projeto independente.</Texto></View></View>
+    <View style={[s.miolo,{maxWidth:width>=1000?'100%':920}]}>{children}<View style={[s.aviso, { borderTopColor: cores.linha }]}><Texto tipo="small" cor={cores.secundario}>Não é orientação médica. Em uma emergência, ligue 192. Mani é um projeto independente.</Texto></View></View>
   </ScrollView>;
 }
 export function Linha({ titulo, detalhe, icone, onPress, selecionada }: { titulo: string; detalhe: string; icone: IconeNome; onPress: () => void; selecionada?:boolean }) {
@@ -51,7 +51,7 @@ export const s = StyleSheet.create({
   label: { fontSize: 16, lineHeight: 23, fontWeight: '600' },
   botao: { minHeight: 50, paddingHorizontal: 18, paddingVertical: 12, borderRadius: 14, flexDirection: 'row', gap: 10, alignItems: 'center', justifyContent: 'center' },
   campo: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: 14, paddingHorizontal: 14, gap: 10 },
-  input: { minHeight: 54, flex: 1, fontSize: 17, paddingVertical: 12 },
+  input: { minHeight: 54, minWidth:0, flex: 1, fontSize: 17, paddingVertical: 12 },
   aviso: { borderTopWidth: 1, paddingTop: 18, marginTop: 12 },
   linha: { minHeight: 86, flexDirection: 'row', gap: 14, alignItems: 'center', borderBottomWidth: 1, paddingVertical: 16 },
   iconeLinha: { width: 48, height: 48, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },

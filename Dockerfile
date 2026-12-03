@@ -16,6 +16,7 @@ LABEL org.opencontainers.image.title="Mani web" \
       org.opencontainers.image.revision=$MANI_REVISAO
 ENV XDG_CONFIG_HOME=/tmp/caddy-config XDG_DATA_HOME=/tmp/caddy-data
 COPY deploy/Caddyfile /etc/caddy/Caddyfile
+COPY deploy/rotas-mani.caddy /etc/caddy/rotas-mani.caddy
 COPY --from=build --chown=10001:10001 /mani/apps/web/dist /srv
 USER 10001:10001
 EXPOSE 8080

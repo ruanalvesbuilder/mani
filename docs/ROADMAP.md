@@ -4,6 +4,8 @@ Atualizado em 02/12/2026. Visão confirmada pelo mantenedor: um aplicativo gratu
 
 **Fechamento desta rodada:** por orientação do mantenedor, encerrar após contornos, menu responsivo/recolhível e efeitos de vidro. Novas funcionalidades permanecem planejadas, sem início automático. [Entrega visual e critérios que continuam abertos](AJUSTES-FINAIS-E-PAUSA.md).
 
+Rodada adicional autorizada: menu de 280px e conteúdo amplo, seletores próprios, retirada do bloco offline da busca e IA pequena testada apenas no Docker local. A geração livre de conteúdo de saúde foi descartada após erro real do modelo; a IA só acrescenta acolhimento, com passos fixos e urgência pelo guia. [Instalação, evidências e limites](IA-LOCAL-E-AJUSTES-FINAIS.md). Ao registrar esta entrega, parar novamente; VPS e demais integrações não serão iniciadas automaticamente.
+
 ## Os três ciclos
 
 O projeto continua com **3 ciclos por entrega**: base → produto → lançamento. Novos módulos entram em entregas posteriores, cada uma percorrendo os mesmos ciclos. Não há prazo de calendário prometido: dados, revisão de saúde e teste prático determinam a passagem.

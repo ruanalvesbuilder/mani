@@ -19,5 +19,9 @@ apps/web/.expo/
 !scripts/preparar_web.mjs
 !deploy/
 !deploy/Caddyfile
+!deploy/rotas-mani.caddy
+!services/
+!services/ia/
+!services/ia/servidor.mjs
 **/.env*
 **/*.log

@@ -12,7 +12,7 @@ Consulta interna de 41 itens Farmácia Popular, farmácias participantes, rede C
 
 - Tipagem TypeScript e dezoito testes de regras/API passaram.
 - Trinta e seis testes Python passaram, incluindo integridade dos 27 pacotes regionais, hashes de avisos e recuperação das saídas em falhas da atualização.
-- Noventa e sete testes de navegador passaram localmente e na CI: 89 Chromium e oito de compatibilidade selecionada Firefox/WebKit. Há três omissões de plataforma: uma verificação exclusivamente mobile no projeto desktop e dois cenários de zoom desktop na configuração móvel. Incluem localização negada, geolocalização paulista, cache offline, chat, medicamentos, ficha/mapa, campanhas, transparência e estados acessíveis. [Cobertura entre motores](COMPATIBILIDADE.md) e [compartilhamento dos módulos](COMPARTILHAR-MODULOS.md).
+- Cento e cinco testes de navegador passaram localmente: 97 Chromium e oito de compatibilidade selecionada Firefox/WebKit. Há três omissões de plataforma: uma verificação exclusivamente mobile no projeto desktop e dois cenários de zoom desktop na configuração móvel. Incluem localização negada, geolocalização paulista, cache offline, chat, medicamentos, ficha/mapa, campanhas, transparência e estados acessíveis. [Cobertura entre motores](COMPATIBILIDADE.md) e [compartilhamento dos módulos](COMPARTILHAR-MODULOS.md).
 - Exportação web e bundle Android foram gerados. Bundle não é APK/AAB assinado.
 - Rodadas anteriores receberam parecer independente **ship**. O refinamento posterior de superfícies e conversa foi conferido localmente, sem um novo parecer independente. Isso não certifica o conteúdo do provedor de mapas nem constitui auditoria completa de acessibilidade.
 - `npm audit --omit=dev --audit-level=low` não apontou vulnerabilidades conhecidas no momento da conferência. Não é garantia permanente.
@@ -37,3 +37,5 @@ Os [20 projetos pesquisados](ECOSSISTEMA-MIT.md) são candidatos separados das d
 Homologação por amostra e revisão profissional do conteúdo de saúde; revisão das condições das fontes e das lacunas de avisos; Android físico, acessibilidade e build assinado; domínio e operação com atualização/alerta/rollback; publicação e conferência na URL final. Esses itens permanecem em [LANCAMENTO.md](LANCAMENTO.md) e [ROADMAP.md](ROADMAP.md), sem alegar acesso pessoal ao SUS ou parceria inexistente.
 
 Rodada visual encerrada e desenvolvimento pausado por solicitação do mantenedor, após menu/contornos/efeitos. [Capturas e limites](AJUSTES-FINAIS-E-PAUSA.md). A disponibilidade da prévia não encerra os critérios públicos acima.
+
+IA opcional local e ajustes finais adicionais: [escopo, teste real e limitações](IA-LOCAL-E-AJUSTES-FINAIS.md). Não há servidor de IA hospedado. Encerramento renovado por solicitação do mantenedor.

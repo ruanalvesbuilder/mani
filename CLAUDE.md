@@ -52,7 +52,7 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
 
 Visão confirmada: utilidade pública de saúde para população geral, navegador e celular. Novos módulos em docs/ROADMAP.md. Repositório permanece privado.
 
-Estado técnico da candidata: tipagem + 18 TS, 36 Python e 97 E2E aprovados; conferência visual local; web e bundle Android exportados. Os três ciclos permanecem abertos para aparelho físico, revisão de saúde, acessibilidade, APK/AAB assinado, backend e integrações autorizadas. Consultar docs/VOZ-DA-MANI.md e docs/CANDIDATA.md. Inventário de 480 dependências e 38 avisos de fontes com hashes registrados; revisar lacunas de jimp-compact e tr46 antes de distribuição pública.
+Estado técnico da candidata: tipagem + 18 TS, 36 Python e 105 E2E aprovados; conferência visual local; web e bundle Android exportados. Os três ciclos permanecem abertos para aparelho físico, revisão de saúde, acessibilidade, APK/AAB assinado, backend e integrações autorizadas. Consultar docs/VOZ-DA-MANI.md e docs/CANDIDATA.md. Inventário de 480 dependências e 38 avisos de fontes com hashes registrados; revisar lacunas de jimp-compact e tr46 antes de distribuição pública.
 
 Verificação web de versão implementada com página aberta/conectada, limite explícito de 24h, ação manual em Fontes e aviso adiável. Preserva conversa até reabrir e mantém cache anterior/regional. Não é deploy automático nem sincronização fechada/offline; ver docs/VERIFICACAO-DE-VERSAO.md e o Estado de AGENTS.md.
 
@@ -67,3 +67,5 @@ Compartilhamento de medicamento/soro com fonte/data, limites e cópia manual ent
 Resumo operacional do atualizador distingue fonte, commit e deploy. Execução 47024597660 e CI da base d7b685c aprovadas; 36 Python, 18 regras, 93 E2E e 27 verificações Docker. Base/prévia conferidas em 03/12 UTC; consulta sem mudança cadastral. Ver docs/ATUALIZACAO-SEGURA.md.
 
 PAUSA SOLICITADA PELO MANTENEDOR: encerrar após contornos, menu lateral recolhível/responsivo e vidro. Revisão b03c723 publicada e CI 47027059335 aprovada com 97 E2E. Aplicativo continua disponível; novas funcionalidades só após retomada explícita. Ideias e critérios públicos pendentes em docs/ROADMAP.md e docs/AJUSTES-FINAIS-E-PAUSA.md. Não perseguir a antiga contagem de commits como condição desta rodada.
+
+ENCERRAMENTO ADICIONAL SOLICITADO: menu 280px/conteúdo amplo, seletores web próprios, gestão offline apenas em Fontes e IA opcional no Docker local concluídos. Qwen2.5 0.5B apenas gera acolhimento; passos fixos, urgência sem modelo, nenhuma VPS/IA hospedada. 105 E2E locais, 36 Python, 18 regras e cinco testes da API aprovados. Ver docs/IA-LOCAL-E-AJUSTES-FINAIS.md. Parar após registrar e disponibilizar esta revisão; retomar somente por nova solicitação.

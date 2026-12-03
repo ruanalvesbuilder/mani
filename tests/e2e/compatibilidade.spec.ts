@@ -1,3 +1,4 @@
+import {aguardarDados,gerenciarDados} from './support/dados-aparelho';
 import {expect,test} from '@playwright/test';
 test.beforeAll(async({browser},info)=>{console.log(`Motor verificado: ${info.project.name} ${browser.version()}`);});
 
@@ -42,10 +43,10 @@ test('pacote regional e interface reabrem sem rede',async({page,context},info)=>
  await page.goto('/farmacias?uf=MT');
  const suporte=await page.evaluate(()=>Boolean(navigator.serviceWorker&&window.caches&&crypto.subtle));
  test.skip(!suporte,'Este ambiente do motor não disponibiliza as APIs necessárias; não equivale a homologação offline.');
- await expect(page.getByText('Pacote salvo neste navegador.',{exact:false})).toBeVisible();
+ await aguardarDados(page);
  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});await page.reload();
  await context.setOffline(true);await page.reload();
- await expect(page.getByText('Pacote salvo neste navegador.',{exact:false})).toBeVisible();
+ await aguardarDados(page);
  await page.getByRole('tab',{name:'Buscar',exact:true}).click();
  await page.getByRole('textbox',{name:'Nome ou princípio ativo'}).fill('losartana');
  await expect(page.getByText('1 item encontrado',{exact:true})).toBeVisible();

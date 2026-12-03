@@ -95,6 +95,11 @@ test('guia prioriza emergência e encaminha serviço sem diagnóstico ou estoque
  assert.equal(r.acoes.find(a=>a.destino==='rede')?.municipio,'Cuiabá');
  assert.equal(r.acoes.find(a=>a.destino==='rede')?.uf,'MT');
  assert.match(r.texto,/equipe de saúde/);
+ assert.match(r.texto,/Não espere piorar/);assert.match(r.texto,/água e sabão/);
+ assert.match(r.texto,/não é toda picada que exige soro/);
+ assert.equal(r.acoes[2].destino,'soro');
+ assert.ok(!responderGuia('Fui picado por escorpião em São Paulo SP').acoes.some(a=>a.destino==='soro'));
+ assert.ok(!responderGuia('Fui picado por cobra em Cuiabá MT').texto.includes('água e sabão'));
  const med=responderGuia('Quero losartana em São Paulo SP');
  assert.equal(med.acoes.find(a=>a.destino==='buscar')?.valor,'losartana');assert.match(med.texto,/não confirma estoque/);
  assert.equal(detectarCidade('farmácia em Bom Jesus PI')?.uf,'PI');

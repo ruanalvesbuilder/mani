@@ -46,6 +46,7 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: npm run check
       - run: node --test tests/atualizacao-web.test.mjs
+      - run: node --test services/ia/servidor.test.mjs
       - run: npm run test:expo
       - run: npm audit --omit=dev --audit-level=low
       - run: npm run build

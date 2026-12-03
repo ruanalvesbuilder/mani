@@ -1,0 +1,6 @@
+handle /api/mani/* {
+    header Content-Type application/json
+    @estado path /api/mani/status
+    respond @estado `{"disponivel":false}` 200
+    respond `{"disponivel":false}` 503
+}

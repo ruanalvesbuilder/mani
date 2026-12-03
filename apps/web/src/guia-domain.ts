@@ -4,7 +4,7 @@ import { redeMetadata } from './rede-domain';
 import { HISTORIA_MANI } from './voz';
 
 export type AcaoGuia = { titulo: string; destino: 'soro'|'rede'|'farmacias'|'buscar'|'vacinas'|'campanhas'|'contatos'|'ligar'; valor?: string; uf?: string; municipio?: string };
-export type RespostaGuia = { texto: string; urgente?: boolean; acoes: AcaoGuia[] };
+export type RespostaGuia = { texto: string; urgente?: boolean; fonte?:string; acoes: AcaoGuia[] };
 function cidadesMencionadas(texto:string){
   const t=normalizar(texto);
   return redeMetadata.cidades.filter(c=>{const nome=normalizar(c.municipio);return t===nome||t===`${nome} ${c.uf?.toLowerCase()}`||t.includes(`em ${nome}`)||t.includes(`cidade de ${nome}`);});
@@ -22,10 +22,10 @@ export function responderGuia(texto: string,anterior?:{uf:string;municipio:strin
   const t=normalizar(texto),cidade=detectarCidade(texto);
   const valida=anterior&&redeMetadata.cidades.some(c=>c.uf===anterior.uf&&c.municipio===anterior.municipio);
   // Nome ambíguo novo nunca herda silenciosamente a cidade anterior.
-  const regiao=cidade?{uf:cidade.uf??undefined,municipio:cidade.municipio}:valida&&!cidadesMencionadas(texto).length?anterior:{};
+  const regiao:{uf?:string;municipio?:string}=cidade?{uf:cidade.uf??undefined,municipio:cidade.municipio}:valida&&!cidadesMencionadas(texto).length?anterior:{};
   if(/\b(cobra|cobras|escorpiao|escorpioes|aranha|aranhas|lagarta|lagartas)\b|picad[oa]|mordid[oa]/.test(t))return {
-    urgente:true,texto:`Se houve picada ou acidente com animal peçonhento, procure atendimento imediatamente. Ligue 192 para orientação de urgência. Não espere uma conversa aqui para buscar ajuda.${cidade?` Posso mostrar serviços cadastrados em ${cidade.municipio}, ${cidade.uf}.`:' Permita sua localização ou informe cidade e estado para encontrar serviços.'} A equipe de saúde é quem avalia a necessidade e o tipo de soro.`,
-    acoes:[{titulo:'Ligar SAMU 192',destino:'ligar',valor:'192'},{titulo:'Disque-Intoxicação',destino:'ligar',valor:'08007226001'},{titulo:'Ver pronto atendimento',destino:'rede',valor:'urgencia',...regiao},{titulo:'Referências de soro (piloto MT)',destino:'soro'}],
+    urgente:true,fonte:/escorpiao|escorpioes/.test(t)?'https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-escorpioes':'https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos',texto:`Procure atendimento médico imediatamente. Não espere piorar ou aguarde uma resposta aqui. Ligue 192 para orientação de urgência e encaminhamento ao serviço adequado. O Disque-Intoxicação também pode orientar: 0800 722 6001.\n\n${/escorpiao|escorpioes/.test(t)?'Na picada de escorpião, lavar o local com água e sabão pode ajudar, desde que não atrase a ida ao atendimento.\n\n':''}Nem todo hospital é referência para soroterapia. A equipe de saúde é quem avalia a necessidade e o tipo de soro; não é toda picada que exige soro. A Mani não confirma estoque. As referências cadastradas aqui cobrem apenas o piloto em MT.\n\n${regiao.municipio?`Posso mostrar os serviços cadastrados em ${regiao.municipio}, ${regiao.uf}.`:'Se puder, informe sua cidade e UF para localizar os serviços.'} Não espere esta busca para procurar ajuda.`,
+    acoes:[{titulo:'Ligar SAMU 192',destino:'ligar',valor:'192'},{titulo:'Disque-Intoxicação',destino:'ligar',valor:'08007226001'},...(regiao.uf==='MT'?[{titulo:'Referências de soro (piloto MT)',destino:'soro' as const}]:[]),{titulo:'Ver pronto atendimento',destino:'rede',valor:'urgencia',...regiao}],
   };
   if(/emergencia|ambulancia|socorro|falta de ar|dor no peito|desmai|convuls/.test(t))return {urgente:true,texto:'Se há uma emergência ou risco imediato, ligue para o SAMU 192. A central orienta a situação e o atendimento. A Mani ajuda a localizar serviços, mas não faz avaliação clínica.',acoes:[{titulo:'Ligar SAMU 192',destino:'ligar',valor:'192'},{titulo:'Ver pronto atendimento',destino:'rede',valor:'urgencia',...regiao},{titulo:'Contatos rápidos',destino:'contatos'}]};
   if(/quem e (a |voce|mani)|sua historia|historia da mani|lenda|mandioca/.test(t))return {texto:HISTORIA_MANI,acoes:[{titulo:'Encontrar um serviço',destino:'rede'},{titulo:'Buscar um remédio',destino:'buscar'}]};

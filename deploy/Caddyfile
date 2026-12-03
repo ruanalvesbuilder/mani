@@ -27,6 +27,7 @@
     route {
         import seguranca
         header @imutavel Cache-Control "public, max-age=31536000, immutable"
+        import /etc/caddy/rotas-mani.caddy
         respond @metodo_negado "Método não permitido" 405
         respond @interno 404
         respond /healthz "ok" 200

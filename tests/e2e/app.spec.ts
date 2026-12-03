@@ -1,3 +1,10 @@
+import {aguardarDados,gerenciarDados} from './support/dados-aparelho';
+
+async function escolher(page:import('@playwright/test').Page,label:string,valor:string){
+ await page.getByRole('combobox',{name:label}).click();
+ const nome=label==='Estado'?new RegExp('^'+valor+' ·'):({'1':'Janeiro','2':'Fevereiro','9':'Setembro'} as Record<string,string>)[valor];
+ await page.getByRole('dialog').getByRole('button',{name:nome,exact:typeof nome==='string'}).click();
+}
 import { expect, test } from '@playwright/test';
 import redeMetadata from '../../data/rede-metadata.json';
 import { readFileSync } from 'node:fs';
@@ -122,7 +129,7 @@ test('medicamento acompanha escolha da farmácia, recarga e preparo explícito',
   await page.goto('/medicamento/pfpb-losartana-potassica-50mg');
   await page.getByRole('button',{name:'Encontrar farmácias na minha região',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Você procura',exact:true}).locator('..').getByText('losartana potássica 50mg',{exact:true})).toBeVisible();
-  await page.getByRole('combobox',{name:'Estado'}).selectOption('MT');
+  await escolher(page,'Estado','MT');
   await page.getByRole('textbox',{name:'Município',exact:true}).fill('Rondonópolis');
   if(info.project.name==='desktop')await page.getByRole('button',{name:'Ver ficha completa',exact:true}).click();
   else await page.getByRole('button').filter({hasText:/Rondonópolis ·/i}).first().click();
@@ -205,10 +212,11 @@ test('falha do mecanismo de voz oferece recuperação por texto',async({page})=>
 
 test('pacote regional preserva versão íntegra após falha e permite remoção offline',async({page,context},info)=>{
   await page.goto('/farmacias?uf=MT&municipio=Rondon%C3%B3polis');
-  await expect(page.getByText('Pacote salvo neste navegador.',{exact:false})).toBeVisible();
+  await aguardarDados(page);
   await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
   await page.reload();
-  await expect(page.getByText('Pacote salvo neste navegador.',{exact:false})).toBeVisible();
+  await aguardarDados(page);
+  await gerenciarDados(page);
   await page.getByRole('heading',{name:'Este estado sem internet',exact:true}).scrollIntoViewIfNeeded();
   await page.screenshot({path:`artifacts/offline-${info.project.name}.png`,fullPage:true});
   // Novo script URL força uma instalação/ativação sem modificar arquivos do build.
@@ -223,19 +231,21 @@ test('pacote regional preserva versão íntegra após falha e permite remoção 
   });
   expect(salvoAntes).toBeTruthy();
   await context.setOffline(true);
-  await page.getByRole('button',{name:'Atualizar pacote offline',exact:true}).click();
+  if(!await page.getByRole('button',{name:'Conferir dados salvos',exact:true}).count())await gerenciarDados(page);
+  await page.getByRole('button',{name:'Conferir dados salvos',exact:true}).click();
   await expect(page.getByText('Não foi possível concluir.',{exact:false})).toBeVisible();
   const salvoDepois=await page.evaluate(async()=>{
     const resposta=await (await caches.open('mani-rede-pacotes-v1')).match(new URL('/__mani_offline__/MT',location.origin).href);
     return resposta?.text();
   });
   expect(salvoDepois).toBe(salvoAntes);
-  await page.reload();
-  await expect(page.getByText('Pacote salvo neste navegador.',{exact:false})).toBeVisible();
+  await page.goto('/farmacias?uf=MT');
+  await aguardarDados(page);
   await expect(page.getByText(/farmácias participantes/).last()).toBeVisible();
+  if(!await page.getByRole('button',{name:'Remover pacote offline deste estado',exact:true}).count())await gerenciarDados(page);
   await page.getByRole('button',{name:'Remover pacote offline deste estado',exact:true}).click();
   await expect(page.getByText('Pacote removido deste navegador.',{exact:false})).toBeVisible();
-  await page.reload();
+  await page.goto('/farmacias?uf=MT');
   await expect(page.getByText('Não conseguimos carregar este estado',{exact:true})).toBeVisible();
 });
 
@@ -244,22 +254,23 @@ test.use({serviceWorkers:'block'});
 test('consulta online continua quando conferência criptográfica não está disponível',async({page})=>{
   await page.addInitScript(()=>Object.defineProperty(crypto,'subtle',{value:undefined,configurable:true}));
   await page.goto('/farmacias?uf=MT');
-  await expect(page.getByText('O armazenamento offline precisa de HTTPS ou localhost',{exact:false})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Gerenciar uso sem internet',exact:true})).toHaveCount(0);
   await expect(page.getByText(/farmácias participantes/).last()).toBeVisible();
   await expect(page.getByRole('button',{name:'Baixar estado para usar offline',exact:true})).toHaveCount(0);
 });
 test('pacote regional rejeita resposta corrompida sem substituir cópia salva',async({page})=>{
   await page.goto('/farmacias?uf=MT');
-  await expect(page.getByText('Pacote salvo neste navegador.',{exact:false})).toBeVisible();
+  await aguardarDados(page);
   const original=readFileSync('data/rede/MT.mani','utf-8');
   const alterado=original.replace(/"cnpj":"[0-9]/,s=>s.slice(0,-1)+(s.endsWith('0')?'1':'0'));
   expect(alterado).not.toBe(original);
   expect(Buffer.byteLength(alterado)).toBe(Buffer.byteLength(original));
   await page.route('**/dados/rede/MT.json',route=>route.fulfill({status:200,contentType:'application/json',body:alterado}));
   await page.route('**/*.mani',route=>route.fulfill({status:200,contentType:'application/json',body:alterado}));
-  await page.getByRole('button',{name:'Atualizar pacote offline',exact:true}).click();
+  if(!await page.getByRole('button',{name:'Conferir dados salvos',exact:true}).count())await gerenciarDados(page);
+  await page.getByRole('button',{name:'Conferir dados salvos',exact:true}).click();
   await expect(page.getByText('Não foi possível concluir.',{exact:false})).toBeVisible();
-  await expect(page.getByText('Pacote salvo neste navegador.',{exact:false})).toBeVisible();
+  await aguardarDados(page);
   const preservado=await page.evaluate(async()=>{
     const resposta=await (await caches.open('mani-rede-pacotes-v1')).match(new URL('/__mani_offline__/MT',location.origin).href);
     return resposta?.text();
@@ -286,6 +297,8 @@ test('antes de sair separa documentos e não persiste a marcação',async({page}
   await expect(page.getByRole('checkbox',{name:/Receita médica dentro da validade/})).not.toBeChecked();
   await page.setViewportSize({width:320,height:740});
   const representar=page.getByRole('button',{name:'Vou retirar para outra pessoa',exact:true});
+  await expect(page.locator('#mani-menu')).toHaveCount(0);
+  await expect.poll(async()=>{const r=await representar.boundingBox();return r!.x+r!.width;}).toBeLessThanOrEqual(320);
   const caixa=await representar.boundingBox();
   expect(caixa!.x+caixa!.width).toBeLessThanOrEqual(320);
   const texto=await representar.getByText('Vou retirar para outra pessoa',{exact:true}).boundingBox();
@@ -436,7 +449,7 @@ test('localização automática mostra referências próximas sem digitar a cida
   await page.goto('/');
   await expect(page.getByRole('button', { name: /CIATOX/ })).toBeVisible();
   await page.getByRole('tab', { name: 'Locais', exact: true }).click();
-  await expect(page.getByRole('combobox', {name:'Estado'})).toHaveValue('MT');
+  await expect(page.getByRole('combobox', {name:'Estado'})).toHaveAttribute('value','MT');
   await expect(page.getByRole('button',{name:'Filtrar Todos',exact:true})).toHaveAttribute('aria-pressed','true');
   await expect(page.getByRole('button',{name:'Filtrar UBS',exact:true})).toHaveAttribute('aria-pressed','false');
   await expect(page.getByRole('textbox', {name:'Município',exact:true})).toHaveValue('Cuiabá');
@@ -466,7 +479,7 @@ test('localização em São Paulo seleciona a base paulista, preservando piloto 
   await context.grantPermissions(['geolocation']);
   await context.setGeolocation({ latitude: -23.55, longitude: -46.63 });
   await page.goto('/locais');
-  await expect(page.getByRole('combobox',{name:'Estado'})).toHaveValue('SP');
+  await expect(page.getByRole('combobox',{name:'Estado'})).toHaveAttribute('value','SP');
   await expect(page.getByText(/unidades cadastradas/).first()).toBeVisible();
   await page.goto('/soro');
   await expect(page.getByText('Ainda não temos referências até 50 km', { exact: true })).toBeVisible();
@@ -480,18 +493,18 @@ test('chat central deixa conteúdo livre e oferece acesso interno à rede',async
  await page.getByRole('tab',{name:'Mani',exact:true}).click();
  await page.getByRole('textbox',{name:'Mensagem para a Mani'}).fill('Fui picado por escorpião em Cuiabá MT');
  await page.getByRole('button',{name:'Enviar mensagem'}).click();
- await expect(page.getByText('Se houve picada',{exact:false})).toBeVisible();
+ await expect(page.getByText('Procure atendimento médico imediatamente.',{exact:false})).toBeVisible();
  await page.screenshot({path:`artifacts/mani-${info.project.name}-chat-final.png`});
  await page.getByRole('button',{name:'Ver pronto atendimento',exact:true}).click();
  await expect(page.getByRole('textbox',{name:'Município',exact:true})).toHaveValue('Cuiabá');
- await expect(page.getByRole('combobox',{name:'Estado'})).toHaveValue('MT');
+ await expect(page.getByRole('combobox',{name:'Estado'})).toHaveAttribute('value','MT');
  await expect(page.getByRole('tab')).toHaveCount(5);
 });
 
 test('medicamento abre farmácias, endereço e mapa dentro da Mani',async({page,context},info)=>{
  await page.goto('/medicamento/pfpb-losartana-potassica-50mg');
  await page.getByRole('button',{name:'Encontrar farmácias na minha região',exact:true}).click();
- await page.getByRole('combobox',{name:'Estado'}).selectOption('MT');
+ await escolher(page,'Estado','MT');
  await page.getByRole('textbox',{name:'Município',exact:true}).fill('Rondonópolis');
  await expect(page.getByText(/farmácias participantes/).last()).toBeVisible();
  if(info.project.name==='desktop'){
@@ -512,12 +525,12 @@ test('medicamento abre farmácias, endereço e mapa dentro da Mani',async({page,
 
 test('campanhas selecionam o mês e emergência está no Perfil',async({page},info)=>{
  await page.goto('/campanhas');
- await expect(page.getByRole('combobox',{name:'Mês das campanhas'})).toHaveValue(String(new Date().getMonth()+1));
- await page.getByRole('combobox',{name:'Mês das campanhas'}).selectOption('1');
+ await expect(page.getByRole('combobox',{name:'Mês das campanhas'})).toHaveAttribute('value',String(new Date().getMonth()+1));
+ await escolher(page,'Mês das campanhas','1');
  await expect(page.getByText('Janeiro Branco',{exact:true})).toBeVisible();
- await page.getByRole('combobox',{name:'Mês das campanhas'}).selectOption('2');
+ await escolher(page,'Mês das campanhas','2');
  await expect(page.getByText('Fevereiro Roxo',{exact:true})).toBeVisible();
- await page.getByRole('combobox',{name:'Mês das campanhas'}).selectOption('9');
+ await escolher(page,'Mês das campanhas','9');
  await expect(page.getByText('Setembro Amarelo',{exact:true})).toBeVisible();
  await page.screenshot({path:`artifacts/mani-${info.project.name}-campanhas-final.png`});
  await page.getByRole('tab',{name:'Perfil',exact:true}).click();
@@ -549,7 +562,7 @@ test('dock e abertura mantêm ações legíveis em telas pequenas',async({page},
  }
  await page.getByRole('textbox',{name:'Mensagem para a Mani'}).fill('Fui picado por escorpião em Cuiabá MT');
  await page.getByRole('button',{name:'Enviar mensagem'}).click();
- await expect(page.getByText('Se houve picada',{exact:false})).toBeInViewport();
+ await expect(page.getByText('Procure atendimento médico imediatamente.',{exact:false})).toBeInViewport();
 });
 
 test('transparência acompanha as contagens da base publicada',async({page},info)=>{

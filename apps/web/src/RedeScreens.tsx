@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, View, useWindowDimensions } from 'react-native';
-import { Picker } from '@react-native-picker/picker';
+import { Seletor } from './Seletor';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootParams } from './navigation-types';
@@ -12,15 +12,15 @@ import { dataBrasileira, formatarDistancia, telefoneUri } from './domain';
 import { Botao, Campo, Carregando, Icone, Linha, Pagina, Texto, Vazio, s } from './ui';
 import { MapaLocal } from './MapaLocal';
 import { CompartilharFicha } from './CompartilharFicha';
-import { OfflineUF } from './OfflineUF';
 import { OuvirFicha } from './OuvirFicha';
 import { leituraLocal,leituraMedicamento } from './leitura-domain';
 import { medicamentoDoPercurso } from './percurso-domain';
 import { ChecklistRetirada } from './ChecklistRetirada';
 
 export function SeletorUF({uf,mudar}:{uf:string;mudar:(v:string)=>void}) {
-  const {cores,escalaTexto}=useMani();
-  return <View style={{gap:6,minWidth:130}}><Texto tipo="label">Estado</Texto><View style={{borderWidth:1,borderColor:cores.linha,borderRadius:14,overflow:'hidden',backgroundColor:cores.superficie}}><Picker accessibilityLabel="Estado" selectedValue={uf} onValueChange={v=>mudar(String(v))} style={{color:cores.texto,minHeight:52*escalaTexto,fontSize:17*escalaTexto,fontFamily:'ManiTexto'}}>{estadosRede.map(e=><Picker.Item key={e} label={e} value={e}/>)}</Picker></View></View>;
+  const {width}=useWindowDimensions();
+  const nomes:Record<string,string>={AC:'Acre',AL:'Alagoas',AM:'Amazonas',AP:'Amapá',BA:'Bahia',CE:'Ceará',DF:'Distrito Federal',ES:'Espírito Santo',GO:'Goiás',MA:'Maranhão',MG:'Minas Gerais',MS:'Mato Grosso do Sul',MT:'Mato Grosso',PA:'Pará',PB:'Paraíba',PE:'Pernambuco',PI:'Piauí',PR:'Paraná',RJ:'Rio de Janeiro',RN:'Rio Grande do Norte',RO:'Rondônia',RR:'Roraima',RS:'Rio Grande do Sul',SC:'Santa Catarina',SE:'Sergipe',SP:'São Paulo',TO:'Tocantins'};
+  return <View style={{width:width>=700?260:'100%'}}><Seletor label="Estado" valor={uf} mudar={mudar} opcoes={estadosRede.map(e=>({valor:e,nome:`${e} · ${nomes[e]}`}))}/></View>;
 }
 
 export function EscolherTipo({valor,mudar,farmacias=false}:{valor:string;mudar:(v:string)=>void;farmacias?:boolean}) {
@@ -61,7 +61,6 @@ export function RedeNacional({ farmacias=false }: {farmacias?:boolean}) {
       </View>:<Vazio titulo="Nenhum resultado nesta seleção" detalhe="Tente outro município ou remova o filtro. Ausência na base não significa ausência de atendimento."/>}
     </>}
     {!!erro&&<Botao titulo="Tentar carregar novamente" tonal onPress={recarregar}/>}
-    <OfflineUF key={uf} uf={uf} dados={dados} recarregar={recarregar}/>
     <Texto tipo="small" cor={cores.secundario}>Distâncias em linha reta aparecem somente quando há coordenadas cadastrais. Consulta da base em {dataBrasileira(dados?.consultado_em??redeMetadata.consultado_em)}.</Texto>
   </Pagina>;
 }

@@ -13,6 +13,7 @@ import { dataBrasileira, telefoneUri } from './domain';
 import { ACOLHIMENTO_MANI } from './voz';
 import { relevo, usePressao } from './efeitos';
 import { useConversa } from './ConversaContext';
+import { ApoioIA } from './ApoioIA';
 
 function SugestaoMani({titulo,icone,onPress}:{titulo:string;icone:React.ComponentProps<typeof Icone>['nome'];onPress:()=>void}){
  const {cores,escuro}=useMani(),toque=usePressao();
@@ -47,7 +48,7 @@ export function GuiaMani({compacto=false}:{compacto?:boolean}) {
         </>}
         {mensagens.map((m,i)=><View key={i} style={s.grupo} onLayout={e=>{if(i===mensagens.length-1)scroll.current?.scrollTo({y:Math.max(0,e.nativeEvent.layout.y),animated:false});}}>
           <View style={{backgroundColor:cores.primario,padding:18,borderRadius:16,borderBottomRightRadius:5,alignSelf:'flex-end',maxWidth:'88%'}}><Texto cor={cores.branco}>{m.usuario}</Texto></View>
-          <View accessibilityLiveRegion="polite" style={[{backgroundColor:m.resposta.urgente?cores.perigoFundo:cores.superficie,padding:22,borderRadius:16,borderTopLeftRadius:5,gap:18},relevo(escuro)]}><View style={s.row}><Icone nome={m.resposta.urgente?'call-outline':'chatbubble-ellipses-outline'} tamanho={20} cor={m.resposta.urgente?cores.perigo:cores.primario}/><Texto tipo="label" cor={m.resposta.urgente?cores.perigo:cores.primario}>Mani</Texto></View><Texto>{m.resposta.texto}</Texto><View style={s.row}>{m.resposta.acoes.map(a=><Botao key={a.titulo} titulo={a.titulo} perigo={a.destino==='ligar'&&a.valor==='192'} tonal={a.destino!=='ligar'} onPress={()=>agir(a)}/>)}</View></View>
+          <View accessibilityLiveRegion="polite" style={[{backgroundColor:m.resposta.urgente?cores.perigoFundo:cores.superficie,padding:22,borderRadius:16,borderTopLeftRadius:5,gap:18},relevo(escuro)]}><View style={s.row}><Icone nome={m.resposta.urgente?'call-outline':'chatbubble-ellipses-outline'} tamanho={20} cor={m.resposta.urgente?cores.perigo:cores.primario}/><Texto tipo="label" cor={m.resposta.urgente?cores.perigo:cores.primario}>Mani</Texto></View><Texto>{m.resposta.texto}</Texto>{m.resposta.fonte&&<Botao titulo="Fonte oficial desta orientação" tonal icone="document-text-outline" onPress={()=>abrir(m.resposta.fonte!)}/>}<View style={s.row}>{m.resposta.acoes.map(a=><Botao key={a.titulo} titulo={a.titulo} perigo={a.destino==='ligar'&&a.valor==='192'} tonal={a.destino!=='ligar'} onPress={()=>agir(a)}/>)}</View><ApoioIA mensagem={m.usuario} urgente={m.resposta.urgente}/></View>
         </View>)}
         {!!mensagens.length&&<Texto tipo="small" cor={cores.secundario}>Não é orientação médica. Em uma emergência, ligue 192.</Texto>}
         {!!mensagens.length&&<Botao titulo="Limpar conversa" tonal onPress={limpar}/>}

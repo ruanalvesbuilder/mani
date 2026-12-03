@@ -1,3 +1,4 @@
+import {aguardarDados,gerenciarDados} from './support/dados-aparelho';
 import {expect,test} from '@playwright/test';
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
@@ -42,7 +43,7 @@ test('nova versão preserva conversa até reabrir e mantém pacote regional offl
  const s=await servidor();
  try{
   await page.goto(s.url+'/farmacias?uf=MT');
-  await expect(page.getByText('Pacote salvo neste navegador.',{exact:false})).toBeVisible();
+  await aguardarDados(page);
   await page.evaluate(async()=>{await navigator.serviceWorker.ready;});await page.reload();
   await page.getByRole('tab',{name:'Perfil',exact:true}).click();
   await page.getByRole('switch',{name:'Mais contraste',exact:true}).click();
@@ -83,7 +84,7 @@ test('nova versão preserva conversa até reabrir e mantém pacote regional offl
   await page.getByRole('tab',{name:'Perfil',exact:true}).click();
   await expect(page.getByRole('switch',{name:'Mais contraste',exact:true})).toBeChecked();
   await context.setOffline(true);await page.goto(s.url+'/farmacias?uf=MT');
-  await expect(page.getByText('Pacote salvo neste navegador.',{exact:false})).toBeVisible();
+  await aguardarDados(page);
   const cachesSalvos=await page.evaluate(()=>caches.keys());
   expect(cachesSalvos).toContain('mani-rede-pacotes-v1');expect(cachesSalvos).toContain('mani-fffffffffff2');
   expect(cachesSalvos.filter(k=>/^mani-[a-f0-9]{12}$/.test(k))).toHaveLength(2);
