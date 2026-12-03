@@ -1,8 +1,8 @@
 {
-  "gerado_em": "2026-12-02T13:47:04.835463+00:00",
+  "gerado_em": "2026-12-03T03:04:03.273187+00:00",
   "metodo": "Menor ID por UF: uma farmácia com coordenadas, uma sem e uma unidade, quando existentes. Leitura documental independente da transformação.",
   "limite": "Amostra documental automatizada; não atesta atendimento, estoque, vigência ou posição física.",
-  "metadata_sha256": "4931f66cfa1241c05238e755eb7c47e6d913717ba4d927eec1e4e66f94412e16",
+  "metadata_sha256": "08b60e18adff3956627d27166815c44087a3c1b7bafe1a3a8f4218ba9ec6c3b7",
   "origens": {
     "farmacias": {
       "arquivo": "farmacias.xlsx",
