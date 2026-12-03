@@ -6,6 +6,8 @@ O [backlog original](IDEIAS-37.md) registra as ideias e o [plano de execução](
 
 ## Indicador histórico de 300 commits
 
+**Decisão posterior do mantenedor em 02/12/2026:** encerrar esta rodada após os ajustes de contornos, menu e efeitos; considerar a evolução já suficiente para este fechamento. O alvo abaixo fica como histórico de intenção, sem impedir a pausa ou motivar novos commits apenas para atingir um número. As ideias adicionais ficam no roadmap até uma retomada explícita.
+
 A meta solicitada pelo mantenedor é alcançar **pelo menos 300 commits reais** ao longo das entregas do projeto. A contagem registra evolução; segurança, impacto e prontidão para lançar também exigem evidências próprias. Cada commit deve conter mudança real e revisável, com mensagem descritiva em português, objetivo, evidência e limitações. Não criar commits vazios, duplicar documentos ou renomear arquivos apenas para aumentar o contador. O progresso deve mostrar a quantidade atual e as entregas que a compõem.
 
 Os 37 registros podem ser revisados em commits documentais separados porque cada um contém uma decisão específica. A mensagem deve dizer que registra/planeja a meta, sem anunciar entrega da função. Para documentação, a prova é coerência de estado, fontes e links; para implementação, executar verificações adequadas ao comportamento alterado e registrar o teste prático necessário. Contagem de commits não substitui esses testes. Entregas validadas chegam à main; os três ciclos só fecham por seus critérios.

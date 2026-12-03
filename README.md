@@ -12,9 +12,9 @@ O [percurso de retirada](docs/PERCURSO-RETIRADA.md) mantém o item escolhido at�
 
 Capturas da versão web exportada em 02/12/2026, com navegação adaptada a celular e computador. Veja a [galeria e validação da sprint](docs/SPRINT-2026-12-02.md) e o [perfil de prontidão para VPS, Android e iOS](docs/PRONTIDAO.md).
 
-<p><img src="docs/imagens/celular-inicio.png" alt="Mani: início no celular com assinatura abaixo do nome" width="280"> <img src="docs/imagens/celular-medicamento.png" alt="Mani: ficha de medicamento no celular" width="280"></p>
+<p><img src="docs/imagens/inicio-final-celular.png" alt="Mani: início no celular com assinatura abaixo do nome" width="280"> <img src="docs/imagens/celular-medicamento.png" alt="Mani: ficha de medicamento no celular" width="280"></p>
 
-![Mani no computador com menu lateral](docs/imagens/desktop-inicio.png)
+![Mani no computador com menu lateral](docs/imagens/inicio-final-desktop.png)
 
 ## Plataforma
 
