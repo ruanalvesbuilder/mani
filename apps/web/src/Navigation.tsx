@@ -14,7 +14,7 @@ import { AssinaturaMarca } from './Brand';
 import { CalendarioSaude } from './CalendarioScreen';
 import { CompararConversa } from './CompararConversa';
 import { AvisoNovaVersao } from './AtualizacaoApp';
-import { relevo, usePressao } from './efeitos';
+import { relevo, usePressao, superficieVidro } from './efeitos';
 
 const Tabs = createBottomTabNavigator<TabParams>();
 const Stack = createNativeStackNavigator<RootParams>();
@@ -39,20 +39,22 @@ function Abas() {
   </Tabs.Navigator>;
 }
 
-function MenuLateral({ativa}:{ativa:keyof TabParams}) {
+const dicaWeb=(texto:string)=>Platform.OS==='web'?{title:texto}:{};
+function MenuLateral({ativa,recolhido}:{ativa:keyof TabParams;recolhido:boolean}) {
   const {cores,escuro,abrir,escalaTexto}=useMani();
+  const {height}=useWindowDimensions();
   const ir=(nome:keyof TabParams)=>{if(ref.isReady())ref.dispatch(StackActions.popTo('Principal',{screen:nome}));};
-  return <View nativeID="mani-menu" accessibilityLabel="Menu lateral" style={{width:232*escalaTexto,flexShrink:0,backgroundColor:cores.superficie,borderRightWidth:1,borderColor:cores.linha}}><ScrollView contentContainerStyle={{padding:20,gap:24,flexGrow:1}}>
-    <View style={{paddingVertical:12}}><AssinaturaMarca escuro={escuro}/></View>
-    <View accessibilityRole="tablist" style={{gap:8}}>{abasVisiveis.filter(n=>n!=='Perfil').map(nome=><Pressable key={nome} accessibilityRole="tab" accessibilityLabel={nome==='Inicio'?'Início':nome} aria-selected={ativa===nome} onPress={()=>ir(nome)} style={({pressed})=>({minHeight:52,padding:14,borderRadius:14,gap:12,flexDirection:'row',alignItems:'center',backgroundColor:ativa===nome||pressed?cores.suave:'transparent'})}>{nome==='Mani'?<SimboloMani escuro={escuro}/>:<Icone nome={icones[nome][ativa===nome?1:0]}/>}<Text style={{fontFamily:ativa===nome?'ManiTitulo':'ManiTexto',fontSize:16*escalaTexto,lineHeight:22*escalaTexto,flexShrink:1,color:cores.texto}}>{nome==='Inicio'?'Início':nome==='Mani'?'Fale com a Mani':nome}</Text></Pressable>)}</View>
+  return <View nativeID="mani-menu" accessibilityLabel="Menu lateral" style={{width:(recolhido?88:232)*escalaTexto,height:Math.max(0,height-24),minHeight:0,marginVertical:12,marginLeft:12,flexShrink:0,backgroundColor:cores.superficie,borderRightWidth:1,borderColor:cores.linha}}><ScrollView style={{flex:1,minHeight:0}} contentContainerStyle={{padding:recolhido?12:20,gap:24,flexGrow:1}}>
+    <View style={{paddingVertical:12,alignItems:recolhido?'center':'flex-start'}}>{recolhido?<SimboloMani escuro={escuro} tamanho={40}/>:<AssinaturaMarca escuro={escuro}/>}</View>
+    <View accessibilityRole="tablist" style={{gap:8}}>{abasVisiveis.filter(n=>n!=='Perfil').map(nome=><Pressable {...dicaWeb(nome==='Mani'?'Fale com a Mani':nome==='Inicio'?'Início':nome)} key={nome} accessibilityRole="tab" accessibilityLabel={nome==='Inicio'?'Início':nome} aria-selected={ativa===nome} onPress={()=>ir(nome)} style={({pressed})=>({minHeight:52,padding:14,borderRadius:14,gap:recolhido?0:12,flexDirection:'row',alignItems:'center',justifyContent:recolhido?'center':'flex-start',backgroundColor:ativa===nome||pressed?cores.suave:'transparent'})}>{nome==='Mani'?<SimboloMani escuro={escuro}/>:<Icone nome={icones[nome][ativa===nome?1:0]}/>}{!recolhido&&<Text style={{fontFamily:ativa===nome?'ManiTitulo':'ManiTexto',fontSize:16*escalaTexto,lineHeight:22*escalaTexto,flexShrink:1,color:cores.texto}}>{nome==='Inicio'?'Início':nome==='Mani'?'Fale com a Mani':nome}</Text>}</Pressable>)}</View>
     <View style={{borderTopWidth:1,borderColor:cores.linha,paddingTop:16,gap:8}}>{[
       {nome:'Vacinação',icone:'medkit-outline',tela:'Vacinas'},
       {nome:'Campanhas',icone:'calendar-outline',tela:'Campanhas'},
       {nome:'Contatos',icone:'call-outline',tela:'Contatos'},
-    ].map(a=><Pressable key={a.tela} accessibilityRole="button" accessibilityLabel={a.nome} onPress={()=>ref.navigate(a.tela as 'Vacinas'|'Contatos'|'Campanhas')} style={{minHeight:50,padding:12,flexDirection:'row',alignItems:'center',gap:12}}><Icone nome={a.icone as IconeNome}/><Text style={{fontFamily:'ManiTexto',fontSize:15*escalaTexto,lineHeight:21*escalaTexto,flexShrink:1,color:cores.texto}}>{a.nome}</Text></Pressable>)}</View>
+    ].map(a=><Pressable {...superficieVidro} {...dicaWeb(a.nome)} key={a.tela} accessibilityRole="button" accessibilityLabel={a.nome} onPress={()=>ref.navigate(a.tela as 'Vacinas'|'Contatos'|'Campanhas')} style={{minHeight:50,padding:12,flexDirection:'row',alignItems:'center',justifyContent:recolhido?'center':'flex-start',gap:recolhido?0:12}}><Icone nome={a.icone as IconeNome}/>{!recolhido&&<Text style={{fontFamily:'ManiTexto',fontSize:15*escalaTexto,lineHeight:21*escalaTexto,flexShrink:1,color:cores.texto}}>{a.nome}</Text>}</Pressable>)}</View>
     <View style={{flex:1}}/>
-    <Pressable accessibilityRole="button" accessibilityLabel="Ligar SAMU 192" onPress={()=>abrir('tel:192')} style={{padding:14,minHeight:50,borderRadius:14,backgroundColor:cores.perigoFundo,flexDirection:'row',alignItems:'center',gap:10}}><Icone nome="call" cor={cores.perigo}/><Text style={{fontFamily:'ManiTitulo',fontSize:14*escalaTexto,lineHeight:20*escalaTexto,flexShrink:1,color:cores.perigo}}>SAMU 192</Text></Pressable>
-    <Pressable accessibilityRole="tab" accessibilityLabel="Perfil" aria-selected={ativa==='Perfil'} onPress={()=>ir('Perfil')} style={{padding:14,minHeight:50,borderRadius:14,backgroundColor:ativa==='Perfil'?cores.suave:'transparent',flexDirection:'row',gap:12}}><Icone nome="person-outline"/><Text style={{fontFamily:'ManiTexto',fontSize:14*escalaTexto,lineHeight:20*escalaTexto,flexShrink:1,color:cores.texto}}>Perfil</Text></Pressable>
+    <Pressable {...superficieVidro} {...dicaWeb('Ligar SAMU 192')} accessibilityRole="button" accessibilityLabel="Ligar SAMU 192" onPress={()=>abrir('tel:192')} style={{padding:recolhido?8:14,minHeight:50,borderRadius:14,backgroundColor:cores.perigoFundo,flexDirection:recolhido?'column':'row',alignItems:'center',gap:recolhido?4:10}}><Icone nome="call" cor={cores.perigo}/><Text style={{fontFamily:'ManiTitulo',fontSize:14*escalaTexto,lineHeight:20*escalaTexto,flexShrink:1,color:cores.perigo}}>{recolhido?'192':'SAMU 192'}</Text></Pressable>
+    <Pressable {...dicaWeb('Perfil')} accessibilityRole="tab" accessibilityLabel="Perfil" aria-selected={ativa==='Perfil'} onPress={()=>ir('Perfil')} style={{padding:14,minHeight:50,borderRadius:14,backgroundColor:ativa==='Perfil'?cores.suave:'transparent',flexDirection:'row',justifyContent:recolhido?'center':'flex-start',gap:recolhido?0:12}}><Icone nome="person-outline"/>{!recolhido&&<Text style={{fontFamily:'ManiTexto',fontSize:14*escalaTexto,lineHeight:20*escalaTexto,flexShrink:1,color:cores.texto}}>Perfil</Text>}</Pressable>
   </ScrollView></View>;
 }
 
@@ -75,6 +77,7 @@ function BarraInferior({ ativa }: { ativa: keyof TabParams }) {
 export function Navigation() {
   const { cores, escuro, mensagem, avisar,escalaTexto,leitura } = useMani();
   const [ativa, setAtiva] = useState<keyof TabParams>('Inicio');
+  const [menuRecolhido,setMenuRecolhido]=useState(false);
   const {width}=useWindowDimensions();
   const desktop=Platform.OS==='web'&&width>=1000;
   const [telaAtual,setTelaAtual]=useState('Principal');
@@ -84,9 +87,9 @@ export function Navigation() {
   }), []);
   const base = escuro ? DarkTheme : DefaultTheme;
   return <View nativeID={leitura.altoContraste?'mani-leitura-reforcada':'mani-interface'} style={{ flex: 1, backgroundColor: cores.fundo,flexDirection:desktop?'row':'column' }} {...gesto.panHandlers}>
-    {desktop&&<MenuLateral ativa={ativa}/>}
+    {desktop&&<MenuLateral ativa={ativa} recolhido={menuRecolhido}/>}
     <View style={{flex:1,minWidth:0}}>
-    {desktop&&<View nativeID="mani-cabecalho" style={{marginHorizontal:20,marginTop:12,marginBottom:4,paddingHorizontal:18,paddingVertical:12,borderRadius:20,backgroundColor:cores.superficie,flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:16}}><View style={{flex:1,minWidth:0}}><Text style={{fontFamily:'ManiTitulo',fontSize:15*escalaTexto,color:cores.texto}}>Cuidado que cria raízes.</Text><Text style={{fontFamily:'ManiTexto',fontSize:13*escalaTexto,color:cores.secundario}}>Informação pública, perto de você.</Text></View><Pressable accessibilityRole="button" accessibilityLabel="Sobre o projeto" onPress={()=>ref.isReady()&&ref.navigate('Expansao')} style={{padding:12,borderRadius:16,flexDirection:'row',gap:8,alignItems:'center'}}><Icone nome="information-circle-outline"/><Text style={{fontFamily:'ManiTexto',fontSize:14*escalaTexto,color:cores.texto}}>Sobre</Text></Pressable></View>}
+    {desktop&&<View nativeID="mani-cabecalho" style={{marginHorizontal:20,marginTop:12,marginBottom:4,paddingHorizontal:18,paddingVertical:12,borderRadius:20,backgroundColor:cores.superficie,flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:16}}><Pressable {...superficieVidro} {...dicaWeb(menuRecolhido?'Expandir menu lateral':'Recolher menu lateral')} accessibilityRole="button" accessibilityLabel={menuRecolhido?'Expandir menu lateral':'Recolher menu lateral'} accessibilityState={{expanded:!menuRecolhido}} aria-expanded={!menuRecolhido} onPress={()=>setMenuRecolhido(v=>!v)} style={{width:44,height:44,alignItems:'center',justifyContent:'center',borderRadius:14}}><Icone nome={menuRecolhido?'menu-outline':'chevron-back-outline'}/></Pressable><View style={{flex:1,minWidth:0}}><Text style={{fontFamily:'ManiTitulo',fontSize:15*escalaTexto,color:cores.texto}}>Cuidado que cria raízes.</Text><Text style={{fontFamily:'ManiTexto',fontSize:13*escalaTexto,color:cores.secundario}}>Informação pública, perto de você.</Text></View><Pressable {...superficieVidro} accessibilityRole="button" accessibilityLabel="Sobre o projeto" onPress={()=>ref.isReady()&&ref.navigate('Expansao')} style={{padding:12,borderRadius:16,flexDirection:'row',gap:8,alignItems:'center'}}><Icone nome="information-circle-outline"/><Text style={{fontFamily:'ManiTexto',fontSize:14*escalaTexto,color:cores.texto}}>Sobre</Text></Pressable></View>}
     <NavigationContainer ref={ref} onReady={() => {
       const estado = ref.getRootState();
       setTelaAtual(estado?.routes[estado.index]?.name??'Principal');

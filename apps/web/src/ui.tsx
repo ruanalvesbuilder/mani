@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ActivityIndicator, Animated, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useMani } from './context';
-import { relevo, usePressao } from './efeitos';
+import { relevo, usePressao, superficieVidro } from './efeitos';
 
 export type IconeNome = React.ComponentProps<typeof Ionicons>['name'];
 export function Icone({ nome, tamanho = 24, cor }: { nome: IconeNome; tamanho?: number; cor?: string }) {
@@ -16,7 +16,7 @@ export function Texto({ children, tipo = 'body', cor }: React.PropsWithChildren<
 export function Botao({ titulo, onPress, icone, tonal = false, perigo = false, disabled = false, expandido }: { titulo: string; onPress: () => void; icone?: IconeNome; tonal?: boolean; perigo?: boolean; disabled?: boolean; expandido?:boolean }) {
   const { cores,escuro } = useMani(); const fundo = perigo ? cores.perigo : tonal ? cores.suave : cores.primario;
   const cor = tonal ? cores.texto : perigo ? cores.superficie : cores.branco;
-  return <Pressable accessibilityRole="button" accessibilityLabel={titulo} accessibilityState={{ disabled,expanded:expandido }} aria-expanded={expandido} disabled={disabled} onPress={onPress} style={({ pressed }) => [s.botao, !disabled&&!tonal&&relevo(escuro), { backgroundColor: fundo, opacity: disabled ? .5 : pressed ? .85 : 1,transform:[{translateY:pressed?1:0}] }]}>
+  return <Pressable {...superficieVidro} accessibilityRole="button" accessibilityLabel={titulo} accessibilityState={{ disabled,expanded:expandido }} aria-expanded={expandido} disabled={disabled} onPress={onPress} style={({ pressed }) => [s.botao, !disabled&&!tonal&&relevo(escuro), { backgroundColor: fundo, opacity: disabled ? .5 : pressed ? .85 : 1,transform:[{translateY:pressed?1:0}] }]}>
     {icone && <Icone nome={icone} cor={cor} tamanho={20} />}<View style={{flexShrink:1}}><Texto tipo="label" cor={cor}>{titulo}</Texto></View>
   </Pressable>;
 }
@@ -25,7 +25,7 @@ export function Campo({ valor, mudar, placeholder, label }: { valor: string; mud
 }
 export function AtalhoServico({titulo,detalhe,icone,onPress}:{titulo:string;detalhe:string;icone:IconeNome;onPress:()=>void}) {
   const {cores,escuro}=useMani(),toque=usePressao();
-  return <Animated.View style={[{flexGrow:1,flexBasis:150},toque.estilo]}><Pressable accessibilityRole="button" accessibilityLabel={titulo} onPress={onPress} onPressIn={toque.pressionar} onPressOut={toque.soltar} style={({pressed})=>({flex:1,minHeight:156,padding:20,borderRadius:16,backgroundColor:pressed?cores.suave:cores.superficie,gap:12,...relevo(escuro)})}><View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}><View style={[{width:48,height:48,borderRadius:16,backgroundColor:cores.primario,justifyContent:'center',alignItems:'center'},relevo(escuro)]}><Icone nome={icone} cor={cores.branco} tamanho={26}/></View><Icone nome="chevron-forward" tamanho={18} cor={cores.secundario}/></View><Texto tipo="label">{titulo}</Texto><Texto tipo="small" cor={cores.secundario}>{detalhe}</Texto></Pressable></Animated.View>;
+  return <Animated.View style={[{flexGrow:1,flexBasis:150},toque.estilo]}><Pressable {...superficieVidro} accessibilityRole="button" accessibilityLabel={titulo} onPress={onPress} onPressIn={toque.pressionar} onPressOut={toque.soltar} style={({pressed})=>({flex:1,minHeight:156,padding:20,borderRadius:16,backgroundColor:pressed?cores.suave:cores.superficie,gap:12,...relevo(escuro)})}><View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}><View style={[{width:48,height:48,borderRadius:16,backgroundColor:cores.primario,justifyContent:'center',alignItems:'center'},relevo(escuro)]}><Icone nome={icone} cor={cores.branco} tamanho={26}/></View><Icone nome="chevron-forward" tamanho={18} cor={cores.secundario}/></View><Texto tipo="label">{titulo}</Texto><Texto tipo="small" cor={cores.secundario}>{detalhe}</Texto></Pressable></Animated.View>;
 }
 export function Pagina({ children, atualizar = false }: React.PropsWithChildren<{ atualizar?: boolean }>) {
   const { width } = useWindowDimensions();

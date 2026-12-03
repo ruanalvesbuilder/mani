@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Platform, ViewStyle } from 'react-native';
 
+// Atributo reconhecido pelo React Native Web; não é enviado à view nativa.
+export const superficieVidro = Platform.OS==='web'?{dataSet:{'mani-superficie':'vidro'}}:{};
+
 export function relevo(escuro:boolean,forte=false):ViewStyle {
   const cor=escuro?'rgba(0,0,0,.30)':'rgba(52,40,63,.12)';
   return Platform.OS==='web'

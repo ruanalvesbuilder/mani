@@ -19,6 +19,7 @@ import { leituraMedicamento,leituraSoro } from './leitura-domain';
 import { AjustesLeitura } from './AjustesLeitura';
 import { Mascote } from './Mascote';
 import { ControleVersao } from './AtualizacaoApp';
+import { superficieVidro } from './efeitos';
 import { useLocalizacaoAutomatica } from './LocalizacaoContext';
 
 const useNav = () => useNavigation<NativeStackNavigationProp<RootParams>>();
@@ -37,7 +38,7 @@ export function Inicio() {
   return <Pagina atualizar>
     {(Platform.OS!=='web'||width<1000)&&<AssinaturaMarca escuro={escuro}/>}
     <View style={{ gap: 8 }}><Texto tipo="title">O que você precisa?</Texto><Texto cor={cores.secundario}>Encontre o caminho até os serviços públicos de saúde.</Texto></View>
-    <View style={[local.emergencia, { backgroundColor: cores.perigoFundo }]}><View style={{ flex: 1, minWidth: 160 }}><Texto tipo="label" cor={cores.perigo}>Acidente com animal peçonhento?</Texto><Pressable accessibilityRole="button" accessibilityLabel="Preciso de soro" onPress={() => nav.navigate('Soro')} style={{ minHeight: 48, justifyContent: 'center' }}><Texto tipo="label" cor={cores.perigo}>Consultar unidades</Texto></Pressable></View><BotaoSAMU /></View>
+    <View style={[local.emergencia, { backgroundColor: cores.perigoFundo }]}><View style={{ flex: 1, minWidth: 160 }}><Texto tipo="label" cor={cores.perigo}>Acidente com animal peçonhento?</Texto><Pressable accessibilityRole="button" accessibilityLabel="Preciso de soro" onPress={() => nav.navigate('Soro')} style={{ minHeight: 48, justifyContent: 'center',alignSelf:'flex-start',flexDirection:'row',alignItems:'center',gap:8,paddingHorizontal:2 }}><Texto tipo="label" cor={cores.perigo}>Consultar unidades</Texto><Icone nome="arrow-forward" cor={cores.perigo} tamanho={18}/></Pressable></View><BotaoSAMU /></View>
     {!compacta&&<Botao titulo="Emergência e contatos públicos" tonal icone="call-outline" onPress={()=>nav.navigate('Contatos')}/>}<View style={{flexDirection:'row',flexWrap:'wrap',gap:12}}>{[
       {titulo:'Remédios',detalhe:'Elenco e documentos',icone:'medical-outline',acao:()=>nav.navigate('Principal',{screen:'Buscar'})},
       {titulo:'Farmácias',detalhe:'Na sua região',icone:'location-outline',acao:()=>nav.navigate('Farmacias',{})},
@@ -47,7 +48,7 @@ export function Inicio() {
     <Linha titulo="Campanhas do mês" detalhe="Janeiro Branco, Setembro Amarelo e outros cuidados ao longo do ano" icone="calendar-outline" onPress={()=>nav.navigate('Campanhas')}/>
     <View style={[local.regiao, { backgroundColor: cores.suave }]}><Icone nome="location-outline" tamanho={20} /><View style={{ flex: 1 }}><Texto tipo="label">{geo.status === 'localizando' ? 'Encontrando sua região…' : geo.posicao ? `${proximas.length} ${proximas.length === 1 ? 'referência de soro até 50 km' : 'referências de soro até 50 km'}` : 'Encontre atendimento na sua região'}</Texto><Texto tipo="small" cor={cores.secundario}>{geo.posicao ? 'Distância em linha reta · referências de soro em MT' : 'Permita a localização ou escolha uma cidade em Locais.'}</Texto></View></View>
     {geo.posicao && proximas.length > 0 && <View>{proximas.slice(0, 2).map(u => <Linha key={u.id} titulo={u.nome} detalhe={`${u.municipio} · ${formatarDistancia(u.distancia!)}`} icone="business-outline" onPress={() => nav.navigate('Unidade', { id: u.id })} />)}<Botao titulo="Ver locais próximos" tonal icone="location-outline" onPress={() => nav.navigate('Principal', { screen: 'Locais' })} /></View>}
-    <Pressable accessibilityRole="button" accessibilityLabel="Buscar medicamentos no Farmácia Popular" onPress={() => nav.navigate('Principal', { screen: 'Buscar' })} style={({ pressed }) => [local.destaque, { backgroundColor: cores.primario, opacity: pressed ? .85 : 1 }]}>
+    <Pressable {...superficieVidro} accessibilityRole="button" accessibilityLabel="Buscar medicamentos no Farmácia Popular" onPress={() => nav.navigate('Principal', { screen: 'Buscar' })} style={({ pressed }) => [local.destaque, { backgroundColor: cores.primario, opacity: pressed ? .85 : 1 }]}>
       <View style={s.row}><Icone nome="medical-outline" cor={cores.branco} tamanho={32} /><Texto tipo="label" cor={cores.branco}>Farmácia Popular</Texto></View>
       <Texto tipo="heading" cor={cores.branco}>Seu remédio pode{ '\n' }estar aqui.</Texto>
       <View style={[local.chamada, { backgroundColor: cores.destaque }]}><Texto tipo="label" cor="#34283F">Buscar medicamento</Texto><Icone nome="arrow-forward" cor="#34283F" tamanho={20} /></View>
