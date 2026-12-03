@@ -123,4 +123,6 @@ O [plano de execução das 37 metas](PLANO-DE-EXECUCAO.md) organiza Base, Produt
 
 ## Solicitações posteriores — comunidade, conversa e VPS
 
+Solicitação de 02/12/2026: manter a candidata consultiva e planejar rotas internas, perfil opcional e acesso futuro a cartão SUS/dados pessoais. [Pesquisa, fases e critérios](ROTAS-E-PERFIL-FUTURO.md). Rotas podem ser prototipadas sem conta; acesso pessoal depende de integração oficial elegível, sem promessa de API pública ou parceria. Nenhum cadastro pessoal foi implementado.
+
 O código próprio passa a AGPL-3.0-only por decisão do mantenedor; [missão e motivo](LICENCA-E-COMUNIDADE.md). Sobre e comparação funcional do chat, contexto local por região e acabamento de vidro foram implementados; a escolha do formato definitivo permanece em avaliação. [Conversa, offline, LLM opcional e novas fontes](CONVERSA-OFFLINE-E-FONTES.md) separa entregas das próximas etapas. O [Docker da web](DOCKER-VPS.md) foi preparado e testado localmente; domínio/HTTPS, VPS externa e publicação automática após a atualização diária seguem pendentes. Não altera os critérios práticos dos três ciclos.
