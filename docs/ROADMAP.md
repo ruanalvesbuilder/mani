@@ -22,6 +22,7 @@ Em 01/12/2026, o usuário autorizou antecipar telas e funções enquanto a base 
 - [x] Busca por princípio ativo, incluindo tolerância a erros de digitação.
 - [x] Telas de início, busca, locais, salvos e perfil; fichas de unidade e medicamento.
 - [x] Telefone, rota externa por endereço, fonte e data visíveis.
+- [x] Compartilhamento explícito das fichas de medicamento e referências de soro, além da rede e preparo; cópia manual e limites de dados preservados. [Método](COMPARTILHAR-MODULOS.md). Envio entre aparelhos e links definitivos pendentes.
 - [x] Botão 192 fixo nas consultas de Soro e na ficha da unidade.
 - [x] Salvos locais, sem conta ou histórico de buscas.
 - [x] Cache da versão web exportada; dados incluídos no pacote Android.
