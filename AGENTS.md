@@ -62,7 +62,7 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
 
 Visão confirmada: utilidade pública de saúde para população geral, navegador e celular. Novos módulos em docs/ROADMAP.md. Repositório permanece privado.
 
-Estado técnico da candidata: tipagem + 18 TS, 31 Python e 93 E2E aprovados; conferência visual local; web e bundle Android exportados. Os três ciclos permanecem abertos para aparelho físico, revisão de saúde, acessibilidade, APK/AAB assinado, backend e integrações autorizadas. Consultar docs/VOZ-DA-MANI.md e docs/CANDIDATA.md. Inventário de 480 dependências e 38 avisos de fontes com hashes registrados; revisar lacunas de jimp-compact e tr46 antes de distribuição pública.
+Estado técnico da candidata: tipagem + 18 TS, 36 Python e 93 E2E aprovados; conferência visual local; web e bundle Android exportados. Os três ciclos permanecem abertos para aparelho físico, revisão de saúde, acessibilidade, APK/AAB assinado, backend e integrações autorizadas. Consultar docs/VOZ-DA-MANI.md e docs/CANDIDATA.md. Inventário de 480 dependências e 38 avisos de fontes com hashes registrados; revisar lacunas de jimp-compact e tr46 antes de distribuição pública.
 
 Recuperação de mapas: endereço/contato preservados, recarga explícita e estados sem promessa de disponibilidade; 67 E2E aprovados localmente. Perfil distingue versão do catálogo das datas de cada fonte. Detalhes em docs/MAPAS-E-RECUPERACAO.md.
 
@@ -83,3 +83,5 @@ Checklist web com contorno de tema e foco separado, cores de sistema no contrast
 Gerador de avisos corrigido: licença própria lida do manifesto AGPL-3.0-only, textos dos terceiros preservados. Três testes de controle, CI com 87 E2E e 27 verificações Docker aprovados; prévia/Docker na revisão 6b0b079. Permanecem duas lacunas integrais; ver docs/CONTROLE-DE-AVISOS.md.
 
 Compartilhamento de medicamento/soro com fonte/data, limites e cópia manual entregue; 18 regras e 93 E2E aprovados na CI c2e40de. Prévia/Docker na revisão c2999b6. Versão consultiva sem cadastro; rotas internas e dados pessoais futuros em docs/ROTAS-E-PERFIL-FUTURO.md. Meta 6 segue parcial por teste físico e links públicos definitivos.
+
+Resumo operacional do atualizador distingue fonte, commit e deploy. Execução 47024597660 e CI da base d7b685c aprovadas; 36 Python, 18 regras, 93 E2E e 27 verificações Docker. Base/prévia conferidas em 03/12 UTC; consulta sem mudança cadastral. Ver docs/ATUALIZACAO-SEGURA.md.
