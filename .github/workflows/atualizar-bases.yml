@@ -29,11 +29,13 @@ jobs:
           cache: npm
       - run: python -m pip install -r scripts/requirements.txt
       - run: npm ci
-      - run: python scripts/atualizar_bases.py
+      - id: fontes
+        run: python scripts/atualizar_bases.py
       - run: python -m unittest discover -s tests -v
       - run: npm run check
       - run: npm run build
       - name: Registrar somente bases validadas
+        id: registro
         run: |
           git config user.name 'Mani — atualização de dados'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -41,4 +43,16 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m 'dados: atualiza bases públicas e publicações oficiais'
             git push origin HEAD:${{ github.event.repository.default_branch }}
+            echo "registrado=true" >> "$GITHUB_OUTPUT"
+            echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          else
+            echo "registrado=false" >> "$GITHUB_OUTPUT"
           fi
+      - name: Resumo da execução e limites de publicação
+        if: always()
+        env:
+          MANI_ESTADO_JOB: ${{ job.status }}
+          MANI_ESTADO_FONTES: ${{ steps.fontes.outcome }}
+          MANI_REGISTRADO: ${{ steps.registro.outputs.registrado }}
+          MANI_COMMIT_DADOS: ${{ steps.registro.outputs.commit }}
+        run: python scripts/resumir_atualizacao.py
