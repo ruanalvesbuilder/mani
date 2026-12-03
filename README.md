@@ -6,6 +6,8 @@ Aplicativo gratuito e independente de utilidade pública: encontrar serviços de
 
 Nossa missão é tornar a informação de saúde mais simples de encontrar e permitir que outras pessoas ampliem e compartilhem esses benefícios. [Missão e comunidade](docs/MISSAO.md) · [Por que AGPL 3.0](docs/LICENCA-E-COMUNIDADE.md).
 
+Rodada de desenvolvimento encerrada em 03/12/2026, com verificações finais e pendências registradas em [ENCERRAMENTO.md](docs/ENCERRAMENTO.md). Candidata consultiva privada; novas entregas somente após retomada pelo mantenedor.
+
 ## Telas reais e sprint atual
 
 O [percurso de retirada](docs/PERCURSO-RETIRADA.md) mantém o item escolhido até a farmácia, reúne documentos e destino e permite compartilhar o preparo por ação explícita, sem confirmar estoque.
