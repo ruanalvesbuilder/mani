@@ -23,3 +23,9 @@ Não há nova conta, armazenamento de destinatário ou integração com WhatsApp
 Duas regras novas verificam procedência, documentos por item, limites e exclusão de campos pessoais. Seis cenários de navegador (mobile/desktop) cobrem ficha de medicamento offline, preparo de referência por ação explícita, cancelamento e recuperação de erro. O envio é simulado: os testes não mandam mensagens, não ligam e não provam recebimento em outro aparelho.
 
 A meta continua parcial: faltam o teste físico entre dois aparelhos e a política de links definitivos para fichas em uma publicação pública. A prévia privada não é tratada como permalink público. Não houve ampliação de cobertura de soro nem revisão clínica adicional por causa desta função.
+
+## Capturas reais da web
+
+<img src="imagens/compartilhar-item-celular.png" alt="Ficha do item com compartilhamento e alternativa textual de cópia no celular" width="300">
+
+![Referência de soro com compartilhamento e 192 preservado no computador](imagens/compartilhar-soro-desktop.png)

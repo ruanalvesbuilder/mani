@@ -43,7 +43,7 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
   - [x] Exportação web, cache offline e bundle Android
   - [ ] Homologação em Android físico simples e acessibilidade
   - [x] Hierarquia acessível de títulos e fluxo busca/ficha somente por teclado testado na web mobile e desktop; homologação assistiva completa pendente
-  - [x] Compartilhamento explícito de fichas da rede nacional com fonte/data, rota e alternativa textual; envio entre aparelhos e fichas soro/medicamento pendentes
+  - [x] Compartilhamento explícito de fichas da rede nacional com fonte/data, rota e alternativa textual; texto de soro/medicamento disponível; envio entre aparelhos e links públicos definitivos pendentes
   - [x] Checklist Antes de sair no elenco PFPB, por medicamento/fralda/absorvente, com fonte/data e representação específica; unificação com destino e teste prático pendentes
   - [x] Resumo opcional por voz nas fichas, parada ao sair e recuperação por texto; áudio e leitor de tela em aparelho físico pendentes
   - [x] Percurso item → farmácia → documentos, com contexto validado e preparo compartilhável por ação explícita; estoque e retirada não confirmados
@@ -62,7 +62,7 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
 
 Visão confirmada: utilidade pública de saúde para população geral, navegador e celular. Novos módulos em docs/ROADMAP.md. Repositório permanece privado.
 
-Estado técnico da candidata: tipagem + 16 TS, 31 Python e 87 E2E aprovados; conferência visual local; web e bundle Android exportados. Os três ciclos permanecem abertos para aparelho físico, revisão de saúde, acessibilidade, APK/AAB assinado, backend e integrações autorizadas. Consultar docs/VOZ-DA-MANI.md e docs/CANDIDATA.md. Inventário de 480 dependências e 38 avisos de fontes com hashes registrados; revisar lacunas de jimp-compact e tr46 antes de distribuição pública.
+Estado técnico da candidata: tipagem + 18 TS, 31 Python e 93 E2E aprovados; conferência visual local; web e bundle Android exportados. Os três ciclos permanecem abertos para aparelho físico, revisão de saúde, acessibilidade, APK/AAB assinado, backend e integrações autorizadas. Consultar docs/VOZ-DA-MANI.md e docs/CANDIDATA.md. Inventário de 480 dependências e 38 avisos de fontes com hashes registrados; revisar lacunas de jimp-compact e tr46 antes de distribuição pública.
 
 Recuperação de mapas: endereço/contato preservados, recarga explícita e estados sem promessa de disponibilidade; 67 E2E aprovados localmente. Perfil distingue versão do catálogo das datas de cada fonte. Detalhes em docs/MAPAS-E-RECUPERACAO.md.
 
@@ -81,3 +81,5 @@ Compatibilidade selecionada: oito cenários Firefox/WebKit aprovados localmente,
 Checklist web com contorno de tema e foco separado, cores de sistema no contraste forçado; 12 cenários direcionados e CI completa com 87 E2E aprovados. Prévia/Docker local na revisão 84ff2d5; ver docs/COMPATIBILIDADE.md e docs/ENTREGA-2026-12-02.md. Homologação física/assistiva pendente.
 
 Gerador de avisos corrigido: licença própria lida do manifesto AGPL-3.0-only, textos dos terceiros preservados. Três testes de controle, CI com 87 E2E e 27 verificações Docker aprovados; prévia/Docker na revisão 6b0b079. Permanecem duas lacunas integrais; ver docs/CONTROLE-DE-AVISOS.md.
+
+Compartilhamento de medicamento/soro com fonte/data, limites e cópia manual entregue; 18 regras e 93 E2E aprovados na CI c2e40de. Prévia/Docker na revisão c2999b6. Versão consultiva sem cadastro; rotas internas e dados pessoais futuros em docs/ROTAS-E-PERFIL-FUTURO.md. Meta 6 segue parcial por teste físico e links públicos definitivos.

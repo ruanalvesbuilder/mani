@@ -10,9 +10,9 @@ Consulta interna de 41 itens Farmácia Popular, farmácias participantes, rede C
 
 ## Evidências
 
-- Tipagem TypeScript e dezesseis testes de regras/API passaram.
+- Tipagem TypeScript e dezoito testes de regras/API passaram.
 - Trinta e um testes Python passaram, incluindo integridade dos 27 pacotes regionais, hashes de avisos e recuperação das saídas em falhas da atualização.
-- Oitenta e sete testes de navegador passaram localmente: 79 Chromium e oito de compatibilidade selecionada Firefox/WebKit. Há três omissões de plataforma: uma verificação exclusivamente mobile no projeto desktop e dois cenários de zoom desktop na configuração móvel. Incluem localização negada, geolocalização paulista, cache offline, chat, medicamentos, ficha/mapa, campanhas, transparência e estados acessíveis. [Cobertura e limites entre motores](COMPATIBILIDADE.md).
+- Noventa e três testes de navegador passaram localmente: 85 Chromium e oito de compatibilidade selecionada Firefox/WebKit. Há três omissões de plataforma: uma verificação exclusivamente mobile no projeto desktop e dois cenários de zoom desktop na configuração móvel. Incluem localização negada, geolocalização paulista, cache offline, chat, medicamentos, ficha/mapa, campanhas, transparência e estados acessíveis. [Cobertura entre motores](COMPATIBILIDADE.md) e [compartilhamento dos módulos](COMPARTILHAR-MODULOS.md).
 - Exportação web e bundle Android foram gerados. Bundle não é APK/AAB assinado.
 - Rodadas anteriores receberam parecer independente **ship**. O refinamento posterior de superfícies e conversa foi conferido localmente, sem um novo parecer independente. Isso não certifica o conteúdo do provedor de mapas nem constitui auditoria completa de acessibilidade.
 - `npm audit --omit=dev --audit-level=low` não apontou vulnerabilidades conhecidas no momento da conferência. Não é garantia permanente.

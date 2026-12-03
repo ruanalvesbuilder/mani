@@ -52,7 +52,7 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
 
 Visão confirmada: utilidade pública de saúde para população geral, navegador e celular. Novos módulos em docs/ROADMAP.md. Repositório permanece privado.
 
-Estado técnico da candidata: tipagem + 16 TS, 31 Python e 87 E2E aprovados; conferência visual local; web e bundle Android exportados. Os três ciclos permanecem abertos para aparelho físico, revisão de saúde, acessibilidade, APK/AAB assinado, backend e integrações autorizadas. Consultar docs/VOZ-DA-MANI.md e docs/CANDIDATA.md. Inventário de 480 dependências e 38 avisos de fontes com hashes registrados; revisar lacunas de jimp-compact e tr46 antes de distribuição pública.
+Estado técnico da candidata: tipagem + 18 TS, 31 Python e 93 E2E aprovados; conferência visual local; web e bundle Android exportados. Os três ciclos permanecem abertos para aparelho físico, revisão de saúde, acessibilidade, APK/AAB assinado, backend e integrações autorizadas. Consultar docs/VOZ-DA-MANI.md e docs/CANDIDATA.md. Inventário de 480 dependências e 38 avisos de fontes com hashes registrados; revisar lacunas de jimp-compact e tr46 antes de distribuição pública.
 
 Verificação web de versão implementada com página aberta/conectada, limite explícito de 24h, ação manual em Fontes e aviso adiável. Preserva conversa até reabrir e mantém cache anterior/regional. Não é deploy automático nem sincronização fechada/offline; ver docs/VERIFICACAO-DE-VERSAO.md e o Estado de AGENTS.md.
 
@@ -61,3 +61,5 @@ Compatibilidade selecionada: oito cenários Firefox/WebKit aprovados localmente,
 Checklist web com contorno de tema e foco separado, cores de sistema no contraste forçado; 12 cenários direcionados e CI completa com 87 E2E aprovados. Prévia/Docker local na revisão 84ff2d5; ver docs/COMPATIBILIDADE.md e docs/ENTREGA-2026-12-02.md. Homologação física/assistiva pendente.
 
 Gerador de avisos corrigido: licença própria lida do manifesto AGPL-3.0-only, textos dos terceiros preservados. Três testes de controle, CI com 87 E2E e 27 verificações Docker aprovados; prévia/Docker na revisão 6b0b079. Permanecem duas lacunas integrais; ver docs/CONTROLE-DE-AVISOS.md.
+
+Compartilhamento de medicamento/soro com fonte/data, limites e cópia manual entregue; 18 regras e 93 E2E aprovados na CI c2e40de. Prévia/Docker na revisão c2999b6. Versão consultiva sem cadastro; rotas internas e dados pessoais futuros em docs/ROTAS-E-PERFIL-FUTURO.md. Meta 6 segue parcial por teste físico e links públicos definitivos.
