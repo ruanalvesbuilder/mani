@@ -29,3 +29,11 @@ Rodar: `python -m unittest discover -s tests -v`. O teste de navegador de transp
 
 O atualizador agora inclui [amostragem documental nacional](AMOSTRA-NACIONAL.md), identificação dos arquivos de origem por hash e downloads com substituição somente após conclusão. O relatório entra na recuperação de saídas e no commit validado; diferenças de endereço entre PFPB e CNES permanecem sinalizadas, sem confirmação de campo.
 
+## Resumo operacional no GitHub
+
+`scripts/resumir_atualizacao.py` produz um resumo ao final do workflow, inclusive após falha. Usa o resultado real das etapas e os outputs escritos somente depois do push para distinguir consulta validada, registro confirmado, ausência de mudanças e execução incompleta. Na falha, números/data dos arquivos disponíveis não são apresentados como nova consulta aprovada. Estado ausente ou inválido não gera um aviso de sucesso.
+
+O resumo inclui contagens, comparação agregada, data com fuso e SHA quando o envio é confirmado. Não altera dados, não consulta pacientes, não publica hospedagem nem envia mensagens a mantenedores. Alertas externos e implantação automática permanecem no roadmap. Cancelamento forçado antes de o runner executar a etapa pode impedir o resumo; os logs/status do GitHub continuam a evidência da execução.
+
+Cinco testes adicionais cobrem sucesso com commit, falha de fonte, falha posterior, comparação ausente/registro não confirmado e estado inválido. O relatório usa [GITHUB_STEP_SUMMARY, documentado pelo GitHub](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#adding-a-job-summary), sem nova dependência.
+
