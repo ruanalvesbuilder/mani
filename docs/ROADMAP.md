@@ -2,6 +2,8 @@
 
 Atualizado em 02/12/2026. Visão confirmada pelo mantenedor: um aplicativo gratuito de utilidade pública que reúne serviços oficiais de saúde, com linguagem simples, identidade própria e acesso pelo navegador e pelo celular. Android usa a mesma base Expo + TypeScript. Kit Mani Colheita recebido e aprovado pelo mantenedor em 01/12/2026. Código próprio AGPL-3.0-only; avisos e condições de terceiros preservados.
 
+**Fechamento desta rodada:** por orientação do mantenedor, encerrar após contornos, menu responsivo/recolhível e efeitos de vidro. Novas funcionalidades permanecem planejadas, sem início automático. [Entrega visual e critérios que continuam abertos](AJUSTES-FINAIS-E-PAUSA.md).
+
 ## Os três ciclos
 
 O projeto continua com **3 ciclos por entrega**: base → produto → lançamento. Novos módulos entram em entregas posteriores, cada uma percorrendo os mesmos ciclos. Não há prazo de calendário prometido: dados, revisão de saúde e teste prático determinam a passagem.
