@@ -3,7 +3,29 @@ import { test } from 'node:test';
 import { cidadeSugerida, filtrarRede, mapaUrl, validarPacoteRede, LocalRede } from './rede-domain';
 import { detectarCidade, responderGuia } from './guia-domain';
 import { resumoAlteracoes } from './transparencia-domain';
-import { textoFichaPublica,textoPreparoRetirada } from './ficha-publica';
+import { textoFichaPublica,textoPreparoRetirada,textoFichaMedicamento,textoFichaSoro } from './ficha-publica';
+import { rotaEndereco } from './domain';
+
+test('compartilhar item usa documentos específicos e somente campos públicos',()=>{
+ const item=medicamentos.find(m=>m.id==='pfpb-absorvente-higienico')!;
+ const texto=textoFichaMedicamento({...item,consulta:'receita particular',posicaoUsuario:'segredo',marcado:true} as typeof item);
+ assert.match(texto,/Autorização do Programa Dignidade Menstrual/);
+ assert.ok(!texto.includes('Receita médica dentro da validade'));
+ assert.match(texto,/Elenco: https:/);assert.match(texto,/Regras: https:/);
+ assert.match(texto,/estoque não informado/);assert.match(texto,/não é prescrição/);
+ for(const privado of ['receita particular','segredo','marcado'])assert.ok(!texto.includes(privado));
+});
+
+test('compartilhar soro prioriza 192, fonte e limites sem dados da sessão',()=>{
+ const item={...unidades[0],telefone:'',posicaoUsuario:'segredo',conversa:'relato pessoal'};
+ const texto=textoFichaSoro(item);
+ assert.ok(texto.startsWith('Em emergência, ligue 192.'));
+ assert.ok(texto.includes(item.nome));assert.ok(texto.includes(rotaEndereco(item)));
+ assert.match(texto,/Telefone não informado/);assert.match(texto,/Fonte: https:/);
+ assert.match(texto,/não confirma disponibilidade atual de soro/);
+ assert.match(texto,/não é pedido de socorro/);
+ assert.ok(!texto.includes('segredo'));assert.ok(!texto.includes('relato pessoal'));
+});
 import { leituraLocal,leituraMedicamento,leituraSoro } from './leitura-domain';
 import { medicamentos,unidades } from './catalog';
 import { medicamentoDoPercurso } from './percurso-domain';

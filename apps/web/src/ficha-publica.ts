@@ -1,7 +1,34 @@
-import { dataBrasileira,Medicamento } from './domain';
+import { dataBrasileira,Medicamento,Unidade,rotaEndereco } from './domain';
 import { enderecoCompleto, fonteLocal, LocalRede } from './rede-domain';
 import { documentosRetirada } from './retirada-domain';
 import regras from '../../../data/regras-retirada.json';
+
+export function textoFichaMedicamento(item:Medicamento){
+  return [
+    `Mani · ${item.apresentacao}`,
+    'Item do elenco consultado do Farmácia Popular. Gratuito conforme as regras do programa; estoque não informado.',
+    'Antes de sair — documentos:',...documentosRetirada(item.apresentacao).map(d=>'- '+d),
+    'A apresentação e a receita precisam corresponder às regras do programa. Representação e exceções têm regras próprias.',
+    `Elenco: ${item.fonte} · referência de ${dataBrasileira(item.atualizado_em)}.`,
+    `Regras: ${regras.fonte} · consultadas em ${dataBrasileira(regras.consultado_em)}.`,
+    'Confirme estoque e regras com a farmácia. Esta ficha não é prescrição, reserva ou autorização de retirada.',
+    'Mani é independente. Em emergência, ligue 192.',
+  ].join('\n');
+}
+
+export function textoFichaSoro(item:Unidade){
+  return [
+    'Em emergência, ligue 192.',
+    `Mani · referência de soro: ${item.nome}`,
+    `${item.endereco}, ${item.municipio}, ${item.uf}`,
+    item.telefone?`Telefone cadastrado: ${item.telefone}`:'Telefone não informado nesta base.',
+    `Rota pelo endereço: ${rotaEndereco(item)}`,
+    `Fonte: ${item.fonte}${item.fonte_pagina?` · página ${item.fonte_pagina}`:''}`,
+    `Referência de ${dataBrasileira(item.atualizado_em)}.`,
+    'Cadastro de referência não confirma disponibilidade atual de soro, horário ou atendimento. A equipe de saúde define o atendimento necessário.',
+    'Mani é independente. Esta ficha não é pedido de socorro nem indicação de soro.',
+  ].join('\n');
+}
 
 export function textoPreparoRetirada(local:LocalRede,item:Medicamento,consultadoEm:string){
   if(local.tipo!=='farmacia')throw new Error('O preparo PFPB precisa de uma farmácia participante.');
