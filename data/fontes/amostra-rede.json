@@ -1,8 +1,8 @@
 {
-  "gerado_em": "2026-12-03T12:07:16.592952+00:00",
+  "gerado_em": "2026-12-04T10:49:27.659052+00:00",
   "metodo": "Menor ID por UF: uma farmácia com coordenadas, uma sem e uma unidade, quando existentes. Leitura documental independente da transformação.",
   "limite": "Amostra documental automatizada; não atesta atendimento, estoque, vigência ou posição física.",
-  "metadata_sha256": "08b60e18adff3956627d27166815c44087a3c1b7bafe1a3a8f4218ba9ec6c3b7",
+  "metadata_sha256": "9a9fc6ef5d441fd0a1a9939546f9105fe90be1bc655481d6f19425b92a697c15",
   "origens": {
     "farmacias": {
       "arquivo": "farmacias.xlsx",
@@ -13,8 +13,8 @@
     "cnes": {
       "arquivo": "cnes-brasil.zip",
       "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/CNES/cnes_estabelecimentos_json.zip",
-      "sha256": "5547fa1024147375cfdea71bae14e01589775fe9715bd5c5fd6e356c8fe46e55",
-      "bytes": 68874275
+      "sha256": "cf40057584989fde9de521c0f9f1f40e992d0a6d5c423d166609d72e38abc3c9",
+      "bytes": 68887650
     },
     "municipios": {
       "arquivo": "municipios-ibge.json",
