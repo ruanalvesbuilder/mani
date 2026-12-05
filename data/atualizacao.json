@@ -1,5 +1,5 @@
 {
-  "verificado_em": "2026-12-04T10:49:28.705151+00:00",
+  "verificado_em": "2026-12-05T10:45:53.621252+00:00",
   "resultado": "validado",
   "fontes": {
     "farmacias": "https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/publicacoes/farmacias-participante-do-programa-farmacia-popular/@@download/file",
@@ -16,172 +16,15 @@
       "farmacias": {
         "incluidos": 0,
         "removidos": 0,
-        "alterados": 4
+        "alterados": 0
       },
       "unidades": {
-        "incluidos": 8,
-        "removidos": 1,
-        "alterados": 12
+        "incluidos": 0,
+        "removidos": 0,
+        "alterados": 0
       }
     },
-    "estados": {
-      "MA": {
-        "farmacias": {
-          "incluidos": 0,
-          "removidos": 0,
-          "alterados": 0
-        },
-        "unidades": {
-          "incluidos": 3,
-          "removidos": 0,
-          "alterados": 0
-        }
-      },
-      "MG": {
-        "farmacias": {
-          "incluidos": 0,
-          "removidos": 0,
-          "alterados": 2
-        },
-        "unidades": {
-          "incluidos": 2,
-          "removidos": 0,
-          "alterados": 1
-        }
-      },
-      "MS": {
-        "farmacias": {
-          "incluidos": 0,
-          "removidos": 0,
-          "alterados": 0
-        },
-        "unidades": {
-          "incluidos": 0,
-          "removidos": 0,
-          "alterados": 1
-        }
-      },
-      "PA": {
-        "farmacias": {
-          "incluidos": 0,
-          "removidos": 0,
-          "alterados": 0
-        },
-        "unidades": {
-          "incluidos": 1,
-          "removidos": 0,
-          "alterados": 0
-        }
-      },
-      "PI": {
-        "farmacias": {
-          "incluidos": 0,
-          "removidos": 0,
-          "alterados": 0
-        },
-        "unidades": {
-          "incluidos": 0,
-          "removidos": 1,
-          "alterados": 0
-        }
-      },
-      "PR": {
-        "farmacias": {
-          "incluidos": 0,
-          "removidos": 0,
-          "alterados": 0
-        },
-        "unidades": {
-          "incluidos": 1,
-          "removidos": 0,
-          "alterados": 0
-        }
-      },
-      "RJ": {
-        "farmacias": {
-          "incluidos": 0,
-          "removidos": 0,
-          "alterados": 0
-        },
-        "unidades": {
-          "incluidos": 1,
-          "removidos": 0,
-          "alterados": 0
-        }
-      },
-      "RO": {
-        "farmacias": {
-          "incluidos": 0,
-          "removidos": 0,
-          "alterados": 1
-        },
-        "unidades": {
-          "incluidos": 0,
-          "removidos": 0,
-          "alterados": 0
-        }
-      },
-      "RS": {
-        "farmacias": {
-          "incluidos": 0,
-          "removidos": 0,
-          "alterados": 0
-        },
-        "unidades": {
-          "incluidos": 0,
-          "removidos": 0,
-          "alterados": 1
-        }
-      },
-      "SC": {
-        "farmacias": {
-          "incluidos": 0,
-          "removidos": 0,
-          "alterados": 0
-        },
-        "unidades": {
-          "incluidos": 0,
-          "removidos": 0,
-          "alterados": 1
-        }
-      },
-      "SE": {
-        "farmacias": {
-          "incluidos": 0,
-          "removidos": 0,
-          "alterados": 0
-        },
-        "unidades": {
-          "incluidos": 0,
-          "removidos": 0,
-          "alterados": 1
-        }
-      },
-      "SP": {
-        "farmacias": {
-          "incluidos": 0,
-          "removidos": 0,
-          "alterados": 1
-        },
-        "unidades": {
-          "incluidos": 0,
-          "removidos": 0,
-          "alterados": 3
-        }
-      },
-      "TO": {
-        "farmacias": {
-          "incluidos": 0,
-          "removidos": 0,
-          "alterados": 0
-        },
-        "unidades": {
-          "incluidos": 0,
-          "removidos": 0,
-          "alterados": 4
-        }
-      }
-    }
+    "estados": {}
   },
   "observacao": "Farmácias participantes PFPB, CNES, notícias de vacinação e campanhas de conscientização. O elenco de medicamentos e o piloto de soro mantêm revisão própria; não são sincronizados por este atualizador. Estoque não é confirmado."
 }
