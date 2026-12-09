@@ -95,3 +95,5 @@ CONFERÊNCIA FINAL 03/12/2026: atualização automática be2cc58 incorporada; 10
 RETOMADA 08/12/2026: abertura pública do código autorizada, apresentação de portfólio, autoria e créditos, modelos de bugs e PRs comunitários. Não confundir abertura do repositório com homologação do aplicativo. APK apenas avaliado/documentado, sem instalador gerado ou publicação em loja. Ver docs/ABERTURA-COMUNIDADE.md e docs/PORTFOLIO.md. Demais frentes seguem no roadmap.
 
 APRESENTAÇÃO 08/12/2026: retirar o link de demonstração privado do ChatGPT Site do README, documentos e campo homepage no GitHub. Rodapé do README reúne Projeto/autoria, documentação, créditos e bugs/PRs. Licença permanece AGPL-3.0-only; a pergunta sobre MIT ainda não autoriza troca.
+
+APRESENTAÇÃO AUTORAL 08/12/2026: autoria de Ruan Alves. Não inserir atribuições editoriais a perfis externos por terem servido de exemplo de organização. Apresentação focada na Mani, missão, inspiração, capturas, estrutura e colaboração. Preservar as atribuições de dependências, fontes e materiais realmente utilizados.

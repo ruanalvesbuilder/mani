@@ -1,6 +1,6 @@
 # Contribuir com a Mani
 
-A Mani recebe **issues e pull requests**. A rede de farmácias e unidades SUS cobre as 27 UFs; o módulo Soro tem um recorte de Mato Grosso. Mudanças de dados devem ser rastreáveis e revisadas antes da integração.
+A Mani recebe **issues e pull requests alinhados ao escopo do projeto**, com revisão do mantenedor antes da integração. Consulte o escopo autorizado no README e o roadmap; novas funcionalidades fora dele precisam ser discutidas primeiro em uma issue. A rede de farmácias e unidades SUS cobre as 27 UFs; o módulo Soro tem um recorte de Mato Grosso. Mudanças de dados devem ser rastreáveis e revisadas antes da integração.
 
 ## Primeira contribuição
 

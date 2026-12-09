@@ -40,5 +40,3 @@ APK assinado, teste físico, revisão de saúde, revisão integral de fontes/lic
 ## Construir em comunidade
 
 Contribuições por issues e pull requests são bem-vindas e passam por revisão. Há espaço para documentação, dados com procedência, acessibilidade, design e código. [Como participar](../CONTRIBUTING.md).
-
-A organização da apresentação e das orientações para bugs tomou como referência o [Pulso, de Matheus Mongarde](https://github.com/matheusmongarde/pulse), indicado pelo mantenedor. Textos próprios da Mani; nenhum código, imagem ou funcionalidade desse projeto foi incorporado nesta rodada.

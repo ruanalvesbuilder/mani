@@ -10,7 +10,7 @@ Nossa missão é tornar a informação de saúde mais simples de encontrar e per
 
 **Desenvolvido por [Ruan Alves](https://github.com/ruanalvesbuilder).** A Mani é um projeto gratuito de utilidade pública e portfólio, aberto a pessoas que queiram estudar, adaptar e melhorar seus caminhos de acesso à saúde.
 
-**Issues e pull requests são bem-vindos:** código, acessibilidade, documentação, design e correções de dados com fontes verificáveis. Pull request é uma proposta de alteração; o mantenedor revisa antes de integrar. Abrir o código não concede acesso direto de escrita à main.
+**Issues e pull requests dentro do escopo da Mani são bem-vindos:** código, acessibilidade, documentação, design e correções de dados com fontes verificáveis. Pull request é uma proposta de alteração; o mantenedor revisa antes de integrar. Abrir o código não concede acesso direto de escrita à main.
 
 [Como contribuir](CONTRIBUTING.md) · [Relatar um bug](https://github.com/ruanalvesbuilder/mani/issues/new/choose) · [Case de portfólio](docs/PORTFOLIO.md) · [Roadmap](docs/ROADMAP.md) · [Segurança](SECURITY.md)
 
@@ -170,7 +170,7 @@ Recuperação de mapas externos, alternativas sem conexão e limites dos eventos
 
 ## Projeto
 
-**Mani é desenvolvida por [Ruan Alves](https://github.com/ruanalvesbuilder).** Gratuita na proposta do mantenedor, independente do governo e aberta à colaboração. Queremos simplificar o acesso à informação de saúde e compartilhar as melhorias com a comunidade. [Nossa missão](docs/MISSAO.md).
+**Criada e desenvolvida por [Ruan Alves](https://github.com/ruanalvesbuilder).** A Mani nasceu para tornar a informação de saúde mais fácil de encontrar e entender. É um projeto gratuito de utilidade pública, independente do governo, com código aberto e espaço para a comunidade contribuir. [Nossa missão](docs/MISSAO.md).
 
 ### Créditos e uso
 
@@ -180,8 +180,4 @@ Ao adaptar ou redistribuir, preserve os avisos de autoria e licença aplicáveis
 
 Abra uma issue com os passos, o resultado esperado, o que aconteceu e o navegador/aparelho. Imagens devem estar sem dados pessoais. Para erro de cadastro, informe fonte oficial e data. Não publique receitas, CPF, prontuários ou senhas. Falhas de segurança seguem o [canal privado](SECURITY.md). O repositório não atende emergências.
 
-Você também pode enviar uma proposta de melhoria por pull request. O mantenedor revisa antes de integrar; não há garantia de prazo de atendimento. Consulte [CONTRIBUTING.md](CONTRIBUTING.md).
-
-### Referência de apresentação
-
-A organização editorial tomou como referência o [Pulso, de Matheus Mongarde](https://github.com/matheusmongarde/pulse), indicado pelo mantenedor. Os textos da Mani são próprios; nenhum código ou imagem do Pulso foi incorporado nesta rodada. As atribuições técnicas estão em [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+Aceitamos pull requests alinhados ao escopo da Mani. Cada proposta passa pela revisão do mantenedor antes de integrar a versão principal. Novos módulos ou mudanças de direção devem ser discutidos primeiro em uma issue e avaliados no roadmap; não há garantia de prazo de atendimento. Consulte [CONTRIBUTING.md](CONTRIBUTING.md).

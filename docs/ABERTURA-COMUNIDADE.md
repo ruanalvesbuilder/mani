@@ -6,7 +6,6 @@ Retomada autorizada pelo mantenedor para tornar o repositório público e atuali
 
 README com autoria de Ruan Alves, missão gratuita, telas reais, créditos, bugs e links de documentação. Case em [PORTFOLIO.md](PORTFOLIO.md). Issues e pull requests são aceitos, com revisão antes de integrar à main. Colaborar não dá permissão de push direto. Modelos ajudam a relatar bugs, corrigir dados e propor melhorias.
 
-A estrutura editorial tomou como referência o [Pulso de Matheus Mongarde](https://github.com/matheusmongarde/pulse), indicado pelo mantenedor. A política da Mani recebe PRs. Não copiamos código, imagens ou textos do Pulso; a referência não é dependência nem integração.
 
 ## Revisão antes da abertura
 
