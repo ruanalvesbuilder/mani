@@ -128,7 +128,7 @@ O [estudo do ecossistema](ECOSSISTEMA-MIT.md) prioriza referências para acessib
 
 [VOZ-DA-MANI.md](VOZ-DA-MANI.md) registra acolhimento e história com fonte Fiocruz; o guia local já inclui saudações e apresentação da personagem, sem avaliação clínica. Evolução conversacional exige escopo e avaliação próprios, sem presumir LLM ou integração pessoal.
 
-Evidência técnica atual: tipagem, 8 TS, 14 Python e 22 E2E aprovados; revisão visual ship e exportações web/Android. Primeira CI e atualizador diário passaram; prévia privada versão 1 publicada em [Mani](https://mani-saude-ruanalves.ruanalves.chatgpt.site), snapshot `c316dfc`. Não é lançamento público. Os critérios de campo, saúde, acessibilidade, assinatura, backend e parceria continuam abertos. A [candidata](CANDIDATA.md) e o [checklist](LANCAMENTO.md) detalham limites. Revisar as três lacunas de avisos integrais e condições dos dados antes da distribuição pública; 20 projetos pesquisados não significam código incorporado.
+Evidência técnica atual: tipagem, 8 TS, 14 Python e 22 E2E aprovados; revisão visual ship e exportações web/Android. Primeira CI e atualizador diário passaram; prévia privada versão 1 publicada em prévia privada histórica (endereço retirado), snapshot `c316dfc`. Não é lançamento público. Os critérios de campo, saúde, acessibilidade, assinatura, backend e parceria continuam abertos. A [candidata](CANDIDATA.md) e o [checklist](LANCAMENTO.md) detalham limites. Revisar as três lacunas de avisos integrais e condições dos dados antes da distribuição pública; 20 projetos pesquisados não significam código incorporado.
 
 ## Plano das próximas entregas
 

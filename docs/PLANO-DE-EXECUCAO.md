@@ -6,7 +6,7 @@ Este plano transforma o [backlog de 37 ideias](IDEIAS-37.md) em oito entregas or
 
 A candidata técnica já funciona: rede nas 27 UFs, 41 itens Farmácia Popular, oito referências de soro MT, guia local, 32 campanhas mensais, fontes, salvos e temas. Evidências registradas: tipagem, 8 testes TS, 14 Python e 22 E2E; primeira CI e atualizador diário bem-sucedidos; revisão visual ship. Isso não substitui homologação física, clínica ou de acessibilidade.
 
-A **prévia privada versão 1** foi publicada em [Mani](https://mani-saude-ruanalves.ruanalves.chatgpt.site), snapshot do SHA `c316dfc`, implantação `appgdep_6b0f8fa7b2fc8191ac261bbe5abd9e5d` concluída. Não é lançamento público nem APK/AAB assinado. O atualizador diário modifica arquivos na main do GitHub; o snapshot hospedado precisa de nova publicação para refletir mudanças.
+A **prévia privada versão 1** foi publicada em prévia privada histórica (endereço retirado), snapshot do SHA `c316dfc`, implantação `appgdep_6b0f8fa7b2fc8191ac261bbe5abd9e5d` concluída. Não é lançamento público nem APK/AAB assinado. O atualizador diário modifica arquivos na main do GitHub; o snapshot hospedado precisa de nova publicação para refletir mudanças.
 
 | Macrociclo | Entregas | Estado real | Prova para encerrar |
 | --- | --- | --- | --- |

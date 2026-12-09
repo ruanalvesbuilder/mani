@@ -93,3 +93,5 @@ ENCERRAMENTO ADICIONAL SOLICITADO: menu 280px/conteúdo amplo, seletores web pr�
 CONFERÊNCIA FINAL 03/12/2026: atualização automática be2cc58 incorporada; 105 E2E, 36 Python, 18 regras, 13 Node e três testes de avisos aprovados. Docker/Caddy, web/Android e IA real local conferidos. Encerramento em docs/ENCERRAMENTO.md. Não iniciar novas frentes sem pedido do mantenedor. Repositório permanece privado; critérios de lançamento público continuam abertos.
 
 RETOMADA 08/12/2026: abertura pública do código autorizada, apresentação de portfólio, autoria e créditos, modelos de bugs e PRs comunitários. Não confundir abertura do repositório com homologação do aplicativo. APK apenas avaliado/documentado, sem instalador gerado ou publicação em loja. Ver docs/ABERTURA-COMUNIDADE.md e docs/PORTFOLIO.md. Demais frentes seguem no roadmap.
+
+APRESENTAÇÃO 08/12/2026: retirar o link de demonstração privado do ChatGPT Site do README, documentos e campo homepage no GitHub. Rodapé do README reúne Projeto/autoria, documentação, créditos e bugs/PRs. Licença permanece AGPL-3.0-only; a pergunta sobre MIT ainda não autoriza troca.

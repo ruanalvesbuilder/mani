@@ -16,14 +16,6 @@ Nossa missão é tornar a informação de saúde mais simples de encontrar e per
 
 **Estágio: candidata experimental e consultiva.** A abertura do código não encerra a homologação de saúde, acessibilidade ou aparelhos físicos. Não há APK publicado nem aplicativo aprovado nas lojas. A rodada de produto foi encerrada em 03/12/2026; a retomada de 08/12 prepara a apresentação pública e a colaboração. Veja [encerramento técnico](docs/ENCERRAMENTO.md) e [abertura à comunidade](docs/ABERTURA-COMUNIDADE.md).
 
-### Créditos e uso
-
-Ao adaptar ou redistribuir, preserve os avisos de autoria e licença aplicáveis e cumpra a AGPL-3.0-only do código próprio. Dependências, documentos, fontes e bases mantêm suas licenças. Veja [LICENSE](LICENSE), [avisos de terceiros](THIRD_PARTY_NOTICES.txt) e [licença e comunidade](docs/LICENCA-E-COMUNIDADE.md). Estrela no GitHub e divulgação são apoios voluntários, sem condição para usar o projeto.
-
-### Encontrou um problema?
-
-Abra uma issue com os passos, o resultado esperado, o que aconteceu e o navegador/aparelho. Imagens devem estar sem dados pessoais. Para erro de cadastro, informe fonte oficial e data. Não publique receitas, CPF, prontuários ou senhas. Falhas de segurança seguem o [canal privado](SECURITY.md). O repositório não atende emergências.
-
 ## Telas reais e sprint atual
 
 O [percurso de retirada](docs/PERCURSO-RETIRADA.md) mantém o item escolhido até a farmácia, reúne documentos e destino e permite compartilhar o preparo por ação explícita, sem confirmar estoque.
@@ -110,7 +102,7 @@ A exportação Android é JavaScript + assets, não um instalador assinado. O bu
 
 Fichas de medicamentos, unidades da rede e referências de soro oferecem leitura opcional de um resumo pela voz do sistema, com parada explícita e ao sair da tela. O texto continua disponível. [Plataformas, testes e limites da leitura](docs/LEITURA-EM-VOZ.md).
 
-Na consulta da rede, o painel por estado mostra tamanho, data e versão do pacote salvo e oferece baixar/atualizar/remover. Os bytes são conferidos por SHA-256 antes de substituir a cópia anterior. O cache regional da web fica separado do cache da interface; mapas continuam online. [Funcionamento, testes e limites dos pacotes](docs/PACOTES-OFFLINE.md).
+Em Perfil → Fontes, a gestão de dados por estado mostra tamanho, data e versão do pacote salvo e oferece baixar/atualizar/remover. Os bytes são conferidos por SHA-256 antes de substituir a cópia anterior. O cache regional da web fica separado do cache da interface; mapas continuam online. [Funcionamento, testes e limites dos pacotes](docs/PACOTES-OFFLINE.md).
 
 O atualizador agora restaura as saídas anteriores se um importador ou validador falhar. Compara registros por ID e conteúdo, conserva as últimas 30 verificações aprovadas e mostra data, diferenças e histórico na tela Fontes. A comparação não transforma correção cadastral em confirmação de abertura, fechamento ou estoque. Veja [recuperação e transparência](docs/ATUALIZACAO-SEGURA.md).
 
@@ -118,7 +110,7 @@ Os catálogos públicos vêm junto com o pacote. Salvos usam SQLite no aplicativ
 
 A web exportada instala um service worker: o primeiro acesso e a conclusão do cache precisam de internet. Depois, a base pode reabrir offline. Os pacotes da rede são separados por UF; a consulta depende do carregamento do pacote disponível. Mapas externos, PDFs e portais continuam precisando de conexão. Atualizar relê os salvos e invalida a versão em memória para consultar novamente o pacote disponível. Sincronização versionada pela Mula e gestão nativa de download offline regional ainda estão pendentes; não há promessa de atualização instantânea de um cliente desconectado.
 
-`scripts/atualizar_bases.py` baixa PFPB/CNES/IBGE, importa notícias de vacinação e valida os resultados; uma queda superior a 20% na contagem exige revisão. O workflow `.github/workflows/atualizar-bases.yml` está configurado para 10:00 UTC (**06:00 em Cuiabá**) e execução manual. Atualizador diário ativo na `main`, às 06:00 Cuiabá (10:00 UTC), com [primeira execução bem-sucedida](https://github.com/ruanalvesbuilder/mani/actions/runs/46801280073). Ele atualiza arquivos validados no GitHub; o Site estático é um snapshot e precisa de nova publicação para receber commits posteriores de dados. Não há deploy automático nem sincronização pela Mula. A prévia privada está em [Mani](https://mani-saude-ruanalves.ruanalves.chatgpt.site); a revisão implantada está registrada em [Entrega](docs/ENTREGA-2026-12-02.md). A abertura do repositório não altera a visibilidade dessa prévia nem representa distribuição Android assinada.
+`scripts/atualizar_bases.py` baixa PFPB/CNES/IBGE, importa notícias de vacinação e valida os resultados; uma queda superior a 20% na contagem exige revisão. O workflow `.github/workflows/atualizar-bases.yml` está configurado para 10:00 UTC (**06:00 em Cuiabá**) e execução manual. Atualizador diário ativo na `main`, às 06:00 Cuiabá (10:00 UTC), com [primeira execução bem-sucedida](https://github.com/ruanalvesbuilder/mani/actions/runs/46801280073). Ele atualiza arquivos validados no GitHub; o Site estático é um snapshot e precisa de nova publicação para receber commits posteriores de dados. Não há deploy automático nem sincronização pela Mula. A prévia anterior dependia da conta do mantenedor e não é uma demonstração pública. Seu endereço foi retirado; não há URL pública de demonstração anunciada. O histórico da implantação permanece em [Entrega](docs/ENTREGA-2026-12-02.md). Abrir o código não publica o aplicativo nem gera Android assinado.
 
 Campanhas seleciona o mês atual automaticamente, oferece os 12 meses e retorno ao atual. Os 32 temas são uma seleção importada da publicação PortosRio, com fonte e link ao calendário da Saúde; não representam todas as campanhas brasileiras, agenda municipal ou confirmação de atendimento.
 
@@ -164,3 +156,32 @@ Recuperação de mapas externos, alternativas sem conexão e limites dos eventos
 [Zoom real e teclado](docs/ZOOM-E-TECLADO.md): busca e checklist conferidos em 200% e 400% no Chromium desktop; marcação web funciona com barra de espaço.
 
 [Contraste forçado do navegador](docs/CONTRASTE-FORCADO.md): cores de sistema, seleção e foco, com capturas e limites dos testes emulados.
+
+## Documentação
+
+| Assunto | Onde encontrar |
+| --- | --- |
+| Visão, processo e telas | [Case de portfólio](docs/PORTFOLIO.md) |
+| Instalação web e Docker | [Docker/VPS](docs/DOCKER-VPS.md) |
+| Fontes e limites dos dados | [Fontes](docs/FONTES.md) · [Contrato de dados](docs/DADOS.md) |
+| Navegação e experiência | [Navegação](docs/NAVEGACAO.md) · [Voz da Mani](docs/VOZ-DA-MANI.md) |
+| Próximos passos | [Roadmap](docs/ROADMAP.md) · [Prontidão Android/iOS](docs/PRONTIDAO.md) |
+| Participação | [Como contribuir](CONTRIBUTING.md) · [Segurança](SECURITY.md) |
+
+## Projeto
+
+**Mani é desenvolvida por [Ruan Alves](https://github.com/ruanalvesbuilder).** Gratuita na proposta do mantenedor, independente do governo e aberta à colaboração. Queremos simplificar o acesso à informação de saúde e compartilhar as melhorias com a comunidade. [Nossa missão](docs/MISSAO.md).
+
+### Créditos e uso
+
+Ao adaptar ou redistribuir, preserve os avisos de autoria e licença aplicáveis e cumpra a AGPL-3.0-only do código próprio. Dependências, documentos, fontes e bases mantêm suas licenças. Veja [LICENSE](LICENSE), [avisos de terceiros](THIRD_PARTY_NOTICES.txt) e [licença e comunidade](docs/LICENCA-E-COMUNIDADE.md). Estrela no GitHub e divulgação são apoios voluntários, sem condição para usar o projeto.
+
+### Bugs e pull requests
+
+Abra uma issue com os passos, o resultado esperado, o que aconteceu e o navegador/aparelho. Imagens devem estar sem dados pessoais. Para erro de cadastro, informe fonte oficial e data. Não publique receitas, CPF, prontuários ou senhas. Falhas de segurança seguem o [canal privado](SECURITY.md). O repositório não atende emergências.
+
+Você também pode enviar uma proposta de melhoria por pull request. O mantenedor revisa antes de integrar; não há garantia de prazo de atendimento. Consulte [CONTRIBUTING.md](CONTRIBUTING.md).
+
+### Referência de apresentação
+
+A organização editorial tomou como referência o [Pulso, de Matheus Mongarde](https://github.com/matheusmongarde/pulse), indicado pelo mantenedor. Os textos da Mani são próprios; nenhum código ou imagem do Pulso foi incorporado nesta rodada. As atribuições técnicas estão em [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).

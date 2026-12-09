@@ -71,7 +71,7 @@ A hospedagem precisa servir `index.html` nas rotas do aplicativo e preservar arq
 
 ## Situação desta entrega
 
-Atualizador GitHub diário ativo, distinto do Site estático. A prévia privada versão 1 foi publicada em [Mani](https://mani-saude-ruanalves.ruanalves.chatgpt.site), snapshot do SHA `c316dfc`, implantação `appgdep_6b0f8fa7b2fc8191ac261bbe5abd9e5d` concluída. Isso não é lançamento público nem atualização automática do snapshot. Evidência atual: tipagem, 8 TS, 14 Python e 22 E2E aprovados, revisão visual independente ship após três correções, web e bundle Android exportados. Primeira CI de push/PR main concluída com sucesso. Aparelho físico, revisão clínica, acessibilidade e assinatura Android continuam pendentes.
+Atualizador GitHub diário ativo, distinto do Site estático. A prévia privada versão 1 foi publicada em prévia privada histórica (endereço retirado), snapshot do SHA `c316dfc`, implantação `appgdep_6b0f8fa7b2fc8191ac261bbe5abd9e5d` concluída. Isso não é lançamento público nem atualização automática do snapshot. Evidência atual: tipagem, 8 TS, 14 Python e 22 E2E aprovados, revisão visual independente ship após três correções, web e bundle Android exportados. Primeira CI de push/PR main concluída com sucesso. Aparelho físico, revisão clínica, acessibilidade e assinatura Android continuam pendentes.
 
 Antes de abrir o repositório, revisar dados, histórico e atribuições conforme [ECOSSISTEMA-MIT.md](ECOSSISTEMA-MIT.md). Nenhum projeto pesquisado ali foi automaticamente incorporado.
 
