@@ -1,6 +1,6 @@
 # Mani — sua saúde, mais perto
 
-**[Encontrou um bug? Abra uma issue](https://github.com/ruanalvesbuilder/mani/issues/new/choose)** · **[Bugs e contribuições: leia antes de enviar](#bugs-e-pull-requests)**
+**[Encontrou um bug? Abra uma issue](https://github.com/ruanalvesbuilder/mani/issues/new/choose)** · **[Faça um fork](https://github.com/ruanalvesbuilder/mani/fork)** · **[Bugs e contribuições: leia antes de enviar](#bugs-e-pull-requests)**
 
 Aplicativo gratuito e independente de utilidade pública: encontrar serviços de saúde, entender como acessar, saber o que levar e chegar ao canal oficial. Feito para a população em geral, com uso simples no celular e no navegador.
 
