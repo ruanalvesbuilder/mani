@@ -176,6 +176,10 @@ Recuperação de mapas externos, alternativas sem conexão e limites dos eventos
 
 Ao adaptar ou redistribuir, preserve os avisos de autoria e licença aplicáveis e cumpra a AGPL-3.0-only do código próprio. Dependências, documentos, fontes e bases mantêm suas licenças. Veja [LICENSE](LICENSE), [avisos de terceiros](THIRD_PARTY_NOTICES.txt) e [licença e comunidade](docs/LICENCA-E-COMUNIDADE.md). Estrela no GitHub e divulgação são apoios voluntários, sem condição para usar o projeto.
 
+### Sua versão, do seu jeito
+
+Você pode fazer um fork (uma cópia do repositório) e criar sua própria versão, inclusive com objetivos e funcionalidades diferentes do escopo da Mani, sem pedir aprovação ao mantenedor. Não é obrigatório enviar essas mudanças de volta por pull request. Preserve os avisos de autoria e licença aplicáveis, identifique suas modificações e cumpra a AGPL-3.0-only, incluindo a disponibilização do código correspondente nas situações exigidas pela licença. Materiais de terceiros mantêm suas condições próprias. Identifique sua versão como independente, sem apresentá-la como a versão oficial da Mani.
+
 ### Bugs e pull requests
 
 Abra uma issue com os passos, o resultado esperado, o que aconteceu e o navegador/aparelho. Imagens devem estar sem dados pessoais. Para erro de cadastro, informe fonte oficial e data. Não publique receitas, CPF, prontuários ou senhas. Falhas de segurança seguem o [canal privado](SECURITY.md). O repositório não atende emergências.

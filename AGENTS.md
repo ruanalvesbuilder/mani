@@ -97,3 +97,5 @@ RETOMADA 08/12/2026: abertura pública do código autorizada, apresentação de 
 APRESENTAÇÃO 08/12/2026: retirar o link de demonstração privado do ChatGPT Site do README, documentos e campo homepage no GitHub. Rodapé do README reúne Projeto/autoria, documentação, créditos e bugs/PRs. Licença permanece AGPL-3.0-only; a pergunta sobre MIT ainda não autoriza troca.
 
 APRESENTAÇÃO AUTORAL 08/12/2026: autoria de Ruan Alves. Não inserir atribuições editoriais a perfis externos por terem servido de exemplo de organização. Apresentação focada na Mani, missão, inspiração, capturas, estrutura e colaboração. Preservar as atribuições de dependências, fontes e materiais realmente utilizados.
+
+VERSÕES INDEPENDENTES 08/12/2026: forks podem seguir outro escopo, sem aprovação do mantenedor ou obrigação de enviar PR. Preservar autoria, avisos e obrigações da AGPL-3.0-only, com identificação da adaptação como independente. Escopo/revisão condicionam apenas integração ao projeto principal.

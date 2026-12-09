@@ -2,6 +2,12 @@
 
 A Mani recebe **issues e pull requests alinhados ao escopo do projeto**, com revisão do mantenedor antes da integração. Consulte o escopo autorizado no README e o roadmap; novas funcionalidades fora dele precisam ser discutidas primeiro em uma issue. A rede de farmácias e unidades SUS cobre as 27 UFs; o módulo Soro tem um recorte de Mato Grosso. Mudanças de dados devem ser rastreáveis e revisadas antes da integração.
 
+## Criar uma versão independente
+
+Você pode fazer um fork (uma cópia do repositório) e criar sua própria versão, inclusive com objetivos e funcionalidades diferentes do escopo da Mani, sem pedir aprovação ao mantenedor. Não é obrigatório enviar essas mudanças de volta por pull request. Preserve os avisos de autoria e licença aplicáveis, identifique suas modificações e cumpra a AGPL-3.0-only, incluindo a disponibilização do código correspondente nas situações exigidas pela licença. Materiais de terceiros mantêm suas condições próprias. Identifique sua versão como independente, sem apresentá-la como a versão oficial da Mani.
+
+A revisão de escopo se aplica à integração no repositório principal, não à direção da sua versão independente.
+
 ## Primeira contribuição
 
 1. Consulte as issues e o roadmap; para uma mudança grande, abra uma proposta antes de implementar.
