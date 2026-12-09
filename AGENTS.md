@@ -103,3 +103,5 @@ VERSÕES INDEPENDENTES 08/12/2026: forks podem seguir outro escopo, sem aprovaç
 MISSÃO SOCIAL 08/12/2026: apresentação reforça ajudar pessoas, tornar informação pública compreensível e encontrável, e convidar a compartilhar melhorias com código aberto. Crítica construtiva à dificuldade de acesso à informação, sem alegar substituição do SUS, exclusividade ou cobertura integral.
 
 ATALHOS 08/12/2026: topo do README com link em negrito para os modelos de issue e âncora para Bugs e pull requests. Preservar convite para contribuições dentro do escopo e liberdade de forks.
+
+REVISÃO EDITORIAL 08/12/2026: README consolidado por assunto, sem repetir apresentação, autoria, missão e convite à contribuição em blocos distintos. Preservados prints, instalação, limites de cobertura/offline, atribuições e pendências; detalhes operacionais ficam nos documentos vinculados.

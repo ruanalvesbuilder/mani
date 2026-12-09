@@ -1,71 +1,37 @@
 # Mani — sua saúde, mais perto
 
-**[Encontrou um bug? Abra uma issue](https://github.com/ruanalvesbuilder/mani/issues/new/choose)** · **[Faça um fork](https://github.com/ruanalvesbuilder/mani/fork)** · **[Bugs e contribuições: leia antes de enviar](#bugs-e-pull-requests)**
+**[Abra uma issue](https://github.com/ruanalvesbuilder/mani/issues/new/choose)** · **[Faça um fork](https://github.com/ruanalvesbuilder/mani/fork)** · **[Como contribuir](#bugs-e-pull-requests)**
 
-Aplicativo gratuito e independente de utilidade pública: encontrar serviços de saúde, entender como acessar, saber o que levar e chegar ao canal oficial. Feito para a população em geral, com uso simples no celular e no navegador.
+Aplicativo gratuito de utilidade pública para encontrar serviços de saúde, consultar documentos necessários e acessar contatos e rotas. Funciona no navegador e tem base compartilhada para celular, sem exigir cadastro.
 
-> Mani é inspirada na lenda da origem da mandioca: a raiz que alimenta e sustenta. Código AGPL-3.0-only © Ruan Alves. Projeto aberto à comunidade.
+**Versão experimental e consultiva.** O código está público; a revisão profissional de saúde, a homologação em aparelhos físicos e a distribuição nas lojas continuam pendentes. Não há APK publicado nem demonstração pública hospedada anunciada.
 
-Nossa missão é tornar a informação de saúde mais simples de encontrar e permitir que outras pessoas ampliem e compartilhem esses benefícios. [Missão e comunidade](docs/MISSAO.md) · [Por que AGPL 3.0](docs/LICENCA-E-COMUNIDADE.md).
+## O que você encontra
 
-## Grátis, aberto e feito para colaborar
+| Módulo | Recursos | Cobertura e limites |
+| --- | --- | --- |
+| Remédios | Busca, apresentação, documentos e acesso às farmácias participantes | 41 itens do elenco Farmácia Popular; Anvisa e RENAME ainda não integradas |
+| Rede de saúde | Farmácias PFPB e unidades CNES/SUS, filtros por município, fichas, telefone e mapa/rota | 27 UFs; datas e contagens em [rede-metadata.json](data/rede-metadata.json); coordenadas cadastrais quando disponíveis |
+| Soro | Referências por acidente e município, proximidade, ficha e atalho 192 | Recorte de 8 unidades em 7 municípios de Mato Grosso; referências para lagarta pendentes |
+| Guia Mani | Conversa local que encaminha para serviços | Determinístico, sem diagnóstico ou tratamento; conversa mantida apenas na sessão |
+| Vacinação e campanhas | Notícias oficiais, unidades de imunização e seleção automática/manual do mês | 32 temas de conscientização; notícias não confirmam agenda municipal ou oferta de doses |
+| Contatos públicos | Descrições e atalhos de ligação | 192, 190, 193, 199, 180, 100, 136 e 0800 722 6001; sem SMS ou despacho integrado |
 
-**Desenvolvido por [Ruan Alves](https://github.com/ruanalvesbuilder).** A Mani é um projeto gratuito de utilidade pública e portfólio, aberto a pessoas que queiram estudar, adaptar e melhorar seus caminhos de acesso à saúde.
+**Cadastros não confirmam estoque, vaga, horário ou atendimento atual.** Uma busca sem resultado não significa ausência de cobertura pelo SUS. A Mani é independente do governo e não substitui avaliação profissional. Em emergência, ligue **192**.
 
-**Issues e pull requests dentro do escopo da Mani são bem-vindos:** código, acessibilidade, documentação, design e correções de dados com fontes verificáveis. Pull request é uma proposta de alteração; o mantenedor revisa antes de integrar. Abrir o código não concede acesso direto de escrita à main.
+## Telas e experiência
 
-[Como contribuir](CONTRIBUTING.md) · [Relatar um bug](https://github.com/ruanalvesbuilder/mani/issues/new/choose) · [Case de portfólio](docs/PORTFOLIO.md) · [Roadmap](docs/ROADMAP.md) · [Segurança](SECURITY.md)
+Capturas reais da versão web, registradas na rodada de dezembro de 2026; não representam um APK instalado.
 
-**Estágio: candidata experimental e consultiva.** A abertura do código não encerra a homologação de saúde, acessibilidade ou aparelhos físicos. Não há APK publicado nem aplicativo aprovado nas lojas. A rodada de produto foi encerrada em 03/12/2026; a retomada de 08/12 prepara a apresentação pública e a colaboração. Veja [encerramento técnico](docs/ENCERRAMENTO.md) e [abertura à comunidade](docs/ABERTURA-COMUNIDADE.md).
-
-## Telas reais e sprint atual
-
-O [percurso de retirada](docs/PERCURSO-RETIRADA.md) mantém o item escolhido até a farmácia, reúne documentos e destino e permite compartilhar o preparo por ação explícita, sem confirmar estoque.
-
-Capturas da versão web exportada em 02/12/2026, com navegação adaptada a celular e computador. Veja a [galeria e validação da sprint](docs/SPRINT-2026-12-02.md) e o [perfil de prontidão para VPS, Android e iOS](docs/PRONTIDAO.md).
-
-<p><img src="docs/imagens/inicio-final-celular.png" alt="Mani: início no celular com assinatura abaixo do nome" width="280"> <img src="docs/imagens/celular-medicamento.png" alt="Mani: ficha de medicamento no celular" width="280"></p>
+<p><img src="docs/imagens/inicio-final-celular.png" alt="Início da Mani no celular" width="280"> <img src="docs/imagens/celular-medicamento.png" alt="Ficha de medicamento" width="280"></p>
 
 ![Mani no computador com menu lateral](docs/imagens/inicio-final-desktop.png)
 
-## Plataforma
+No celular, a navegação tem cinco abas: **Início · Locais · Mani · Buscar · Perfil**. A partir de 1000px, o menu lateral ocupa o lugar do rodapé. Salvos, letra grande, contraste, fontes e informações do projeto ficam no Perfil. As fichas oferecem compartilhamento, leitura por voz e preparo para a visita. Veja a [galeria](docs/SPRINT-2026-12-02.md) e o [percurso de retirada](docs/PERCURSO-RETIRADA.md).
 
-No Perfil, **Sobre a Mani** apresenta propósito, história, serviços e uso offline. **Comparar jeitos de conversar** permite testar painel lateral e caixa recolhível com a mesma conversa. [Capturas e evolução conversacional](docs/CONVERSA-OFFLINE-E-FONTES.md). A web tem [Docker/Compose testado localmente](docs/DOCKER-VPS.md); VPS externa e HTTPS ainda exigem configuração própria.
+A localização é solicitada uma vez por sessão e pode ser recusada: a consulta por município continua disponível. Distâncias são em linha reta, apenas onde há coordenadas cadastradas; o centro do município não é tratado como posição de uma farmácia. A posição da pessoa fica somente em memória.
 
-No Perfil, **Letra grande** amplia os textos e campos; **Mais contraste** reforça a leitura nos temas claro e escuro. Preferências ficam no dispositivo. [Alcance, capturas e testes de legibilidade](docs/PREFERENCIAS-DE-LEITURA.md).
-
-Na web, **Fontes → Versão do aplicativo** permite verificar uma nova versão publicada. A rotina procura novidades com conexão e página aberta, sem recarregar a conversa automaticamente. Você pode adiar e reabrir depois. [Verificação diária, cache e limites](docs/VERIFICACAO-DE-VERSAO.md).
-
-Uma base **Expo (React Native) + TypeScript** para navegador, Android e iOS. Backend na **Mula sem Cabeça** (projeto 06); datasets preparados e validados em Python. O Android já tem bundle exportável, mas ainda não tem APK/AAB assinado nem homologação em aparelho físico.
-
-No celular, cinco abas: **Início · Locais · Mani · Buscar · Perfil**; Salvos fica em Perfil. Na web a partir de 1000px, um menu lateral substitui o rodapé. A Mani central abre um guia local de serviços, em tela própria, sem chat flutuante. A consulta não exige cadastro. Identidade Mani Colheita aprovada: logo, mascote, Rubik e paleta ameixa/terracota/folha/papel. A assinatura proposta, já aplicada na interface para avaliação, é **“Cuidado que cria raízes.”**
-
-## Entrega atual — rede nacional e guia de serviços
-
-O mantenedor ampliou explicitamente o escopo em 01/12/2026: além de Soro e Remédio, a Mani consulta a rede pública e farmácias nas **27 UFs**, oferece guia automático, vacinação e contatos. Os três ciclos continuam exigindo validação prática.
-
-| Módulo | Implementado | Limites atuais |
-| --- | --- | --- |
-| Soro | Localização automática, proximidade, filtro por acidente/município, ficha, telefone, rota e 192 fixo | Recorte de 8 unidades em 7 municípios de MT; coordenadas cadastrais CNES; estoque não confirmado; referências para lagarta pendentes |
-| Remédio | Busca tolerante, apresentação, fonte, documentos e acesso às farmácias participantes | 41 itens do elenco Farmácia Popular; marcas Anvisa e RENAME pendentes |
-| Rede nacional | Farmácias PFPB e unidades CNES/SUS nas 27 UFs; filtros por município, tipo, nome/bairro e fichas com mapa/rota | Contagens e datas acompanham os metadados da versão. Coordenadas cruzadas são identificadas; as demais farmácias usam endereço. Cadastro não confirma disponibilidade |
-| Mani | Guia determinístico local com caminhos para serviços, medicamentos, vacinação e contatos | Sem LLM, diagnóstico ou tratamento; conversa apenas na sessão, sem envio para modelo externo |
-| Vacinação, campanhas e contatos | Notícias oficiais, unidades de imunização, 32 temas de conscientização nos 12 meses e números públicos por ligação | Notícia não confirma campanha local ou dose; ligação depende do dispositivo, sem despacho ou SMS |
-| Comum | Salvos locais, fontes, privacidade, claro/escuro e cache web | Sem sincronização remota; precisa homologar Android físico |
-
-Uma lista de referência **não confirma estoque, atendimento naquele momento ou horário de funcionamento**. Uma busca sem resultado **não significa ausência de cobertura pelo SUS**.
-
-## Três ciclos
-
-1. **Base:** fontes oficiais, dados, validação, atualização reproduzível e contrato da API.
-2. **Produto:** telas, busca, fichas, localização opcional, acessibilidade e funcionamento offline.
-3. **Lançamento:** revisão prática, ampliação da cobertura, integração com a Mula, publicação, prints e vídeo.
-
-Os três continuam abertos. O usuário autorizou antecipar telas em 01/12/2026 enquanto a base é completada; isso não substitui os critérios práticos para encerrar os ciclos.
-
-O [roadmap completo](docs/ROADMAP.md) planeja vacinação, sangue, órgãos e transplantes, UBS/UPA, direitos e outros serviços públicos. Cada nova entrega percorre os mesmos três ciclos. O [plano de lançamento](docs/LANCAMENTO.md) registra as pendências concretas.
-
-## Rodar
+## Executar localmente
 
 Requer Node.js 24 LTS, npm e Python 3.12 ou superior.
 
@@ -75,14 +41,16 @@ python -m pip install -r scripts/requirements.txt
 npm run web
 ```
 
-Para iniciar Expo em celular compatível: `npm start`. Para gerar o site e servir o resultado localmente:
+Para iniciar o Expo: `npm start`. O aparelho físico precisa alcançar o servidor pela rede local. Para exportar e conferir a web:
 
 ```sh
 npm run build
 npm run preview
 ```
 
-Abra `http://127.0.0.1:4173`. No celular físico, o servidor de desenvolvimento precisa estar acessível na rede local; `127.0.0.1` se refere ao próprio aparelho.
+Abra `http://127.0.0.1:4173`. A saída fica em `apps/web/dist`. Há também um [roteiro Docker/Compose](docs/DOCKER-VPS.md), testado localmente; VPS e HTTPS externo exigem configuração própria.
+
+### Atualizar dados e validar
 
 ```sh
 npm run check
@@ -98,100 +66,62 @@ npm run test:e2e
 npm run build:android --workspace @mani/app
 ```
 
-A exportação Android é JavaScript + assets, não um instalador assinado. O build web fica em `apps/web/dist`; Android em `apps/web/dist-android`.
+A exportação Android gera JavaScript e assets em `apps/web/dist-android`, não um instalador assinado. Na conferência de 03/12/2026 passaram 18 regras TypeScript, 36 testes Python e 105 E2E, com três omissões previstas. Evidências e limites estão em [ENCERRAMENTO.md](docs/ENCERRAMENTO.md).
 
-## Offline e atualização
+## Dados, offline e privacidade
 
-Fichas de medicamentos, unidades da rede e referências de soro oferecem leitura opcional de um resumo pela voz do sistema, com parada explícita e ao sair da tela. O texto continua disponível. [Plataformas, testes e limites da leitura](docs/LEITURA-EM-VOZ.md).
+O primeiro acesso e a instalação do cache web precisam de internet. Depois, a interface e os dados carregados podem reabrir offline. Os pacotes da rede são separados por UF; em **Perfil → Fontes → Gerenciar dados neste aparelho**, é possível conferir tamanho, versão e data, atualizar ou remover a cópia local. A integridade é verificada por SHA-256. Mapas, rotas, PDFs e portais externos dependem de conexão.
 
-Em Perfil → Fontes, a gestão de dados por estado mostra tamanho, data e versão do pacote salvo e oferece baixar/atualizar/remover. Os bytes são conferidos por SHA-256 antes de substituir a cópia anterior. O cache regional da web fica separado do cache da interface; mapas continuam online. [Funcionamento, testes e limites dos pacotes](docs/PACOTES-OFFLINE.md).
+O atualizador diário executa às **06:00 de Cuiabá (10:00 UTC)**, valida as fontes e registra os resultados no GitHub. Uma falha restaura as saídas anteriores; quedas superiores a 20% na contagem exigem revisão. **Atualizar o repositório não publica o site:** cada implantação usa seu próprio snapshot. A verificação de versão do cliente requer página aberta e conectada e não recarrega a conversa sozinha. [Atualização segura](docs/ATUALIZACAO-SEGURA.md) · [Pacotes offline](docs/PACOTES-OFFLINE.md) · [Versão da interface](docs/VERIFICACAO-DE-VERSAO.md).
 
-O atualizador agora restaura as saídas anteriores se um importador ou validador falhar. Compara registros por ID e conteúdo, conserva as últimas 30 verificações aprovadas e mostra data, diferenças e histórico na tela Fontes. A comparação não transforma correção cadastral em confirmação de abertura, fechamento ou estoque. Veja [recuperação e transparência](docs/ATUALIZACAO-SEGURA.md).
+Salvos e preferências ficam no dispositivo. Buscas e localização não são persistidas; a Mani não coleta prontuários, receitas ou senha gov.br. Serviços pessoais, como carteira de vacinação, permanecem nos canais oficiais. Condições de fontes e conteúdos estão em [FONTES.md](docs/FONTES.md).
 
-Os catálogos públicos vêm junto com o pacote. Salvos usam SQLite no aplicativo nativo e armazenamento local na web. Não persistimos buscas, localização, receitas ou prontuários.
+## Estrutura técnica
 
-A web exportada instala um service worker: o primeiro acesso e a conclusão do cache precisam de internet. Depois, a base pode reabrir offline. Os pacotes da rede são separados por UF; a consulta depende do carregamento do pacote disponível. Mapas externos, PDFs e portais continuam precisando de conexão. Atualizar relê os salvos e invalida a versão em memória para consultar novamente o pacote disponível. Sincronização versionada pela Mula e gestão nativa de download offline regional ainda estão pendentes; não há promessa de atualização instantânea de um cliente desconectado.
+| Caminho | Responsabilidade |
+| --- | --- |
+| `apps/web` | Interface Expo, React Native e TypeScript para web e celular |
+| `apps/api` | Adaptador de leitura para soro e remédio, ainda sem implantação na Mula sem Cabeça |
+| `data` | Catálogos, metadados e fontes oficiais preservadas com hashes |
+| `scripts` | Importação e validação em Python; preparação e controles web |
+| `services/ia` | Serviço opcional para o Docker local: modelo limitado ao acolhimento, passos fixos e urgências sem modelo; nenhuma IA hospedada |
+| `tests` | Regras, validação de dados e fluxos de navegador |
+| `docs` | Decisões, evidências, contratos e planejamento |
 
-`scripts/atualizar_bases.py` baixa PFPB/CNES/IBGE, importa notícias de vacinação e valida os resultados; uma queda superior a 20% na contagem exige revisão. O workflow `.github/workflows/atualizar-bases.yml` está configurado para 10:00 UTC (**06:00 em Cuiabá**) e execução manual. Atualizador diário ativo na `main`, às 06:00 Cuiabá (10:00 UTC), com [primeira execução bem-sucedida](https://github.com/ruanalvesbuilder/mani/actions/runs/46801280073). Ele atualiza arquivos validados no GitHub; o Site estático é um snapshot e precisa de nova publicação para receber commits posteriores de dados. Não há deploy automático nem sincronização pela Mula. A prévia anterior dependia da conta do mantenedor e não é uma demonstração pública. Seu endereço foi retirado; não há URL pública de demonstração anunciada. O histórico da implantação permanece em [Entrega](docs/ENTREGA-2026-12-02.md). Abrir o código não publica o aplicativo nem gera Android assinado.
+## Próximos passos
 
-Campanhas seleciona o mês atual automaticamente, oferece os 12 meses e retorno ao atual. Os 32 temas são uma seleção importada da publicação PortosRio, com fonte e link ao calendário da Saúde; não representam todas as campanhas brasileiras, agenda municipal ou confirmação de atendimento.
-
-Contatos disponíveis: **192, 190, 193, 199, 180, 100, 136 e 0800 722 6001**, com descrição e fonte. Os botões usam `tel:`; a Mani não recebe emergências nem envia pedidos de atendimento.
-
-## Estrutura
-
-- `apps/web`: cliente Expo para navegador e celular.
-- `apps/api`: adaptador de consulta somente leitura para `/soro` e `/remedio`; ainda não montado no backend nem publicado.
-- `data`: catálogos e PDFs oficiais preservados com hashes.
-- `scripts`: importação, validação e preparação web offline.
-- `tests`: validação de dados e fluxos de navegador.
-- `docs`: fontes, contratos, navegação, roadmap e lançamento.
-
-## Fontes, privacidade e cuidado
-
-Para conferir se os avisos correspondem às dependências instaladas no ambiente Windows de referência: `npm run avisos:conferir`. Ao atualizar dependências, use `npm run avisos:gerar` e revise o diff. [Escopo da checagem e lacunas ainda abertas](docs/CONTROLE-DE-AVISOS.md).
-
-Todo resultado mostra fonte e data. O botão **192** tem prioridade no módulo Soro. “Não é orientação médica” aparece em todas as telas. A Mani é independente e não se apresenta como órgão governamental.
-
-Carteira de vacinação, histórico e lista pessoal de transplantes permanecem no canal oficial; não coletamos senha gov.br. Integrações pessoais futuras dependem de autorização e arquitetura própria de proteção de dados.
-
-Veja [fontes e limites](docs/FONTES.md), [contrato de dados](docs/DADOS.md), [navegação](docs/NAVEGACAO.md), [ecossistema de projetos e licenças](docs/ECOSSISTEMA-MIT.md) e [como contribuir](CONTRIBUTING.md). O estudo do ecossistema não significa incorporação de código de terceiros. A licença AGPL-3.0-only vale para o código próprio; fontes e materiais externos mantêm suas condições de uso.
-
-## Localização automática
-
-Ao entrar no Início, em Locais ou Soro, a Mani solicita localização uma vez por sessão. Na rede nacional, sugere município/UF e permite alteração manual; distâncias em linha reta aparecem apenas para registros com coordenadas cadastrais. A referência municipal não representa o ponto de uma farmácia. Soro mostra as oito referências MT ordenadas, sem filtro padrão de 50 km; se nenhuma estiver até essa distância, avisa e oferece pronto atendimento local. Negar ou não conseguir localizar não bloqueia a consulta por município. Coordenadas do usuário ficam só na memória, sem envio ao backend ou gravação.
-
-## Candidata técnica e voz da Mani
-
-A [situação da candidata](docs/CANDIDATA.md) separa validação técnica de lançamento público: na conferência final de 03/12/2026, 18 testes TS, 36 Python e 105 E2E aprovados (três omissões previstas); exportação web e bundle Android gerados. [Evidências por revisão](docs/ENTREGA-2026-12-02.md), incluindo a revisão visual independente e o novo histórico das bases. Android físico, revisão profissional de saúde, acessibilidade e APK/AAB assinado continuam pendentes. A CI de push/PR main e o atualizador diário foram verificados no GitHub.
-
-A [voz e história da Mani](docs/VOZ-DA-MANI.md) orientam a personagem acolhedora, direta e adulta. A origem da mandioca é apresentada como lenda, com referência Fiocruz; o guia local responde também a saudações e à história, sem autoridade clínica.
-
-Atribuições: [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt), [inventário de 480 dependências](docs/DEPENDENCIAS.json) e [38 avisos obtidos nas fontes com hashes](licenses/origens.json). Antes da distribuição pública, revisar as lacunas integrais de `jimp-compact` e `tr46` descritas na candidata. Os 20 projetos do estudo MIT são candidatos, sem código transplantado nesta entrega; código próprio é AGPL-3.0-only.
-
-## Plano das próximas entregas
-
-O [plano de execução das 37 metas](docs/PLANO-DE-EXECUCAO.md) organiza Base, Produto e Lançamento em oito entregas, preserva o que já existe e define testes práticos para fechar cada ciclo. A próxima rodada prepara acessibilidade e Antes de sair/compartilhar enquanto conclui transparência e pacotes regionais; a antecipação de telas não encerra a Base. Traduções com parceiros e extensões clínicas podem ficar fora do MVP seguro em português. Planejamento não significa 37 funcionalidades concluídas.
-
-Recuperação de mapas externos, alternativas sem conexão e limites dos eventos de carregamento: [evidências e capturas](docs/MAPAS-E-RECUPERACAO.md).
-
-[Zoom real e teclado](docs/ZOOM-E-TECLADO.md): busca e checklist conferidos em 200% e 400% no Chromium desktop; marcação web funciona com barra de espaço.
-
-[Contraste forçado do navegador](docs/CONTRASTE-FORCADO.md): cores de sistema, seleção e foco, com capturas e limites dos testes emulados.
+As entregas seguem três ciclos: **base → produto → lançamento**. Permanecem abertos os critérios de revisão das fontes, saúde, acessibilidade, aparelho físico, operação externa e Android assinado. As 37 propostas têm decisões e prioridades próprias; não são funcionalidades integralmente entregues. Consulte o [roadmap](docs/ROADMAP.md), o [plano de execução](docs/PLANO-DE-EXECUCAO.md) e a [prontidão por plataforma](docs/PRONTIDAO.md).
 
 ## Documentação
 
-| Assunto | Onde encontrar |
+| Assunto | Referências |
 | --- | --- |
-| Visão, processo e telas | [Case de portfólio](docs/PORTFOLIO.md) |
-| Instalação web e Docker | [Docker/VPS](docs/DOCKER-VPS.md) |
-| Fontes e limites dos dados | [Fontes](docs/FONTES.md) · [Contrato de dados](docs/DADOS.md) |
-| Navegação e experiência | [Navegação](docs/NAVEGACAO.md) · [Voz da Mani](docs/VOZ-DA-MANI.md) |
-| Próximos passos | [Roadmap](docs/ROADMAP.md) · [Prontidão Android/iOS](docs/PRONTIDAO.md) |
-| Participação | [Como contribuir](CONTRIBUTING.md) · [Segurança](SECURITY.md) |
+| Produto e identidade | [Case de portfólio](docs/PORTFOLIO.md) · [Navegação](docs/NAVEGACAO.md) · [Voz e história](docs/VOZ-DA-MANI.md) |
+| Dados | [Contrato](docs/DADOS.md) · [Mapas e recuperação](docs/MAPAS-E-RECUPERACAO.md) |
+| Acessibilidade | [Preferências de leitura](docs/PREFERENCIAS-DE-LEITURA.md) · [Voz](docs/LEITURA-EM-VOZ.md) · [Zoom e teclado](docs/ZOOM-E-TECLADO.md) · [Contraste forçado](docs/CONTRASTE-FORCADO.md) |
+| Operação | [Lançamento](docs/LANCAMENTO.md) · [Histórico de implantação](docs/ENTREGA-2026-12-02.md) · [Ajustes e IA local](docs/IA-LOCAL-E-AJUSTES-FINAIS.md) |
+| Comunidade | [Contribuir](CONTRIBUTING.md) · [Segurança](SECURITY.md) · [Abertura do código](docs/ABERTURA-COMUNIDADE.md) |
 
-## Projeto
+## Projeto e missão
 
-**Criada e desenvolvida por [Ruan Alves](https://github.com/ruanalvesbuilder).** A Mani nasceu para tornar a informação de saúde mais fácil de encontrar e entender. É um projeto gratuito de utilidade pública, independente do governo, com código aberto e espaço para a comunidade contribuir. [Nossa missão](docs/MISSAO.md).
+**Criada e desenvolvida por [Ruan Alves](https://github.com/ruanalvesbuilder).** O nome é inspirado na lenda da origem da mandioca, e a identidade Colheita traduz a assinatura **“Cuidado que cria raízes.”**
 
-### Uma causa maior: informação que chega às pessoas
-
-A nossa missão é ajudar pessoas a encontrar e compreender os caminhos de acesso à saúde. Informação pública precisa ser útil para quem está procurando cuidado, inclusive para quem tem pouca familiaridade com tecnologia. Ninguém deveria precisar conhecer siglas ou percorrer vários portais para descobrir por onde começar.
-
-A Mani nasce dessa inquietação: aproximar dados e serviços de quem precisa deles, com linguagem simples, fontes e limites claros. Queremos construir, em comunidade, uma ferramenta cada vez mais útil e cobrar que o acesso à informação seja tratado como parte do cuidado. Esse trabalho se soma aos serviços e aos profissionais do SUS.
+Ninguém deveria precisar conhecer siglas ou percorrer vários portais para descobrir onde procurar cuidado. Queremos tornar a informação pública compreensível e encontrável, inclusive para quem tem pouca familiaridade com tecnologia. Esse trabalho se soma aos serviços e aos profissionais do SUS. [Nossa missão](docs/MISSAO.md).
 
 ### Créditos e uso
 
-**Vamos espalhar o bem.** Se este projeto ajudar você a criar algo útil, compartilhe o que aprendeu e as melhorias que fizer. Deixe o código aberto para que outras pessoas também possam estudar, adaptar e levar esse benefício adiante. É esse o espírito da Mani: cuidado que cria raízes e alcança mais gente.
+**Vamos espalhar o bem.** Se a Mani ajudar você a criar algo útil, compartilhe o aprendizado e as melhorias. Deixe o código aberto para que esse benefício alcance outras pessoas.
 
-Ao adaptar ou redistribuir, preserve os avisos de autoria e licença aplicáveis e cumpra a AGPL-3.0-only do código próprio. Dependências, documentos, fontes e bases mantêm suas licenças. Veja [LICENSE](LICENSE), [avisos de terceiros](THIRD_PARTY_NOTICES.txt) e [licença e comunidade](docs/LICENCA-E-COMUNIDADE.md). Estrela no GitHub e divulgação são apoios voluntários, sem condição para usar o projeto.
+O código próprio usa **AGPL-3.0-only © Ruan Alves**. Ao adaptar ou redistribuir, preserve os avisos aplicáveis, identifique suas modificações e disponibilize o código correspondente nas situações exigidas pela [licença](LICENSE). Dependências, fontes e materiais externos mantêm suas condições, registradas nos [avisos de terceiros](THIRD_PARTY_NOTICES.txt). [Por que escolhemos AGPL](docs/LICENCA-E-COMUNIDADE.md).
+
+O inventário de 480 dependências e os 38 avisos de fontes têm hashes registrados. Permanecem duas lacunas integrais, `jimp-compact` e `tr46`, a revisar antes de distribuir binários. Use `npm run avisos:conferir` para conferir e `npm run avisos:gerar` ao atualizar dependências. [Controle de avisos](docs/CONTROLE-DE-AVISOS.md). Os projetos do [estudo de ecossistema](docs/ECOSSISTEMA-MIT.md) são candidatos, não código automaticamente incorporado.
 
 ### Sua versão, do seu jeito
 
-Você pode fazer um fork (uma cópia do repositório) e criar sua própria versão, inclusive com objetivos e funcionalidades diferentes do escopo da Mani, sem pedir aprovação ao mantenedor. Não é obrigatório enviar essas mudanças de volta por pull request. Preserve os avisos de autoria e licença aplicáveis, identifique suas modificações e cumpra a AGPL-3.0-only, incluindo a disponibilização do código correspondente nas situações exigidas pela licença. Materiais de terceiros mantêm suas condições próprias. Identifique sua versão como independente, sem apresentá-la como a versão oficial da Mani.
+Faça um fork e adapte o projeto, inclusive para outro escopo, sem pedir aprovação ou precisar enviar mudanças de volta. Cumpra as condições acima e apresente sua versão como independente da Mani oficial. Estrelas e divulgação são apoios voluntários, sem condição para usar o projeto.
 
 ### Bugs e pull requests
 
-Abra uma issue com os passos, o resultado esperado, o que aconteceu e o navegador/aparelho. Imagens devem estar sem dados pessoais. Para erro de cadastro, informe fonte oficial e data. Não publique receitas, CPF, prontuários ou senhas. Falhas de segurança seguem o [canal privado](SECURITY.md). O repositório não atende emergências.
+Para relatar um bug, abra uma issue com passos, resultado esperado e observado e navegador/aparelho. Correções cadastrais precisam de fonte oficial e data. Remova dados pessoais dos relatos e imagens; vulnerabilidades seguem o [canal privado](SECURITY.md). Issues não são atendimento médico.
 
-Aceitamos pull requests alinhados ao escopo da Mani. Cada proposta passa pela revisão do mantenedor antes de integrar a versão principal. Novos módulos ou mudanças de direção devem ser discutidos primeiro em uma issue e avaliados no roadmap; não há garantia de prazo de atendimento. Consulte [CONTRIBUTING.md](CONTRIBUTING.md).
+Aceitamos pull requests dentro do escopo da Mani, com revisão do mantenedor antes da integração. Discuta novos módulos ou mudanças de direção em uma issue antes de implementar. O [guia de contribuição](CONTRIBUTING.md) detalha o fluxo, sem garantia de prazo de resposta.
