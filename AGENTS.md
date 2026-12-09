@@ -101,3 +101,5 @@ APRESENTAÇÃO AUTORAL 08/12/2026: autoria de Ruan Alves. Não inserir atribuiç
 VERSÕES INDEPENDENTES 08/12/2026: forks podem seguir outro escopo, sem aprovação do mantenedor ou obrigação de enviar PR. Preservar autoria, avisos e obrigações da AGPL-3.0-only, com identificação da adaptação como independente. Escopo/revisão condicionam apenas integração ao projeto principal.
 
 MISSÃO SOCIAL 08/12/2026: apresentação reforça ajudar pessoas, tornar informação pública compreensível e encontrável, e convidar a compartilhar melhorias com código aberto. Crítica construtiva à dificuldade de acesso à informação, sem alegar substituição do SUS, exclusividade ou cobertura integral.
+
+ATALHOS 08/12/2026: topo do README com link em negrito para os modelos de issue e âncora para Bugs e pull requests. Preservar convite para contribuições dentro do escopo e liberdade de forks.
