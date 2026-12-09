@@ -6,6 +6,15 @@ Atualizado em 02/12/2026. Visão confirmada pelo mantenedor: um aplicativo gratu
 
 Rodada adicional autorizada: menu de 280px e conteúdo amplo, seletores próprios, retirada do bloco offline da busca e IA pequena testada apenas no Docker local. A geração livre de conteúdo de saúde foi descartada após erro real do modelo; a IA só acrescenta acolhimento, com passos fixos e urgência pelo guia. [Instalação, evidências e limites](IA-LOCAL-E-AJUSTES-FINAIS.md). Ao registrar esta entrega, parar novamente; VPS e demais integrações não serão iniciadas automaticamente.
 
+## Abertura comunitária e Android — 08/12/2026
+
+Retomada limitada à apresentação pública, autoria, créditos e contribuição por issues/PRs. O mantenedor autorizou tornar o repositório público como projeto experimental; isso não conclui o lançamento do serviço. [Registro e recomendação de APK](ABERTURA-COMUNIDADE.md) · [Case de portfólio](PORTFOLIO.md).
+
+- [ ] Resolver revisão de licenças/fontes antes de distribuir binários.
+- [ ] Configurar assinatura e gerar APK experimental, com credenciais fora do Git.
+- [ ] Homologar instalação, permissões, offline, navegação e acessibilidade em aparelho físico.
+- [ ] Publicar release experimental com código correspondente e limites explícitos; loja permanece etapa posterior.
+
 ## Os três ciclos
 
 O projeto continua com **3 ciclos por entrega**: base → produto → lançamento. Novos módulos entram em entregas posteriores, cada uma percorrendo os mesmos ciclos. Não há prazo de calendário prometido: dados, revisão de saúde e teste prático determinam a passagem.

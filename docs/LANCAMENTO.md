@@ -43,7 +43,7 @@ Os ciclos permanecem abertos até a homologação prática. Esta lista não ates
 - [ ] Build Android assinado e distribuição. Exportação JS não é APK/AAB.
 - [ ] Prints e vídeo finais, com limites de cobertura declarados.
 - [ ] Publicar e verificar rotas e offline na URL final.
-- [ ] Abrir repositório somente no lançamento, após revisar arquivos e histórico.
+- [ ] Abertura do código autorizada em 08/12/2026 como projeto experimental, após revisar arquivos e histórico; conferir visibilidade no GitHub. Separar essa abertura do lançamento do aplicativo.
 
 ## Comandos reproduzíveis
 

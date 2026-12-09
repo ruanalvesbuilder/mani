@@ -1,7 +1,7 @@
 # Mani — instruções para agentes de IA (Claude Code, Antigravity, Cursor)
 
 App de saúde pública por módulos: soro antiveneno (offline) e remédio grátis pelo SUS/Farmácia Popular; depois vacina, UBS/UPA e direitos.
-Repositório: `ruanalvesbuilder/mani` (privado até o lançamento) · Licença: AGPL-3.0-only © Ruan Alves.
+Repositório: `ruanalvesbuilder/mani` (abertura pública autorizada em 08/12/2026) · Licença: AGPL-3.0-only © Ruan Alves.
 Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
 
 ## Leia antes de qualquer coisa
@@ -60,7 +60,7 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
   - [x] CI push/PR main aprovada e prévia privada publicada; conferir revisão publicada antes de anunciar nova implantação
   - [ ] Backend hospedado, revisão final, distribuição Android assinada e publicação
 
-Visão confirmada: utilidade pública de saúde para população geral, navegador e celular. Novos módulos em docs/ROADMAP.md. Repositório permanece privado.
+Visão confirmada: utilidade pública de saúde para população geral, navegador e celular. Novos módulos em docs/ROADMAP.md. Abertura pública autorizada em 08/12/2026 como código experimental; não equivale ao lançamento do aplicativo.
 
 Estado técnico da candidata: tipagem + 18 TS, 36 Python e 105 E2E aprovados; conferência visual local; web e bundle Android exportados. Os três ciclos permanecem abertos para aparelho físico, revisão de saúde, acessibilidade, APK/AAB assinado, backend e integrações autorizadas. Consultar docs/VOZ-DA-MANI.md e docs/CANDIDATA.md. Inventário de 480 dependências e 38 avisos de fontes com hashes registrados; revisar lacunas de jimp-compact e tr46 antes de distribuição pública.
 
@@ -91,3 +91,5 @@ PAUSA SOLICITADA PELO MANTENEDOR: encerrar após contornos, menu lateral recolh�
 ENCERRAMENTO ADICIONAL SOLICITADO: menu 280px/conteúdo amplo, seletores web próprios, gestão offline apenas em Fontes e IA opcional no Docker local concluídos. Qwen2.5 0.5B apenas gera acolhimento; passos fixos, urgência sem modelo, nenhuma VPS/IA hospedada. 105 E2E locais, 36 Python, 18 regras e cinco testes da API aprovados. Ver docs/IA-LOCAL-E-AJUSTES-FINAIS.md. Parar após registrar e disponibilizar esta revisão; retomar somente por nova solicitação.
 
 CONFERÊNCIA FINAL 03/12/2026: atualização automática be2cc58 incorporada; 105 E2E, 36 Python, 18 regras, 13 Node e três testes de avisos aprovados. Docker/Caddy, web/Android e IA real local conferidos. Encerramento em docs/ENCERRAMENTO.md. Não iniciar novas frentes sem pedido do mantenedor. Repositório permanece privado; critérios de lançamento público continuam abertos.
+
+RETOMADA 08/12/2026: abertura pública do código autorizada, apresentação de portfólio, autoria e créditos, modelos de bugs e PRs comunitários. Não confundir abertura do repositório com homologação do aplicativo. APK apenas avaliado/documentado, sem instalador gerado ou publicação em loja. Ver docs/ABERTURA-COMUNIDADE.md e docs/PORTFOLIO.md. Demais frentes seguem no roadmap.

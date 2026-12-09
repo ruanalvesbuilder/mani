@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Relatar vulnerabilidade em privado
+    url: https://github.com/ruanalvesbuilder/mani/security/advisories/new
+    about: Não publique detalhes exploráveis ou credenciais nas issues.

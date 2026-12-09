@@ -1,6 +1,22 @@
 # Contribuir com a Mani
 
-O piloto cobre parcialmente Mato Grosso. Mudanças de dados devem ser rastreáveis e revisadas antes de chegar ao público.
+A Mani recebe **issues e pull requests**. A rede de farmácias e unidades SUS cobre as 27 UFs; o módulo Soro tem um recorte de Mato Grosso. Mudanças de dados devem ser rastreáveis e revisadas antes da integração.
+
+## Primeira contribuição
+
+1. Consulte as issues e o roadmap; para uma mudança grande, abra uma proposta antes de implementar.
+2. Faça um fork (sua cópia do repositório) e crie uma branch para a alteração.
+3. Faça uma mudança pequena, explique a motivação e valide o que foi afetado.
+4. Abra um pull request para a `main` da Mani, com resumo e resultado das verificações.
+5. Aguarde a revisão do mantenedor e ajuste se necessário. Abrir PR não garante integração nem prazo de resposta.
+
+Não precisa saber programar: melhorar textos, apontar barreiras de acessibilidade e conferir dados oficiais também ajuda. Não envie PRs automáticos em massa ou gerados sem revisão humana.
+
+## Bugs e sugestões
+
+Use os modelos das issues. Informe passos para reproduzir, resultado esperado/observado, navegador e aparelho. Prints devem estar sem informações pessoais. Não use issues como consulta médica. Vulnerabilidades seguem [SECURITY.md](SECURITY.md).
+
+Converse com respeito, critique a proposta e evite ataques pessoais. O mantenedor pode fechar conteúdo ofensivo, duplicado, sem procedência ou fora do escopo, explicando o motivo quando possível.
 
 ## Dados públicos
 
