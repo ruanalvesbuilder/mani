@@ -4,7 +4,15 @@ Queremos que todas as pessoas encontrem informação de saúde de forma mais sim
 
 A Mani reúne dados públicos e orientações de acesso em uma experiência gratuita, acolhedora e acessível. A tecnologia é um meio: o benefício deve chegar a quem procura um medicamento, uma unidade de saúde, vacinação ou ajuda para outra pessoa.
 
+## Informação pública precisa chegar a quem precisa
+
+Ninguém deveria precisar dominar siglas ou percorrer vários portais para descobrir por onde começar a procurar cuidado. Queremos um acesso à informação que respeite o tempo, a urgência e as diferentes condições de quem depende dos serviços públicos.
+
+Essa é a crítica que move a Mani: disponibilizar informação deve vir acompanhado do esforço de torná-la compreensível e encontrável. O projeto propõe uma contribuição concreta, reunindo caminhos de acesso com fontes, datas e limites claros. Seu crescimento será construído em comunidade, ao lado de quem usa e trabalha nos serviços de saúde.
+
 ## Um bem que pode criar outras raízes
+
+**Vamos espalhar o bem.** Se a Mani servir de ponto de partida para outro projeto, compartilhe o aprendizado, mantenha o código aberto conforme a licença e permita que outras pessoas ampliem esses benefícios. Cada melhoria pode ajudar alguém além de quem a criou.
 
 O mantenedor quer que pessoas e comunidades possam estudar, adaptar, melhorar e redistribuir o projeto, inclusive com sua própria identidade, preservando os avisos de autoria e as obrigações da licença aplicável. O objetivo é compartilhar melhorias e ampliar benefícios, em vez de concentrá-los em uma única implantação.
 

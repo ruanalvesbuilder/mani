@@ -99,3 +99,5 @@ APRESENTAÇÃO 08/12/2026: retirar o link de demonstração privado do ChatGPT S
 APRESENTAÇÃO AUTORAL 08/12/2026: autoria de Ruan Alves. Não inserir atribuições editoriais a perfis externos por terem servido de exemplo de organização. Apresentação focada na Mani, missão, inspiração, capturas, estrutura e colaboração. Preservar as atribuições de dependências, fontes e materiais realmente utilizados.
 
 VERSÕES INDEPENDENTES 08/12/2026: forks podem seguir outro escopo, sem aprovação do mantenedor ou obrigação de enviar PR. Preservar autoria, avisos e obrigações da AGPL-3.0-only, com identificação da adaptação como independente. Escopo/revisão condicionam apenas integração ao projeto principal.
+
+MISSÃO SOCIAL 08/12/2026: apresentação reforça ajudar pessoas, tornar informação pública compreensível e encontrável, e convidar a compartilhar melhorias com código aberto. Crítica construtiva à dificuldade de acesso à informação, sem alegar substituição do SUS, exclusividade ou cobertura integral.

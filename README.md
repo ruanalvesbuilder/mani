@@ -172,7 +172,15 @@ Recuperação de mapas externos, alternativas sem conexão e limites dos eventos
 
 **Criada e desenvolvida por [Ruan Alves](https://github.com/ruanalvesbuilder).** A Mani nasceu para tornar a informação de saúde mais fácil de encontrar e entender. É um projeto gratuito de utilidade pública, independente do governo, com código aberto e espaço para a comunidade contribuir. [Nossa missão](docs/MISSAO.md).
 
+### Uma causa maior: informação que chega às pessoas
+
+A nossa missão é ajudar pessoas a encontrar e compreender os caminhos de acesso à saúde. Informação pública precisa ser útil para quem está procurando cuidado, inclusive para quem tem pouca familiaridade com tecnologia. Ninguém deveria precisar conhecer siglas ou percorrer vários portais para descobrir por onde começar.
+
+A Mani nasce dessa inquietação: aproximar dados e serviços de quem precisa deles, com linguagem simples, fontes e limites claros. Queremos construir, em comunidade, uma ferramenta cada vez mais útil e cobrar que o acesso à informação seja tratado como parte do cuidado. Esse trabalho se soma aos serviços e aos profissionais do SUS.
+
 ### Créditos e uso
+
+**Vamos espalhar o bem.** Se este projeto ajudar você a criar algo útil, compartilhe o que aprendeu e as melhorias que fizer. Deixe o código aberto para que outras pessoas também possam estudar, adaptar e levar esse benefício adiante. É esse o espírito da Mani: cuidado que cria raízes e alcança mais gente.
 
 Ao adaptar ou redistribuir, preserve os avisos de autoria e licença aplicáveis e cumpra a AGPL-3.0-only do código próprio. Dependências, documentos, fontes e bases mantêm suas licenças. Veja [LICENSE](LICENSE), [avisos de terceiros](THIRD_PARTY_NOTICES.txt) e [licença e comunidade](docs/LICENCA-E-COMUNIDADE.md). Estrela no GitHub e divulgação são apoios voluntários, sem condição para usar o projeto.
 
