@@ -107,3 +107,5 @@ MISSÃO SOCIAL 08/12/2026: apresentação reforça ajudar pessoas, tornar inform
 ATALHOS 08/12/2026: topo do README com link em negrito para os modelos de issue e âncora para Bugs e pull requests. Preservar convite para contribuições dentro do escopo e liberdade de forks.
 
 REVISÃO EDITORIAL 08/12/2026: README consolidado por assunto, sem repetir apresentação, autoria, missão e convite à contribuição em blocos distintos. Preservados prints, instalação, limites de cobertura/offline, atribuições e pendências; detalhes operacionais ficam nos documentos vinculados.
+
+VALIDAÇÃO DA RETOMADA 19/12/2026: 19 TS, 39 Python, 16 Node e 111 E2E locais aprovados, com três omissões previstas; web/Android exportados, Docker/Caddy e 29 verificações HTTP aprovados, auditoria npm de produção sem vulnerabilidades. Atualizador remoto 50540022014 aprovado e commit automático 6b0a2af incorporado; CI da implementação em 50540022825. Conferir os resultados remotos vinculados em docs/RODADA-2026-12-19.md. Homologação física, profissional e assistiva integral permanece pendente.
