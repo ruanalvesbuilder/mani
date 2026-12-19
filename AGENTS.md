@@ -23,6 +23,8 @@ Arquivo mestre de todos os projetos: `../PROJETOS-MIT.md`.
 - Ao terminar um passo, atualizar a seção **Estado** abaixo.
 
 ## Estado
+
+RETOMADA AUTORIZADA 19/12/2026: correção do atualizador PFPB (novo rótulo da data e 248 repetições idênticas consolidadas, sem aceitar cadastros conflitantes), base nacional renovada, resumo do calendário vacinal 2026 por cinco fases da vida e orientação sobre Dose Certa. Os dois conteúdos novos têm revisão editorial manual, fonte e data próprias; não são atualizados pelo job diário da rede. Dose Certa é implantação anunciada, sem lista de participantes/início confirmados, cálculo de doses ou recepção de receitas. Evidências finais em docs/RODADA-2026-12-19.md. Meta 19 parcial: resumo não equivale ao calendário integral, revisão profissional ou homologação física. Nenhuma integração TabNetBD implementada.
 - [ ] Ciclo 1 — base (em andamento)
   - [x] Repositório privado e estrutura inicial (iniciado sob MIT; agora AGPL-3.0-only)
   - [x] Elenco Farmácia Popular: 41 itens, original e importação reproduzível

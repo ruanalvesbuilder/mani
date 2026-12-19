@@ -14,7 +14,8 @@ Aplicativo gratuito de utilidade pública para encontrar serviços de saúde, co
 | Rede de saúde | Farmácias PFPB e unidades CNES/SUS, filtros por município, fichas, telefone e mapa/rota | 27 UFs; datas e contagens em [rede-metadata.json](data/rede-metadata.json); coordenadas cadastrais quando disponíveis |
 | Soro | Referências por acidente e município, proximidade, ficha e atalho 192 | Recorte de 8 unidades em 7 municípios de Mato Grosso; referências para lagarta pendentes |
 | Guia Mani | Conversa local que encaminha para serviços | Determinístico, sem diagnóstico ou tratamento; conversa mantida apenas na sessão |
-| Vacinação e campanhas | Notícias oficiais, unidades de imunização e seleção automática/manual do mês | 32 temas de conscientização; notícias não confirmam agenda municipal ou oferta de doses |
+| Vacinação e campanhas | Resumo do calendário por fase da vida, notícias oficiais, unidades de imunização e seleção automática/manual do mês | Referência vacinal 2026 com revisão manual, fonte e acesso ao calendário completo; sem carteira pessoal ou confirmação de doses locais |
+| Aqui Tem Dose Certa | Orientação interna sobre a ação anunciada e requisitos informados para a receita | Implantação anunciada; lista de participantes e início do atendimento não confirmados pela Mani |
 | Contatos públicos | Descrições e atalhos de ligação | 192, 190, 193, 199, 180, 100, 136 e 0800 722 6001; sem SMS ou despacho integrado |
 
 **Cadastros não confirmam estoque, vaga, horário ou atendimento atual.** Uma busca sem resultado não significa ausência de cobertura pelo SUS. A Mani é independente do governo e não substitui avaliação profissional. Em emergência, ligue **192**.
@@ -51,6 +52,8 @@ npm run preview
 Abra `http://127.0.0.1:4173`. A saída fica em `apps/web/dist`. Há também um [roteiro Docker/Compose](docs/DOCKER-VPS.md), testado localmente; VPS e HTTPS externo exigem configuração própria.
 
 ### Atualizar dados e validar
+
+Para renovar a rede e as publicações com restauração das saídas em caso de falha, execute `python scripts/atualizar_bases.py`. Calendário vacinal e Dose Certa têm revisão editorial manual; suas datas ficam em Perfil → Fontes. [Rodada de manutenção e novas orientações](docs/RODADA-2026-12-19.md).
 
 ```sh
 npm run check

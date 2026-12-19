@@ -34,7 +34,7 @@ Os 37 registros podem ser revisados em commits documentais separados porque cada
 | 16 | [Receita digitada, sem salvar ou foto](metas/16-receita-digitada-sem-salvar-ou-foto.md) | reformular | Posterior | Roadmap | 6 |
 | 17 | [Gratuito versus desconto](metas/17-gratuito-versus-desconto.md) | reformular | Posterior | Parcial | 6 |
 | 18 | [Retirada por terceiros e documentos](metas/18-retirada-por-terceiros-e-documentos.md) | núcleo principal | Núcleo contínuo | Parcial | 6 |
-| 19 | [Calendário vacinal por idade](metas/19-calendario-vacinal-por-idade.md) | futuro com dependências | Posterior | Roadmap | 6 |
+| 19 | [Calendário vacinal por idade](metas/19-calendario-vacinal-por-idade.md) | resumo autorizado | Rodada 19/12 | Parcial | 6 |
 | 20 | [Campanha mensal compartilhável](metas/20-campanha-mensal-compartilhavel.md) | futuro com dependências | Posterior | Parcial | 6 |
 | 21 | [Direitos no SUS](metas/21-direitos-no-sus.md) | futuro com dependências | Posterior | Parcial | 6 |
 | 22 | [Glossário simples](metas/22-glossario-simples.md) | futuro com dependências | Posterior | Roadmap | 6 |

@@ -1,5 +1,15 @@
 # Roadmap da Mani — saúde pública, mais perto
 
+## Rodada autorizada em 19/12/2026
+
+Retomada explícita para recuperar o atualizador, renovar as bases, incluir resumo do calendário vacinal por fase da vida e orientação sobre Aqui Tem Dose Certa. [Escopo, fontes e validações](RODADA-2026-12-19.md). As pausas abaixo registram decisões de rodadas anteriores.
+
+- Atualizador: aceitar os dois cabeçalhos oficiais de data e consolidar somente linhas PFPB integralmente idênticas, com contagem. Divergências por CNPJ continuam bloqueadas.
+- Calendário: resumo editorial da referência 2026, com cinco fases, data/versão, documento completo e uso offline após instalar o cache. Revisão profissional e calendário integral seguem pendentes.
+- Dose Certa: orientação sobre anúncio e implantação, sem presumir credenciamento, início de atendimento, estoque ou cálculo de doses.
+- Próxima manutenção editorial: conferir calendário de 2027 e novas publicações de credenciamento. A rotina diária da rede não revisa automaticamente estes dois conteúdos.
+- TabNetBD permanece em pesquisa futura; nenhuma API ou integração nova foi incorporada nesta rodada.
+
 Atualizado em 02/12/2026. Visão confirmada pelo mantenedor: um aplicativo gratuito de utilidade pública que reúne serviços oficiais de saúde, com linguagem simples, identidade própria e acesso pelo navegador e pelo celular. Android usa a mesma base Expo + TypeScript. Kit Mani Colheita recebido e aprovado pelo mantenedor em 01/12/2026. Código próprio AGPL-3.0-only; avisos e condições de terceiros preservados.
 
 **Fechamento desta rodada:** por orientação do mantenedor, encerrar após contornos, menu responsivo/recolhível e efeitos de vidro. Novas funcionalidades permanecem planejadas, sem início automático. [Entrega visual e critérios que continuam abertos](AJUSTES-FINAIS-E-PAUSA.md).
