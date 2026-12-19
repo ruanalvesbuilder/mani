@@ -1,20 +1,20 @@
 {
-  "gerado_em": "2026-12-07T10:59:52.199893+00:00",
+  "gerado_em": "2026-12-19T20:58:17.404363+00:00",
   "metodo": "Menor ID por UF: uma farmácia com coordenadas, uma sem e uma unidade, quando existentes. Leitura documental independente da transformação.",
   "limite": "Amostra documental automatizada; não atesta atendimento, estoque, vigência ou posição física.",
-  "metadata_sha256": "85b85a96752ab9299f5bbf37d9707adc235a280ff8ca2db8a7c97ea1d224c83c",
+  "metadata_sha256": "70ab6e30c0f13ed894999c91bea9edb14777c1b133de778fb05230ca08c20129",
   "origens": {
     "farmacias": {
       "arquivo": "farmacias.xlsx",
       "url": "https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/publicacoes/farmacias-participante-do-programa-farmacia-popular/@@download/file",
-      "sha256": "52296daad7912c7279fec38bdab66d375332aafdbff31c011dd364e95b30f344",
-      "bytes": 1885418
+      "sha256": "2efe732a2fa7ac4cac85a1a290a95ffd8f79fe83f6d7a08b509a629be45354f7",
+      "bytes": 1718137
     },
     "cnes": {
       "arquivo": "cnes-brasil.zip",
       "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/CNES/cnes_estabelecimentos_json.zip",
-      "sha256": "cf40057584989fde9de521c0f9f1f40e992d0a6d5c423d166609d72e38abc3c9",
-      "bytes": 68887650
+      "sha256": "12e3a3c66395e57ec0a400b1298c512ff0622ceecd6635a85e99c269ddb60be0",
+      "bytes": 69101079
     },
     "municipios": {
       "arquivo": "municipios-ibge.json",
@@ -28,7 +28,7 @@
     "ufs": 27,
     "campos_comparados": 810,
     "divergencias": 0,
-    "alertas_endereco": 24
+    "alertas_endereco": 27
   },
   "registros": [
     {
@@ -38,7 +38,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 19862,
+          "linha_planilha": 6,
           "cnpj": "04521258000194"
         },
         {
@@ -56,8 +56,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVENIDA CEARA, 952",
-          "obtido": "AVENIDA CEARA, 952",
+          "esperado": "CEARA",
+          "obtido": "CEARA",
           "coincide": true
         },
         {
@@ -130,7 +130,7 @@
       "alertas": [
         {
           "codigo": "textos_de_endereco_diferentes",
-          "pfpb": "AVENIDA CEARA, 952",
+          "pfpb": "CEARA",
           "cnes": "CEARA, 952",
           "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
         }
@@ -143,7 +143,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 18436,
+          "linha_planilha": 5,
           "cnpj": "04509006000140"
         }
       ],
@@ -156,8 +156,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVE EPITACIO PESSOA, 476",
-          "obtido": "AVE EPITACIO PESSOA, 476",
+          "esperado": "EPITACIO PESSOA",
+          "obtido": "EPITACIO PESSOA",
           "coincide": true
         },
         {
@@ -168,8 +168,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "PLÁCIDO DE CASTRO",
-          "obtido": "PLÁCIDO DE CASTRO",
+          "esperado": "PLACIDO DE CASTRO",
+          "obtido": "PLACIDO DE CASTRO",
           "coincide": true
         },
         {
@@ -275,7 +275,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 7846,
+          "linha_planilha": 37,
           "cnpj": "02684542000237"
         },
         {
@@ -293,8 +293,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVE PRESIDENTE CASTELO BRANCO, 299",
-          "obtido": "AVE PRESIDENTE CASTELO BRANCO, 299",
+          "esperado": "PRESIDENTE CASTELO BRANCO",
+          "obtido": "PRESIDENTE CASTELO BRANCO",
           "coincide": true
         },
         {
@@ -367,7 +367,7 @@
       "alertas": [
         {
           "codigo": "textos_de_endereco_diferentes",
-          "pfpb": "AVE PRESIDENTE CASTELO BRANCO, 299",
+          "pfpb": "PRESIDENTE CASTELO BRANCO",
           "cnes": "PRESIDENTE CASTELO BRANCO, 299",
           "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
         }
@@ -380,7 +380,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 14552,
+          "linha_planilha": 23,
           "cnpj": "00278292000129"
         }
       ],
@@ -393,8 +393,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "RUA DOS CAJUEIROS, 65",
-          "obtido": "RUA DOS CAJUEIROS, 65",
+          "esperado": "DOS CAJUEIROS",
+          "obtido": "DOS CAJUEIROS",
           "coincide": true
         },
         {
@@ -512,7 +512,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 14320,
+          "linha_planilha": 268,
           "cnpj": "06626253022805"
         },
         {
@@ -530,8 +530,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVENIDA JOAO VALERIO, 280",
-          "obtido": "AVENIDA JOAO VALERIO, 280",
+          "esperado": "JOAO VALERIO",
+          "obtido": "JOAO VALERIO",
           "coincide": true
         },
         {
@@ -601,7 +601,14 @@
           "coincide": true
         }
       ],
-      "alertas": []
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "JOAO VALERIO",
+          "cnes": "AVENIDA JOAO VALERIO, 280",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
     },
     {
       "id": "pf-03458939000192",
@@ -610,7 +617,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 19184,
+          "linha_planilha": 263,
           "cnpj": "03458939000192"
         }
       ],
@@ -623,8 +630,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "RUA UATUMA, 05",
-          "obtido": "RUA UATUMA, 05",
+          "esperado": "UATUMA",
+          "obtido": "UATUMA",
           "coincide": true
         },
         {
@@ -742,7 +749,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 14098,
+          "linha_planilha": 322,
           "cnpj": "06626253033912"
         },
         {
@@ -760,8 +767,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "RUA ELIEZER LEVY, 1902",
-          "obtido": "RUA ELIEZER LEVY, 1902",
+          "esperado": "ELIEZER LEVY",
+          "obtido": "ELIEZER LEVY",
           "coincide": true
         },
         {
@@ -772,8 +779,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "MACAPÁ",
-          "obtido": "MACAPÁ",
+          "esperado": "MACAPA",
+          "obtido": "MACAPA",
           "coincide": true
         },
         {
@@ -834,7 +841,7 @@
       "alertas": [
         {
           "codigo": "textos_de_endereco_diferentes",
-          "pfpb": "RUA ELIEZER LEVY, 1902",
+          "pfpb": "ELIEZER LEVY",
           "cnes": "ELIZER LEVY, 1902",
           "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
         }
@@ -847,7 +854,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 14107,
+          "linha_planilha": 320,
           "cnpj": "03442999000117"
         }
       ],
@@ -872,8 +879,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "MACAPÁ",
-          "obtido": "MACAPÁ",
+          "esperado": "MACAPA",
+          "obtido": "MACAPA",
           "coincide": true
         },
         {
@@ -979,7 +986,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 14124,
+          "linha_planilha": 340,
           "cnpj": "00114333000141"
         },
         {
@@ -997,8 +1004,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "PRA IMACULADA CONCEICAO, 10",
-          "obtido": "PRA IMACULADA CONCEICAO, 10",
+          "esperado": "IMACULADA CONCEICAO",
+          "obtido": "IMACULADA CONCEICAO",
           "coincide": true
         },
         {
@@ -1009,8 +1016,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "MACAÚBAS",
-          "obtido": "MACAÚBAS",
+          "esperado": "MACAUBAS",
+          "obtido": "MACAUBAS",
           "coincide": true
         },
         {
@@ -1071,7 +1078,7 @@
       "alertas": [
         {
           "codigo": "textos_de_endereco_diferentes",
-          "pfpb": "PRA IMACULADA CONCEICAO, 10",
+          "pfpb": "IMACULADA CONCEICAO",
           "cnes": "IMACULADA CONCEICAO, 10",
           "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
         }
@@ -1084,7 +1091,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 19578,
+          "linha_planilha": 338,
           "cnpj": "00093015000141"
         }
       ],
@@ -1097,8 +1104,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVE EUNAPIO PELTIER DE QUEIROZ, 408",
-          "obtido": "AVE EUNAPIO PELTIER DE QUEIROZ, 408",
+          "esperado": "EUNAPIO PELTIER DE QUEIROZ",
+          "obtido": "EUNAPIO PELTIER DE QUEIROZ",
           "coincide": true
         },
         {
@@ -1216,7 +1223,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 17130,
+          "linha_planilha": 1358,
           "cnpj": "00366966000147"
         },
         {
@@ -1234,8 +1241,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "RUA CEL MEIRELES, 157",
-          "obtido": "RUA CEL MEIRELES, 157",
+          "esperado": "CEL MEIRELES",
+          "obtido": "CEL MEIRELES",
           "coincide": true
         },
         {
@@ -1308,7 +1315,7 @@
       "alertas": [
         {
           "codigo": "textos_de_endereco_diferentes",
-          "pfpb": "RUA CEL MEIRELES, 157",
+          "pfpb": "CEL MEIRELES",
           "cnes": "CORONEL MEIRELES, 157",
           "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
         }
@@ -1321,7 +1328,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 9083,
+          "linha_planilha": 1354,
           "cnpj": "00061207000176"
         }
       ],
@@ -1453,7 +1460,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 3789,
+          "linha_planilha": 1924,
           "cnpj": "00447821000766"
         },
         {
@@ -1471,8 +1478,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "C 12, S/N",
-          "obtido": "C 12, S/N",
+          "esperado": "C 12",
+          "obtido": "C 12",
           "coincide": true
         },
         {
@@ -1483,8 +1490,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "BRASÍLIA",
-          "obtido": "BRASÍLIA",
+          "esperado": "BRASILIA",
+          "obtido": "BRASILIA",
           "coincide": true
         },
         {
@@ -1545,7 +1552,7 @@
       "alertas": [
         {
           "codigo": "textos_de_endereco_diferentes",
-          "pfpb": "C 12, S/N",
+          "pfpb": "C 12",
           "cnes": "Q C 12 BLOCO J LOTE 04 E 10 LOJA 01 SOBRELOJA, S/N",
           "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
         }
@@ -1558,7 +1565,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 3714,
+          "linha_planilha": 1908,
           "cnpj": "00061325000184"
         }
       ],
@@ -1571,8 +1578,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "EQNO 11/13 BL F, S/N",
-          "obtido": "EQNO 11/13 BL F, S/N",
+          "esperado": "EQNO 11/13 BL F",
+          "obtido": "EQNO 11/13 BL F",
           "coincide": true
         },
         {
@@ -1583,8 +1590,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "BRASÍLIA",
-          "obtido": "BRASÍLIA",
+          "esperado": "BRASILIA",
+          "obtido": "BRASILIA",
           "coincide": true
         },
         {
@@ -1690,7 +1697,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 16422,
+          "linha_planilha": 2334,
           "cnpj": "00967553000118"
         },
         {
@@ -1708,8 +1715,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVE VITORIA, 350",
-          "obtido": "AVE VITORIA, 350",
+          "esperado": "VITORIA",
+          "obtido": "VITORIA",
           "coincide": true
         },
         {
@@ -1720,8 +1727,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "NOVA VENÉCIA",
-          "obtido": "NOVA VENÉCIA",
+          "esperado": "NOVA VENECIA",
+          "obtido": "NOVA VENECIA",
           "coincide": true
         },
         {
@@ -1782,7 +1789,7 @@
       "alertas": [
         {
           "codigo": "textos_de_endereco_diferentes",
-          "pfpb": "AVE VITORIA, 350",
+          "pfpb": "VITORIA",
           "cnes": "AVENIDA VITORIA, 350",
           "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
         }
@@ -1795,7 +1802,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 24627,
+          "linha_planilha": 2318,
           "cnpj": "00235538000185"
         }
       ],
@@ -1808,8 +1815,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVENIDA BELO HORIZONTE, 1184",
-          "obtido": "AVENIDA BELO HORIZONTE, 1184",
+          "esperado": "BELO HORIZONTE",
+          "obtido": "BELO HORIZONTE",
           "coincide": true
         },
         {
@@ -1927,7 +1934,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 722,
+          "linha_planilha": 3145,
           "cnpj": "00032532000100"
         },
         {
@@ -1945,8 +1952,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVE TIRADENTES, 322",
-          "obtido": "AVE TIRADENTES, 322",
+          "esperado": "TIRADENTES",
+          "obtido": "TIRADENTES",
           "coincide": true
         },
         {
@@ -1957,8 +1964,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "ANÁPOLIS",
-          "obtido": "ANÁPOLIS",
+          "esperado": "ANAPOLIS",
+          "obtido": "ANAPOLIS",
           "coincide": true
         },
         {
@@ -2019,7 +2026,7 @@
       "alertas": [
         {
           "codigo": "textos_de_endereco_diferentes",
-          "pfpb": "AVE TIRADENTES, 322",
+          "pfpb": "TIRADENTES",
           "cnes": "AV TIRADENTES, 322",
           "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
         }
@@ -2032,7 +2039,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 900,
+          "linha_planilha": 3144,
           "cnpj": "00006486000175"
         }
       ],
@@ -2045,8 +2052,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "PRA PIRINEUS DA SILVEIRA, 128",
-          "obtido": "PRA PIRINEUS DA SILVEIRA, 128",
+          "esperado": "PIRINEUS DA SILVEIRA",
+          "obtido": "PIRINEUS DA SILVEIRA",
           "coincide": true
         },
         {
@@ -2164,7 +2171,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 4155,
+          "linha_planilha": 4828,
           "cnpj": "01074801000164"
         },
         {
@@ -2182,8 +2189,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "RUA SANTA HELENA, 85",
-          "obtido": "RUA SANTA HELENA, 85",
+          "esperado": "SANTA HELENA",
+          "obtido": "SANTA HELENA",
           "coincide": true
         },
         {
@@ -2256,7 +2263,7 @@
       "alertas": [
         {
           "codigo": "textos_de_endereco_diferentes",
-          "pfpb": "RUA SANTA HELENA, 85",
+          "pfpb": "SANTA HELENA",
           "cnes": "SANTA HELENA, 85",
           "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
         }
@@ -2269,7 +2276,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 17724,
+          "linha_planilha": 4824,
           "cnpj": "00068079000192"
         }
       ],
@@ -2282,8 +2289,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVE RIO BRANCO, 359",
-          "obtido": "AVE RIO BRANCO, 359",
+          "esperado": "RIO BRANCO",
+          "obtido": "RIO BRANCO",
           "coincide": true
         },
         {
@@ -2401,7 +2408,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 13441,
+          "linha_planilha": 5143,
           "cnpj": "00086860000190"
         },
         {
@@ -2419,8 +2426,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "RUA PINTO ALVES, 3197",
-          "obtido": "RUA PINTO ALVES, 3197",
+          "esperado": "PINTO ALVES",
+          "obtido": "PINTO ALVES",
           "coincide": true
         },
         {
@@ -2493,7 +2500,7 @@
       "alertas": [
         {
           "codigo": "textos_de_endereco_diferentes",
-          "pfpb": "RUA PINTO ALVES, 3197",
+          "pfpb": "PINTO ALVES",
           "cnes": "PINTO ALVES, 3197",
           "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
         }
@@ -2506,7 +2513,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 22908,
+          "linha_planilha": 5142,
           "cnpj": "00083407000120"
         }
       ],
@@ -2519,8 +2526,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "RUA CRISTIANO MORAIS, 147",
-          "obtido": "RUA CRISTIANO MORAIS, 147",
+          "esperado": "CRISTIANO MORAIS",
+          "obtido": "CRISTIANO MORAIS",
           "coincide": true
         },
         {
@@ -2531,8 +2538,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "SÃO JOSÉ DO GOIABAL",
-          "obtido": "SÃO JOSÉ DO GOIABAL",
+          "esperado": "SAO JOSE DO GOIABAL",
+          "obtido": "SAO JOSE DO GOIABAL",
           "coincide": true
         },
         {
@@ -2638,7 +2645,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 134,
+          "linha_planilha": 10097,
           "cnpj": "00086309000146"
         },
         {
@@ -2668,8 +2675,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "ÁGUA CLARA",
-          "obtido": "ÁGUA CLARA",
+          "esperado": "AGUA CLARA",
+          "obtido": "AGUA CLARA",
           "coincide": true
         },
         {
@@ -2743,7 +2750,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 7193,
+          "linha_planilha": 10095,
           "cnpj": "00062560000170"
         }
       ],
@@ -2756,8 +2763,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVE JOSE FERREIRA DA COSTA, 1088",
-          "obtido": "AVE JOSE FERREIRA DA COSTA, 1088",
+          "esperado": "JOSE FERREIRA DA COSTA",
+          "obtido": "JOSE FERREIRA DA COSTA",
           "coincide": true
         },
         {
@@ -2875,7 +2882,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 12672,
+          "linha_planilha": 10394,
           "cnpj": "00100160000102"
         },
         {
@@ -2893,8 +2900,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVE PADRE NAZARENO LANCIOTTI, 733",
-          "obtido": "AVE PADRE NAZARENO LANCIOTTI, 733",
+          "esperado": "PADRE NAZARENO LANCIOTTI",
+          "obtido": "PADRE NAZARENO LANCIOTTI",
           "coincide": true
         },
         {
@@ -2967,7 +2974,7 @@
       "alertas": [
         {
           "codigo": "textos_de_endereco_diferentes",
-          "pfpb": "AVE PADRE NAZARENO LANCIOTTI, 733",
+          "pfpb": "PADRE NAZARENO LANCIOTTI",
           "cnes": "AVENIDA PADRE NAZARENO LANCIOTTI, 733",
           "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
         }
@@ -2980,7 +2987,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 7407,
+          "linha_planilha": 10395,
           "cnpj": "00201828000108"
         }
       ],
@@ -2993,8 +3000,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVENIDA JORNALISTA ALVES DE OLIVEIRA, 82",
-          "obtido": "AVENIDA JORNALISTA ALVES DE OLIVEIRA, 82",
+          "esperado": "JORNALISTA ALVES DE OLIVEIRA",
+          "obtido": "JORNALISTA ALVES DE OLIVEIRA",
           "coincide": true
         },
         {
@@ -3005,8 +3012,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "CUIABÁ",
-          "obtido": "CUIABÁ",
+          "esperado": "CUIABA",
+          "obtido": "CUIABA",
           "coincide": true
         },
         {
@@ -3112,7 +3119,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 6747,
+          "linha_planilha": 10745,
           "cnpj": "01518441000142"
         },
         {
@@ -3130,8 +3137,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVE INTENDENTE NORBERTO LIMA, 601",
-          "obtido": "AVE INTENDENTE NORBERTO LIMA, 601",
+          "esperado": "INTENDENTE NORBERTO LIMA",
+          "obtido": "INTENDENTE NORBERTO LIMA",
           "coincide": true
         },
         {
@@ -3142,8 +3149,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "CONCEIÇÃO DO ARAGUAIA",
-          "obtido": "CONCEIÇÃO DO ARAGUAIA",
+          "esperado": "CONCEICAO DO ARAGUAIA",
+          "obtido": "CONCEICAO DO ARAGUAIA",
           "coincide": true
         },
         {
@@ -3204,7 +3211,7 @@
       "alertas": [
         {
           "codigo": "textos_de_endereco_diferentes",
-          "pfpb": "AVE INTENDENTE NORBERTO LIMA, 601",
+          "pfpb": "INTENDENTE NORBERTO LIMA",
           "cnes": "INTENDENTE NORBERTO LIMA, 601",
           "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
         }
@@ -3217,7 +3224,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 27532,
+          "linha_planilha": 10741,
           "cnpj": "00448722000103"
         }
       ],
@@ -3230,8 +3237,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVE XINGU, 140",
-          "obtido": "AVE XINGU, 140",
+          "esperado": "XINGU",
+          "obtido": "XINGU",
           "coincide": true
         },
         {
@@ -3349,7 +3356,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 4191,
+          "linha_planilha": 11006,
           "cnpj": "00448987000101"
         },
         {
@@ -3367,8 +3374,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "RUA SEN FELINTO MULLER, S/N",
-          "obtido": "RUA SEN FELINTO MULLER, S/N",
+          "esperado": "SEN FELINTO MULLER",
+          "obtido": "SEN FELINTO MULLER",
           "coincide": true
         },
         {
@@ -3379,8 +3386,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "CAAPORÃ",
-          "obtido": "CAAPORÃ",
+          "esperado": "CAAPORA",
+          "obtido": "CAAPORA",
           "coincide": true
         },
         {
@@ -3441,7 +3448,7 @@
       "alertas": [
         {
           "codigo": "textos_de_endereco_diferentes",
-          "pfpb": "RUA SEN FELINTO MULLER, S/N",
+          "pfpb": "SEN FELINTO MULLER",
           "cnes": "RUA SENADOR FELINTO MULLER, S/N",
           "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
         }
@@ -3454,7 +3461,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 12793,
+          "linha_planilha": 11002,
           "cnpj": "00148073000125"
         }
       ],
@@ -3467,8 +3474,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVENIDA MANDACARU, 347",
-          "obtido": "AVENIDA MANDACARU, 347",
+          "esperado": "MANDACARU",
+          "obtido": "MANDACARU",
           "coincide": true
         },
         {
@@ -3479,8 +3486,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "JOÃO PESSOA",
-          "obtido": "JOÃO PESSOA",
+          "esperado": "JOAO PESSOA",
+          "obtido": "JOAO PESSOA",
           "coincide": true
         },
         {
@@ -3586,7 +3593,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 51,
+          "linha_planilha": 11576,
           "cnpj": "01143535000184"
         },
         {
@@ -3604,8 +3611,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "RUA CENTO E NOVENTA E TRES, 6",
-          "obtido": "RUA CENTO E NOVENTA E TRES, 6",
+          "esperado": "CENTO E NOVENTA E TRES",
+          "obtido": "CENTO E NOVENTA E TRES",
           "coincide": true
         },
         {
@@ -3678,7 +3685,7 @@
       "alertas": [
         {
           "codigo": "textos_de_endereco_diferentes",
-          "pfpb": "RUA CENTO E NOVENTA E TRES, 6",
+          "pfpb": "CENTO E NOVENTA E TRES",
           "cnes": "CENTO E NOVENTA E TRES, 6",
           "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
         }
@@ -3691,7 +3698,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 7823,
+          "linha_planilha": 11567,
           "cnpj": "00127705000174"
         }
       ],
@@ -3704,8 +3711,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "PRA ERNESTO QUEIROZ, 91",
-          "obtido": "PRA ERNESTO QUEIROZ, 91",
+          "esperado": "ERNESTO QUEIROZ",
+          "obtido": "ERNESTO QUEIROZ",
           "coincide": true
         },
         {
@@ -3716,8 +3723,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "CUSTÓDIA",
-          "obtido": "CUSTÓDIA",
+          "esperado": "CUSTODIA",
+          "obtido": "CUSTODIA",
           "coincide": true
         },
         {
@@ -3728,8 +3735,8 @@
         },
         {
           "campo": "nome",
-          "esperado": "WALDINEIDE G SIQUEIRA - ME",
-          "obtido": "WALDINEIDE G SIQUEIRA - ME",
+          "esperado": "FARMACIA PADRE PEDRO LTDA",
+          "obtido": "FARMACIA PADRE PEDRO LTDA",
           "coincide": true
         }
       ],
@@ -3823,7 +3830,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 17617,
+          "linha_planilha": 12148,
           "cnpj": "00441952000140"
         },
         {
@@ -3841,8 +3848,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVE MAL DEODORO, 386",
-          "obtido": "AVE MAL DEODORO, 386",
+          "esperado": "MAL DEODORO",
+          "obtido": "MAL DEODORO",
           "coincide": true
         },
         {
@@ -3915,7 +3922,7 @@
       "alertas": [
         {
           "codigo": "textos_de_endereco_diferentes",
-          "pfpb": "AVE MAL DEODORO, 386",
+          "pfpb": "MAL DEODORO",
           "cnes": "MAL DEODORO, 386",
           "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
         }
@@ -3928,7 +3935,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 6043,
+          "linha_planilha": 12147,
           "cnpj": "00264678000181"
         }
       ],
@@ -3941,8 +3948,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "RUA TIRADENTES, 03",
-          "obtido": "RUA TIRADENTES, 03",
+          "esperado": "TIRADENTES",
+          "obtido": "TIRADENTES",
           "coincide": true
         },
         {
@@ -3953,8 +3960,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "CASTELO DO PIAUÍ",
-          "obtido": "CASTELO DO PIAUÍ",
+          "esperado": "CASTELO DO PIAUI",
+          "obtido": "CASTELO DO PIAUI",
           "coincide": true
         },
         {
@@ -4060,7 +4067,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 25524,
+          "linha_planilha": 12455,
           "cnpj": "00081998000104"
         },
         {
@@ -4078,8 +4085,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVENIDA HORACIO KLABIN, 247-D",
-          "obtido": "AVENIDA HORACIO KLABIN, 247-D",
+          "esperado": "HORACIO KLABIN",
+          "obtido": "HORACIO KLABIN",
           "coincide": true
         },
         {
@@ -4090,8 +4097,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "TELÊMACO BORBA",
-          "obtido": "TELÊMACO BORBA",
+          "esperado": "TELEMACO BORBA",
+          "obtido": "TELEMACO BORBA",
           "coincide": true
         },
         {
@@ -4152,7 +4159,7 @@
       "alertas": [
         {
           "codigo": "textos_de_endereco_diferentes",
-          "pfpb": "AVENIDA HORACIO KLABIN, 247-D",
+          "pfpb": "HORACIO KLABIN",
           "cnes": "HORACIO KLABIN, 247",
           "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
         }
@@ -4165,7 +4172,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 18591,
+          "linha_planilha": 12453,
           "cnpj": "00072177000101"
         }
       ],
@@ -4178,8 +4185,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "RUA AFONSO CELSO, 1360",
-          "obtido": "RUA AFONSO CELSO, 1360",
+          "esperado": "AFONSO CELSO",
+          "obtido": "AFONSO CELSO",
           "coincide": true
         },
         {
@@ -4297,7 +4304,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 26698,
+          "linha_planilha": 15032,
           "cnpj": "00145373000150"
         },
         {
@@ -4315,8 +4322,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "RUA CEL LEITE PINTO, 118",
-          "obtido": "RUA CEL LEITE PINTO, 118",
+          "esperado": "CEL LEITE PINTO",
+          "obtido": "CEL LEITE PINTO",
           "coincide": true
         },
         {
@@ -4327,8 +4334,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "VALENÇA",
-          "obtido": "VALENÇA",
+          "esperado": "VALENCA",
+          "obtido": "VALENCA",
           "coincide": true
         },
         {
@@ -4389,7 +4396,7 @@
       "alertas": [
         {
           "codigo": "textos_de_endereco_diferentes",
-          "pfpb": "RUA CEL LEITE PINTO, 118",
+          "pfpb": "CEL LEITE PINTO",
           "cnes": "CEL LEITE PINTO, 118",
           "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
         }
@@ -4402,7 +4409,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 14258,
+          "linha_planilha": 15030,
           "cnpj": "00055790000102"
         }
       ],
@@ -4415,8 +4422,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVENIDA SANTOS DUMONT, 635",
-          "obtido": "AVENIDA SANTOS DUMONT, 635",
+          "esperado": "SANTOS DUMONT",
+          "obtido": "SANTOS DUMONT",
           "coincide": true
         },
         {
@@ -4427,8 +4434,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "MAGÉ",
-          "obtido": "MAGÉ",
+          "esperado": "MAGE",
+          "obtido": "MAGE",
           "coincide": true
         },
         {
@@ -4534,7 +4541,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 13016,
+          "linha_planilha": 16785,
           "cnpj": "02457470000104"
         },
         {
@@ -4552,8 +4559,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "RUA EVARISTO DE FONTES QUEIROZ, 84",
-          "obtido": "RUA EVARISTO DE FONTES QUEIROZ, 84",
+          "esperado": "EVARISTO DE FONTES QUEIROZ",
+          "obtido": "EVARISTO DE FONTES QUEIROZ",
           "coincide": true
         },
         {
@@ -4564,8 +4571,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "JOSÉ DA PENHA",
-          "obtido": "JOSÉ DA PENHA",
+          "esperado": "JOSE DA PENHA",
+          "obtido": "JOSE DA PENHA",
           "coincide": true
         },
         {
@@ -4626,7 +4633,7 @@
       "alertas": [
         {
           "codigo": "textos_de_endereco_diferentes",
-          "pfpb": "RUA EVARISTO DE FONTES QUEIROZ, 84",
+          "pfpb": "EVARISTO DE FONTES QUEIROZ",
           "cnes": "RUA EVARISTO FONTES DE QUEIROZ, 84",
           "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
         }
@@ -4639,7 +4646,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 24207,
+          "linha_planilha": 17266,
           "cnpj": "00492928000130"
         }
       ],
@@ -4652,8 +4659,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "RUA BENTO URBANO, 76",
-          "obtido": "RUA BENTO URBANO, 76",
+          "esperado": "BENTO URBANO",
+          "obtido": "BENTO URBANO",
           "coincide": true
         },
         {
@@ -4664,8 +4671,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "SÃO PAULO DO POTENGI",
-          "obtido": "SÃO PAULO DO POTENGI",
+          "esperado": "SAO PAULO DO POTENGI",
+          "obtido": "SAO PAULO DO POTENGI",
           "coincide": true
         },
         {
@@ -4771,7 +4778,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 4434,
+          "linha_planilha": 17267,
           "cnpj": "00647694000153"
         },
         {
@@ -4789,8 +4796,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "RUA DOS PIONEIROS, 2368",
-          "obtido": "RUA DOS PIONEIROS, 2368",
+          "esperado": "DOS PIONEIROS",
+          "obtido": "DOS PIONEIROS",
           "coincide": true
         },
         {
@@ -4860,7 +4867,14 @@
           "coincide": true
         }
       ],
-      "alertas": []
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "DOS PIONEIROS",
+          "cnes": "RUA DOS PIONEIROS, 2368",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
     },
     {
       "id": "pf-00713544000109",
@@ -4869,7 +4883,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 428,
+          "linha_planilha": 17268,
           "cnpj": "00713544000109"
         }
       ],
@@ -4882,8 +4896,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVE BRASIL, 4493",
-          "obtido": "AVE BRASIL, 4493",
+          "esperado": "BRASIL",
+          "obtido": "BRASIL",
           "coincide": true
         },
         {
@@ -5001,7 +5015,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 3289,
+          "linha_planilha": 17430,
           "cnpj": "03852851000150"
         },
         {
@@ -5019,8 +5033,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "RUA LAURA PINHEIRO MAIA, 937",
-          "obtido": "RUA LAURA PINHEIRO MAIA, 937",
+          "esperado": "LAURA PINHEIRO MAIA",
+          "obtido": "LAURA PINHEIRO MAIA",
           "coincide": true
         },
         {
@@ -5093,7 +5107,7 @@
       "alertas": [
         {
           "codigo": "textos_de_endereco_diferentes",
-          "pfpb": "RUA LAURA PINHEIRO MAIA, 937",
+          "pfpb": "LAURA PINHEIRO MAIA",
           "cnes": "LAURA PINHEIRO MAIA, 937",
           "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
         }
@@ -5106,7 +5120,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 3296,
+          "linha_planilha": 17429,
           "cnpj": "00866557000100"
         }
       ],
@@ -5119,8 +5133,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVENIDA GENERAL ATAIDE TEIVE, 4724",
-          "obtido": "AVENIDA GENERAL ATAIDE TEIVE, 4724",
+          "esperado": "GENERAL ATAIDE TEIVE",
+          "obtido": "GENERAL ATAIDE TEIVE",
           "coincide": true
         },
         {
@@ -5238,7 +5252,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 25998,
+          "linha_planilha": 17459,
           "cnpj": "00072185000140"
         },
         {
@@ -5256,8 +5270,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVE JULIO DE CASTILHOS, 981",
-          "obtido": "AVE JULIO DE CASTILHOS, 981",
+          "esperado": "JULIO DE CASTILHOS",
+          "obtido": "JULIO DE CASTILHOS",
           "coincide": true
         },
         {
@@ -5268,8 +5282,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "TRÊS PASSOS",
-          "obtido": "TRÊS PASSOS",
+          "esperado": "TRES PASSOS",
+          "obtido": "TRES PASSOS",
           "coincide": true
         },
         {
@@ -5330,7 +5344,7 @@
       "alertas": [
         {
           "codigo": "textos_de_endereco_diferentes",
-          "pfpb": "AVE JULIO DE CASTILHOS, 981",
+          "pfpb": "JULIO DE CASTILHOS",
           "cnes": "JULIO DE CASTILHOS, 981",
           "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
         }
@@ -5343,7 +5357,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 24235,
+          "linha_planilha": 17464,
           "cnpj": "00145654000103"
         }
       ],
@@ -5356,8 +5370,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVE BRASIL, 5101",
-          "obtido": "AVE BRASIL, 5101",
+          "esperado": "BRASIL",
+          "obtido": "BRASIL",
           "coincide": true
         },
         {
@@ -5368,8 +5382,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "SÃO PEDRO DAS MISSÕES",
-          "obtido": "SÃO PEDRO DAS MISSÕES",
+          "esperado": "SAO PEDRO DAS MISSOES",
+          "obtido": "SAO PEDRO DAS MISSOES",
           "coincide": true
         },
         {
@@ -5475,7 +5489,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 19147,
+          "linha_planilha": 20137,
           "cnpj": "00058595000136"
         },
         {
@@ -5493,8 +5507,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "RUA RICARDO INACIO, 288",
-          "obtido": "RUA RICARDO INACIO, 288",
+          "esperado": "RICARDO INACIO",
+          "obtido": "RICARDO INACIO",
           "coincide": true
         },
         {
@@ -5564,7 +5578,14 @@
           "coincide": true
         }
       ],
-      "alertas": []
+      "alertas": [
+        {
+          "codigo": "textos_de_endereco_diferentes",
+          "pfpb": "RICARDO INACIO",
+          "cnes": "RUA RICARDO INACIO, 288",
+          "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
+        }
+      ]
     },
     {
       "id": "pf-00057564000160",
@@ -5573,7 +5594,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 26767,
+          "linha_planilha": 20136,
           "cnpj": "00057564000160"
         }
       ],
@@ -5586,8 +5607,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "RUA VICENTE SPONCHIADO, 187",
-          "obtido": "RUA VICENTE SPONCHIADO, 187",
+          "esperado": "VICENTE SPONCHIADO",
+          "obtido": "VICENTE SPONCHIADO",
           "coincide": true
         },
         {
@@ -5598,8 +5619,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "VARGEÃO",
-          "obtido": "VARGEÃO",
+          "esperado": "VARGEAO",
+          "obtido": "VARGEAO",
           "coincide": true
         },
         {
@@ -5705,7 +5726,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 16086,
+          "linha_planilha": 21843,
           "cnpj": "01704230000102"
         },
         {
@@ -5723,8 +5744,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVE SENADOR LEITE NETO, 111",
-          "obtido": "AVE SENADOR LEITE NETO, 111",
+          "esperado": "SENADOR LEITE NETO",
+          "obtido": "SENADOR LEITE NETO",
           "coincide": true
         },
         {
@@ -5797,7 +5818,7 @@
       "alertas": [
         {
           "codigo": "textos_de_endereco_diferentes",
-          "pfpb": "AVE SENADOR LEITE NETO, 111",
+          "pfpb": "SENADOR LEITE NETO",
           "cnes": "SENADOR LEITE NETO, 111",
           "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
         }
@@ -5810,7 +5831,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 25814,
+          "linha_planilha": 21839,
           "cnpj": "00131692000107"
         }
       ],
@@ -5823,8 +5844,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVE GOV. JOAO ALVES FILHO, 735",
-          "obtido": "AVE GOV. JOAO ALVES FILHO, 735",
+          "esperado": "GOV. JOAO ALVES FILHO",
+          "obtido": "GOV. JOAO ALVES FILHO",
           "coincide": true
         },
         {
@@ -5942,7 +5963,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 26191,
+          "linha_planilha": 21986,
           "cnpj": "00002034000115"
         },
         {
@@ -5960,8 +5981,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVE BENEDITA CAMARGO, 1479",
-          "obtido": "AVE BENEDITA CAMARGO, 1479",
+          "esperado": "BENEDITA CAMARGO",
+          "obtido": "BENEDITA CAMARGO",
           "coincide": true
         },
         {
@@ -6034,7 +6055,7 @@
       "alertas": [
         {
           "codigo": "textos_de_endereco_diferentes",
-          "pfpb": "AVE BENEDITA CAMARGO, 1479",
+          "pfpb": "BENEDITA CAMARGO",
           "cnes": "AVENIDA BENEDITA CAMARGO, 1479",
           "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
         }
@@ -6047,7 +6068,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 5292,
+          "linha_planilha": 21987,
           "cnpj": "00002903000101"
         }
       ],
@@ -6060,8 +6081,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "RUA HENRIQUE VASQUES, 470",
-          "obtido": "RUA HENRIQUE VASQUES, 470",
+          "esperado": "HENRIQUE VASQUES",
+          "obtido": "HENRIQUE VASQUES",
           "coincide": true
         },
         {
@@ -6072,8 +6093,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "CÂNDIDO MOTA",
-          "obtido": "CÂNDIDO MOTA",
+          "esperado": "CANDIDO MOTA",
+          "obtido": "CANDIDO MOTA",
           "coincide": true
         },
         {
@@ -6179,7 +6200,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 17733,
+          "linha_planilha": 27570,
           "cnpj": "06080580000150"
         },
         {
@@ -6197,8 +6218,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "AVE JOAO DAMASCENO DE SA, 757",
-          "obtido": "AVE JOAO DAMASCENO DE SA, 757",
+          "esperado": "JOAO DAMASCENO DE SA",
+          "obtido": "JOAO DAMASCENO DE SA",
           "coincide": true
         },
         {
@@ -6271,7 +6292,7 @@
       "alertas": [
         {
           "codigo": "textos_de_endereco_diferentes",
-          "pfpb": "AVE JOAO DAMASCENO DE SA, 757",
+          "pfpb": "JOAO DAMASCENO DE SA",
           "cnes": "JOAO DAMASCENO DE SA, 757",
           "observacao": "Diferença textual requer leitura; pode ser abreviação ou endereço divergente. Não é verificação geográfica."
         }
@@ -6284,7 +6305,7 @@
       "referencias": [
         {
           "origem": "farmacias",
-          "linha_planilha": 27497,
+          "linha_planilha": 27536,
           "cnpj": "00292147000100"
         }
       ],
@@ -6297,8 +6318,8 @@
         },
         {
           "campo": "endereco",
-          "esperado": "H, 853",
-          "obtido": "H, 853",
+          "esperado": "H",
+          "obtido": "H",
           "coincide": true
         },
         {
@@ -6309,8 +6330,8 @@
         },
         {
           "campo": "municipio",
-          "esperado": "XAMBIOÁ",
-          "obtido": "XAMBIOÁ",
+          "esperado": "XAMBIOA",
+          "obtido": "XAMBIOA",
           "coincide": true
         },
         {
