@@ -9,6 +9,7 @@ import { Mascote } from './Mascote';
 import { AcaoGuia, responderGuia, RespostaGuia } from './guia-domain';
 import contatos from '../../../data/contatos.json';
 import campanhas from '../../../data/campanhas.json';
+import {CalendarioVacinal} from './ProgramasSaude';
 import { dataBrasileira, telefoneUri } from './domain';
 import { ACOLHIMENTO_MANI } from './voz';
 import { relevo, usePressao } from './efeitos';
@@ -30,7 +31,7 @@ export function GuiaMani({compacto=false}:{compacto?:boolean}) {
     else if(a.destino==='farmacias')nav.navigate('Farmacias',{uf:a.uf,municipio:a.municipio});
     else if(a.destino==='buscar')nav.navigate('Principal',{screen:'Buscar',params:{consulta:a.valor}});
     else if(a.destino==='campanhas')nav.navigate('Campanhas');
-    else nav.navigate(a.destino==='soro'?'Soro':a.destino==='vacinas'?'Vacinas':'Contatos');
+    else nav.navigate(a.destino==='soro'?'Soro':a.destino==='vacinas'?'Vacinas':a.destino==='dose_certa'?'DoseCerta':'Contatos');
   };
   return <KeyboardAvoidingView style={{flex:1,backgroundColor:cores.fundo}} behavior={Platform.OS==='ios'?'padding':undefined}>
     <View style={{backgroundColor:cores.superficie,paddingHorizontal:compacto?12:20,paddingVertical:compacto?8:12}}><View style={{width:'100%',maxWidth:880,alignSelf:'center',flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:12}}><View style={{gap:2,flex:1,minWidth:0}}><Texto tipo="label">Fale com a Mani</Texto>{!compacto&&<Texto tipo="small" cor={cores.secundario}>Um caminho até o cuidado.</Texto>}</View><Botao titulo="192" tonal icone="call-outline" onPress={()=>abrir('tel:192')}/></View></View>
@@ -68,10 +69,12 @@ export function ContatosRapidos() {
 export function Vacinacao() {
   const {cores,abrir}=useMani(),nav=useNavigation<NativeStackNavigationProp<RootParams>>();
   const [aberto,setAberto]=useState<string>();
-  return <Pagina atualizar><Texto tipo="title">{'Vacinação,\ncom informação.'}</Texto><Texto cor={cores.secundario}>Atualizações publicadas pelo Ministério da Saúde, para consultar aqui na Mani.</Texto>
+  return <Pagina atualizar><Texto tipo="title">{'Vacinação,\ncom informação.'}</Texto><Texto cor={cores.secundario}>Calendário por fase da vida e atualizações do Ministério da Saúde, para consultar aqui na Mani.</Texto>
+    <CalendarioVacinal/>
     <Botao titulo="Ver campanhas do mês" tonal icone="calendar-outline" onPress={()=>nav.navigate('Campanhas')}/>
     <Botao titulo="Encontrar unidades de imunização" icone="location-outline" onPress={()=>nav.navigate('Rede',{tipo:'imunizacao'})}/><Botao titulo="Buscar uma UBS na região" tonal icone="business-outline" onPress={()=>nav.navigate('Rede',{tipo:'ubs'})}/>
     <View style={{padding:20,borderRadius:16,backgroundColor:cores.suave,gap:8}}><Texto tipo="heading">Antes de ir</Texto><Texto>Leve a caderneta de vacinação e os documentos que você tiver. A equipe da unidade orienta o calendário e a indicação para cada pessoa.</Texto><Texto tipo="small" cor={cores.secundario}>Notícias não confirmam a disponibilidade de doses ou uma campanha ativa no seu município. Consulte a unidade.</Texto></View>
+    <Texto tipo="heading">Notícias de vacinação</Texto>
     <Texto tipo="small" cor={cores.secundario}>Fonte consultada em {dataBrasileira(campanhas.consultado_em)} · publicações oficiais selecionadas</Texto>
     {campanhas.noticias.map(n=><View key={n.id} style={{borderBottomWidth:1,borderColor:cores.linha,paddingBottom:20,gap:12}}><Linha titulo={n.titulo} detalhe={n.publicado_em?`Publicado em ${dataBrasileira(n.publicado_em.slice(0,10))} · toque para ler`:'Toque para ler'} icone="medkit-outline" onPress={()=>setAberto(aberto===n.id?undefined:n.id)}/>{aberto===n.id&&<View style={s.grupo}><Texto>{n.texto}</Texto><Texto tipo="small" cor={cores.secundario}>Trecho da publicação oficial. A data e o contexto da notícia não são uma orientação individual.</Texto><Botao titulo="Documento original (opcional)" tonal icone="document-text-outline" onPress={()=>abrir(n.fonte)}/></View>}</View>)}
   </Pagina>;

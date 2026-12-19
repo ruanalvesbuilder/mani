@@ -13,6 +13,7 @@ export type RootParams = {
   LocalRede: { uf: string; id: string; medicamentoId?: string };
   Contatos: undefined;
   Vacinas: undefined;
+  DoseCerta: undefined;
   Campanhas: undefined;
   CompararChat: undefined;
 };

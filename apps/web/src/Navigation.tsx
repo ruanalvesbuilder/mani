@@ -6,6 +6,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { RootParams, TabParams } from './navigation-types';
 import { Buscar, Expansao, Fontes, Inicio, Locais, MedicamentoDetalhe, Perfil, Privacidade, Salvos, Soro, UnidadeDetalhe } from './screens';
+import {DoseCerta} from './ProgramasSaude';
 import { useMani } from './context';
 import { Icone, IconeNome } from './ui';
 import { Farmacias, LocaisBrasil, FichaRede } from './RedeScreens';
@@ -26,7 +27,7 @@ const icones: Record<keyof TabParams, [IconeNome, IconeNome]> = {
   Perfil: ['person-outline', 'person'],
 };
 const abasVisiveis: (keyof TabParams)[] = ['Inicio','Locais','Mani','Buscar','Perfil'];
-const abaDaFicha: Record<string, keyof TabParams> = { Medicamento: 'Buscar', Unidade: 'Locais', Soro: 'Inicio', Fontes: 'Perfil', Privacidade: 'Perfil', Expansao: 'Perfil', Rede:'Locais', Farmacias:'Locais', LocalRede:'Locais', Mani:'Inicio', Contatos:'Inicio', Vacinas:'Inicio' };
+const abaDaFicha: Record<string, keyof TabParams> = { Medicamento: 'Buscar', Unidade: 'Locais', Soro: 'Inicio', Fontes: 'Perfil', Privacidade: 'Perfil', Expansao: 'Perfil', Rede:'Locais', Farmacias:'Locais', LocalRede:'Locais', Mani:'Inicio', Contatos:'Inicio', Vacinas:'Inicio',DoseCerta:'Buscar' };
 
 function Abas() {
   return <Tabs.Navigator tabBar={() => null} screenOptions={{ headerShown: false }}>
@@ -104,7 +105,7 @@ export function Navigation() {
       if (estado?.routes[estado.index]?.name === 'Principal' && aba && aba in icones) setAtiva(aba==='Salvos'?'Perfil':aba as keyof TabParams);
       else if (estado) setAtiva(abaDaFicha[estado.routes[estado.index]?.name] ?? 'Inicio');
     }} theme={{ ...base, colors: { ...base.colors, primary: cores.primario, background: cores.fundo, card: cores.superficie, text: cores.texto, border: cores.linha } }} linking={{
-      prefixes: ['mani://'], config: { screens: { Principal: { screens: { Inicio: '', Locais: 'locais', Mani:'mani', Buscar: 'buscar', Salvos: 'salvos', Perfil: 'perfil' } }, Soro: 'soro', Medicamento: 'medicamento/:id', Unidade: 'unidade/:id', Fontes: 'fontes', Privacidade: 'privacidade', Expansao: 'sobre',Farmacias:'farmacias',Rede:'rede',LocalRede:'local/:uf/:id',Contatos:'contatos',Vacinas:'vacinas',Campanhas:'campanhas',CompararChat:'comparar-chat' } },
+      prefixes: ['mani://'], config: { screens: { Principal: { screens: { Inicio: '', Locais: 'locais', Mani:'mani', Buscar: 'buscar', Salvos: 'salvos', Perfil: 'perfil' } }, Soro: 'soro', Medicamento: 'medicamento/:id', Unidade: 'unidade/:id', Fontes: 'fontes', Privacidade: 'privacidade', Expansao: 'sobre',Farmacias:'farmacias',Rede:'rede',LocalRede:'local/:uf/:id',Contatos:'contatos',Vacinas:'vacinas',DoseCerta:'dose-certa',Campanhas:'campanhas',CompararChat:'comparar-chat' } },
     }}>
       <Stack.Navigator screenOptions={{ headerShadowVisible: false, headerTintColor: cores.primario, headerStyle: { backgroundColor: cores.fundo }, headerTitleStyle: { fontFamily: 'ManiTitulo',fontSize:18*escalaTexto }, headerBackButtonDisplayMode: 'minimal', gestureEnabled: true, contentStyle: { backgroundColor: cores.fundo } }}>
         <Stack.Screen name="Principal" component={Abas} options={{ headerShown: false }} />
@@ -119,6 +120,7 @@ export function Navigation() {
         <Stack.Screen name="LocalRede" component={FichaRede} options={{title:'Ficha do local'}}/>
         <Stack.Screen name="Contatos" component={ContatosRapidos} options={{title:'Contatos rápidos'}}/>
         <Stack.Screen name="Vacinas" component={Vacinacao} options={{title:'Vacinação e campanhas'}}/>
+        <Stack.Screen name="DoseCerta" component={DoseCerta} options={{title:'Aqui Tem Dose Certa'}}/>
         <Stack.Screen name="Campanhas" component={CalendarioSaude} options={{title:'Campanhas do mês'}}/>
         <Stack.Screen name="CompararChat" component={CompararConversa} options={{title:'Jeitos de conversar'}}/>
       </Stack.Navigator>

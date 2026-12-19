@@ -132,7 +132,7 @@ test('medicamento acompanha escolha da farmácia, recarga e preparo explícito',
   await escolher(page,'Estado','MT');
   await page.getByRole('textbox',{name:'Município',exact:true}).fill('Rondonópolis');
   if(info.project.name==='desktop')await page.getByRole('button',{name:'Ver ficha completa',exact:true}).click();
-  else await page.getByRole('button').filter({hasText:/Rondonópolis ·/i}).first().click();
+  else await page.getByRole('button').filter({hasText:/Rondon[oó]polis ·/i}).first().click();
   await expect(page).toHaveURL(/medicamentoId=pfpb-losartana-potassica-50mg/);
   await expect(page.getByRole('heading',{name:'Você procura',exact:true}).locator('..').getByText('losartana potássica 50mg',{exact:true})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Antes de sair',exact:true})).toBeVisible();
@@ -509,13 +509,13 @@ test('medicamento abre farmácias, endereço e mapa dentro da Mani',async({page,
  await expect(page.getByText(/farmácias participantes/).last()).toBeVisible();
  if(info.project.name==='desktop'){
    await expect(page.locator('iframe')).toHaveCount(1);
-   const linhas=page.getByRole('button').filter({hasText:/Rondonópolis ·/i});
+   const linhas=page.getByRole('button').filter({hasText:/Rondon[oó]polis ·/i});
    await expect(linhas.first()).toHaveAttribute('aria-pressed','true');
    await linhas.nth(1).click();
    await expect(linhas.nth(1)).toHaveAttribute('aria-pressed','true');
    await expect(linhas.first()).toHaveAttribute('aria-pressed','false');
    await page.getByRole('button',{name:'Ver ficha completa',exact:true}).click();
- }else await page.getByRole('button').filter({hasText:/Rondonópolis ·/i}).first().click();
+ }else await page.getByRole('button').filter({hasText:/Rondon[oó]polis ·/i}).first().click();
  await expect(page.getByRole('button',{name:'Traçar rota',exact:true})).toBeVisible();
  await expect(page.locator('iframe:visible')).toHaveAttribute('src',/openstreetmap.org|google.com\/maps/);
  await expect(page.getByText(/Participante na lista consultada/)).toBeVisible();

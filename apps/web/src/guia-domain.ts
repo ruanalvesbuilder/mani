@@ -3,7 +3,7 @@ import { normalizar } from './domain';
 import { redeMetadata } from './rede-domain';
 import { HISTORIA_MANI } from './voz';
 
-export type AcaoGuia = { titulo: string; destino: 'soro'|'rede'|'farmacias'|'buscar'|'vacinas'|'campanhas'|'contatos'|'ligar'; valor?: string; uf?: string; municipio?: string };
+export type AcaoGuia = { titulo: string; destino: 'soro'|'rede'|'farmacias'|'buscar'|'vacinas'|'campanhas'|'contatos'|'ligar'|'dose_certa'; valor?: string; uf?: string; municipio?: string };
 export type RespostaGuia = { texto: string; urgente?: boolean; fonte?:string; acoes: AcaoGuia[] };
 function cidadesMencionadas(texto:string){
   const t=normalizar(texto);
@@ -32,6 +32,7 @@ export function responderGuia(texto: string,anterior?:{uf:string;municipio:strin
   if(/^(oi|ola|bom dia|boa tarde|boa noite|obrigad[oa])[!. ]*$/.test(t))return {texto:'Oi! Eu sou a Mani. Que bom ter você aqui. Me conte o que precisa encontrar: um remédio, uma farmácia, uma unidade de saúde ou informação sobre vacinação. Vamos por partes.',acoes:[{titulo:'Buscar remédio',destino:'buscar'},{titulo:'Encontrar atendimento',destino:'rede'},{titulo:'Vacinação',destino:'vacinas'}]};
   if(/\b(janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|campanhas?)\b/.test(t)&&!/vacin|imuniza/.test(t))return {texto:'Cada mês traz temas que ajudam a conversar sobre cuidado. Reuni campanhas de conscientização com fonte e data; elas não confirmam ações ou atendimento na sua cidade. Você pode escolher o mês que quer conhecer.',acoes:[{titulo:'Conhecer campanhas do mês',destino:'campanhas'},{titulo:'Encontrar uma UBS',destino:'rede',valor:'ubs',...regiao}]};
   if(/vacin|imuniza|campanha/.test(t))return {texto:'Posso mostrar as atualizações oficiais de vacinação aqui na Mani e localizar unidades cadastradas. Campanhas, públicos e disponibilidade podem variar por município; confirme a orientação com a sala de vacinação.',acoes:[{titulo:'Vacinação e campanhas',destino:'vacinas'},{titulo:'Localizar unidades',destino:'rede',valor:'imunizacao',...regiao}]};
+  if(/\bdose certa\b/.test(t))return {texto:'O Aqui Tem Dose Certa foi anunciado para formulações manipuladas pediátricas pelo Farmácia Popular. O atendimento depende de edital e credenciamento; não confirmei lista de farmácias ou início do atendimento. Posso explicar a ação e mostrar a fonte e a data da revisão. Não calculo doses nem oriento manipulação.',acoes:[{titulo:'Entender o Dose Certa',destino:'dose_certa'}]};
   const palavras=t.split(' ').filter(p=>p.length>=5);
   const ignorar=new Set(['cloridrato','maleato','brometo','besilato','dipropionato','acetato','sulfato','humana','regular','potassica','sodio']);
   const encontrado=palavras.find(p=>!ignorar.has(p)&&medicamentos.some(m=>normalizar(m.principio_ativo).split(' ').includes(p)));

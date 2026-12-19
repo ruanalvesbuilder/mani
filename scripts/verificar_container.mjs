@@ -17,7 +17,7 @@ async function ler(path,status=200,opcoes={}){
 }
 const inicio=await (await ler('/')).text();
 assert.match(inicio,/<html lang="pt-BR"/);
-for(const path of ['/buscar','/perfil','/mani','/soro','/fontes','/campanhas','/medicamento/pfpb-losartana-potassica-50mg','/local/MT/teste']){
+for(const path of ['/buscar','/perfil','/mani','/soro','/fontes','/campanhas','/vacinas','/dose-certa','/medicamento/pfpb-losartana-potassica-50mg','/local/MT/teste']){
   assert.equal(await (await ler(path)).text(),inicio,path);
 }
 assert.equal(await (await ler('/healthz')).text(),'ok');

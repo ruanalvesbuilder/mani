@@ -118,3 +118,10 @@ test('guia mantém região válida na continuação sem herdar cidade ambígua',
  assert.equal(responderGuia('e vacina?',{uf:'XX',municipio:'Inventada'}).acoes.find(a=>a.destino==='rede')?.uf,undefined);
  assert.equal(responderGuia('socorro, falta de ar',anterior).acoes[0].valor,'192');
 });
+
+test('Dose Certa encaminha informação sem inventar participantes e urgência prevalece',()=>{
+ const r=responderGuia('quero o medicamento do Dose Certa');
+ assert.deepEqual(r.acoes,[{titulo:'Entender o Dose Certa',destino:'dose_certa'}]);
+ assert.match(r.texto,/depende de edital e credenciamento/);
+ assert.equal(responderGuia('Dose Certa, fui picado por escorpião').urgente,true);
+});

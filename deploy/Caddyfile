@@ -22,7 +22,7 @@
     @metodo_negado not method GET HEAD
     @interno path /_headers /_redirects /.*
     @imutavel path_regexp hash ^/(assets/|_expo/).*[.-][a-f0-9]{32}[.]
-    @app path / /locais /mani /buscar /salvos /perfil /soro /fontes /privacidade /sobre /comparar-chat /farmacias /rede /contatos /vacinas /campanhas /medicamento/* /unidade/* /local/*
+    @app path / /locais /mani /buscar /salvos /perfil /soro /fontes /privacidade /sobre /comparar-chat /farmacias /rede /contatos /vacinas /dose-certa /campanhas /medicamento/* /unidade/* /local/*
 
     route {
         import seguranca

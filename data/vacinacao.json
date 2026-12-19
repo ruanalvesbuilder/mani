@@ -1,0 +1,58 @@
+{
+  "versao": "2026.1",
+  "ano_referencia": 2026,
+  "revisado_em": "2026-12-19",
+  "fonte": "https://www.gov.br/saude/pt-br/vacinacao/calendario/",
+  "observacao": "Resumo de marcos do calendário nacional. Não é a lista completa nem uma indicação individual. A equipe de vacinação confere histórico, intervalos, condições especiais e regras locais.",
+  "grupos": [
+    {
+      "id": "crianca", "titulo": "Criança", "faixa": "Do nascimento até 9 anos",
+      "fonte": "https://www.gov.br/saude/pt-br/vacinacao/arquivos/calendario-nacional-de-vacinacao-crianca/view",
+      "marcos": [
+        {"quando": "Ao nascer", "orientacao": "BCG e hepatite B."},
+        {"quando": "A partir dos 2 meses", "orientacao": "Começam esquemas como penta e poliomielite. Confira todas as vacinas e retornos na unidade."},
+        {"quando": "A partir dos 6 meses", "orientacao": "Influenza e covid-19, conforme esquema e histórico."},
+        {"quando": "Aos 9 anos", "orientacao": "HPV. A equipe verifica também vacinas em atraso."}
+      ]
+    },
+    {
+      "id": "adolescente", "titulo": "Adolescente e jovem", "faixa": "De 10 a 24 anos",
+      "fonte": "https://www.gov.br/saude/pt-br/vacinacao/arquivos/calendario-nacional-de-vacinacao-adolescentes-jovens/view",
+      "marcos": [
+        {"quando": "Conforme histórico", "orientacao": "Revisar hepatite B, febre amarela, tríplice viral e dT."},
+        {"quando": "HPV", "orientacao": "Conferir vacinação até 14 anos; resgates dependem da estratégia vigente."},
+        {"quando": "Dengue", "orientacao": "O calendário apresenta vacinação de 10 a 14 anos. Confirme a estratégia e a oferta municipal."},
+        {"quando": "Meningocócica ACWY", "orientacao": "Marco aos 11 anos, com atualização até 14 anos conforme histórico."}
+      ]
+    },
+    {
+      "id": "adulto", "titulo": "Adulto", "faixa": "De 25 a 59 anos",
+      "fonte": "https://www.gov.br/saude/pt-br/vacinacao/arquivos/calendario-nacional-de-vacinacao-adulto/view",
+      "marcos": [
+        {"quando": "Conforme histórico", "orientacao": "Hepatite B, dT, febre amarela e tríplice viral."},
+        {"quando": "Reforços de dT", "orientacao": "Em geral a cada 10 anos após esquema completo. Situações de risco exigem avaliação específica."},
+        {"quando": "Situações especiais", "orientacao": "Trabalho em saúde, condições clínicas e pertencimento a povos indígenas podem alterar as indicações."}
+      ]
+    },
+    {
+      "id": "idoso", "titulo": "Pessoa idosa", "faixa": "A partir de 60 anos",
+      "fonte": "https://www.gov.br/saude/pt-br/vacinacao/arquivos/calendario-nacional-de-vacinacao-idoso/view",
+      "marcos": [
+        {"quando": "Todo ano", "orientacao": "Influenza, conforme temporada."},
+        {"quando": "A cada 6 meses", "orientacao": "Covid-19, conforme calendário e histórico."},
+        {"quando": "Conforme histórico", "orientacao": "Revisar hepatite B e dT."},
+        {"quando": "Avaliação da equipe", "orientacao": "Febre amarela e outras vacinas têm condições específicas. Confira o calendário completo na unidade."}
+      ]
+    },
+    {
+      "id": "gestante", "titulo": "Gestante", "faixa": "Durante cada gestação",
+      "fonte": "https://www.gov.br/saude/pt-br/vacinacao/arquivos/calendario-nacional-de-vacinacao-gestante/view",
+      "marcos": [
+        {"quando": "No pré-natal", "orientacao": "Conferir hepatite B e dT; influenza por temporada e covid-19 a cada gestação."},
+        {"quando": "A partir da 20ª semana", "orientacao": "dTpa em cada gestação."},
+        {"quando": "A partir da 28ª semana", "orientacao": "Vacina contra o vírus sincicial respiratório (VSR) em cada gestação."},
+        {"quando": "Situações excepcionais", "orientacao": "Febre amarela exige avaliação de risco e benefício pela equipe de saúde."}
+      ]
+    }
+  ]
+}
