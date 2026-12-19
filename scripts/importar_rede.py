@@ -57,7 +57,7 @@ def baixar(url, destino):
             parcial.unlink(missing_ok=True)
 
 
-def ler_farmacias(caminho):
+def ler_farmacias(caminho, estatisticas=None):
     ns = {'s':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
     with ZipFile(caminho) as z:
         strings = [''.join(t.itertext()) for t in ET.fromstring(z.read('xl/sharedStrings.xml')).findall('s:si', ns)] if 'xl/sharedStrings.xml' in z.namelist() else []
@@ -70,14 +70,34 @@ def ler_farmacias(caminho):
                 valor = v.text if v is not None else ''.join(celula.itertext())
                 if celula.get('t') == 's': valor = strings[int(valor)]
                 valores[re.sub(r'\d', '', celula.get('r'))] = str(valor or '').strip()
-            if 'Data :' in valores.get('A',''):
-                d,m,a = re.search(r'(\d{2})/(\d{2})/(\d{4})', valores['A']).groups()
-                atualizado = f'{a}-{m}-{d}'
+            cabecalho = normalizar(valores.get('A',''))
+            if re.match(r'^data(?:\s+da\s+extracao)?\s*:', cabecalho):
+                extraida = re.fullmatch(r'data(?:\s+da\s+extracao)?\s*:\s*(\d{2})/(\d{2})/(\d{4})', cabecalho)
+                if not extraida:
+                    raise ValueError('Data de extração PFPB inválida; revisão obrigatória.')
+                d,m,a = extraida.groups()
+                data_fonte = date(int(a),int(m),int(d)).isoformat()
+                if atualizado and atualizado != data_fonte:
+                    raise ValueError('Datas de extração PFPB conflitantes; revisão obrigatória.')
+                atualizado = data_fonte
             if valores.get('F') not in UFS.values(): continue
             cnpj = re.sub(r'\D','',valores.get('A',''))
             if len(cnpj) != 14: raise ValueError('CNPJ inválido na fonte PFPB')
             resultado.append(dict(id='pf-'+cnpj, cnpj=cnpj, nome=valores['B'], endereco=valores['C'], bairro=valores['D'], municipio=valores['E'], uf=valores['F'], latitude=None, longitude=None, telefone=None, tipo='farmacia'))
-    if not atualizado or len(resultado) < 10000 or len({r['id'] for r in resultado}) != len(resultado):
+    unicos = {}
+    repetidas = 0
+    for registro in resultado:
+        anterior = unicos.get(registro['id'])
+        if anterior is not None:
+            if anterior != registro:
+                raise ValueError('CNPJ com cadastros conflitantes na fonte PFPB; revisão obrigatória.')
+            repetidas += 1
+        else:
+            unicos[registro['id']] = registro
+    resultado = list(unicos.values())
+    if estatisticas is not None:
+        estatisticas.update(linhas_repetidas_identicas=repetidas)
+    if not atualizado or len(resultado) < 10000:
         raise ValueError('Lista PFPB incompleta ou formato alterado; revisão obrigatória.')
     if set(r['uf'] for r in resultado) != set(UFS.values()): raise ValueError('Fonte não cobre todas as UFs')
     return resultado, atualizado
@@ -95,7 +115,8 @@ def coordenadas(r):
 def montar():
     urls = dict(farmacias=URL_FARMACIAS,cnes=URL_CNES,municipios=URL_IBGE)
     origens = identificar_origens(CACHE, urls)
-    farmacias, atualizado = ler_farmacias(CACHE / 'farmacias.xlsx')
+    qualidade_pfpb = {}
+    farmacias, atualizado = ler_farmacias(CACHE / 'farmacias.xlsx', qualidade_pfpb)
     municipios_raw = json.loads((CACHE / 'municipios-ibge.json').read_text(encoding='utf-8'))
     municipios = {}
     nomes = {}
@@ -141,6 +162,7 @@ def montar():
         c = centros.get(m['codigo'])
         cidades.append(dict(**m, latitude=round(c[0]/c[2],5) if c else None, longitude=round(c[1]/c[2],5) if c else None, farmacias=(normalizar(m['municipio']),m['uf']) in cidades_farmacias))
     meta = dict(consultado_em=date.today().isoformat(), farmacia_atualizado_em=atualizado, fontes=urls, origens=origens, totais=dict(farmacias=len(farmacias), unidades=len(unidades), farmacias_com_coordenadas=sum(f['latitude'] is not None for f in farmacias)), estados=estados, cidades=cidades)
+    meta['qualidade_pfpb'] = qualidade_pfpb
     (ROOT / 'data/rede-metadata.json').write_bytes(json.dumps(meta,ensure_ascii=False,separators=(',',':')).encode('utf-8')+b'\n')
     print(json.dumps(meta['totais']), 'UFs', len(estados), 'cruzamentos',cruzamentos)
 
