@@ -5,10 +5,10 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { medicamentos, unidades, FONTE_FARMACIA, FONTE_SORO, FONTE_SOCORROS, VERSAO_BASE, CONSULTADO_EM, expansao } from './catalog';
 import { buscarMedicamentos, dataBrasileira, filtrarUnidades, formatarDistancia, rotaEndereco, telefoneUri } from './domain';
 import { useMani } from './context';
-import { AtalhoServico, Botao, Campo, Carregando, Icone, Linha, Pagina, Texto, Vazio, s } from './ui';
+import { Botao, Campo, Carregando, Icone, Linha, Pagina, Raiz, Texto, Vazio, s } from './ui';
 import { RootParams, TabParams } from './navigation-types';
 import { FarmaciasDoMedicamento } from './RedeScreens';
-import { AssinaturaMarca } from './Brand';
+import { Marca } from './Brand';
 import { redeMetadata } from './rede-domain';
 import calendarioVacinal from '../../../data/vacinacao.json';
 import doseCerta from '../../../data/dose-certa.json';
@@ -22,7 +22,6 @@ import { AjustesLeitura } from './AjustesLeitura';
 import { Mascote } from './Mascote';
 import { ControleVersao } from './AtualizacaoApp';
 import { DadosNoAparelho } from './DadosNoAparelho';
-import { superficieVidro } from './efeitos';
 import { useLocalizacaoAutomatica } from './LocalizacaoContext';
 
 const useNav = () => useNavigation<NativeStackNavigationProp<RootParams>>();
@@ -34,35 +33,35 @@ function Fonte({ url, data, pagina }: { url: string; data: string; pagina?: numb
 
 export function Inicio() {
   const nav = useNav(), { cores, escuro } = useMani();
-  const {width,height}=useWindowDimensions();
-  const compacta=width<700&&height<800;
+  const {width}=useWindowDimensions(),ampla=width>=1200;
   const geo = useLocalizacaoAutomatica();
   const proximas = geo.posicao ? filtrarUnidades(unidades, '', '', geo.posicao).filter(u => u.distancia !== null && u.distancia <= 50) : [];
+  const falar=<View style={[s.row, { alignItems: 'center' }]}><Mascote /><View style={{ flex: 1, minWidth: 180, gap: 12 }}><Texto tipo="heading">Fale com a Mani</Texto><Texto cor={cores.secundario}>Não sabe por onde começar? Conte o que você precisa e eu mostro o caminho.</Texto><Botao titulo="Conversar com a Mani" tonal icone="chatbubble-ellipses-outline" onPress={() => nav.navigate('Principal',{screen:'Mani'})} /></View></View>;
   return <Pagina atualizar>
-    {(Platform.OS!=='web'||width<1000)&&<AssinaturaMarca escuro={escuro}/>}
-    <View style={{ gap: 8 }}><Texto tipo="title">O que você precisa?</Texto><Texto cor={cores.secundario}>Encontre o caminho até os serviços públicos de saúde.</Texto></View>
-    <View style={[local.emergencia, { backgroundColor: cores.perigoFundo }]}><View style={{ flex: 1, minWidth: 160 }}><Texto tipo="label" cor={cores.perigo}>Acidente com animal peçonhento?</Texto><Pressable accessibilityRole="button" accessibilityLabel="Preciso de soro" onPress={() => nav.navigate('Soro')} style={{ minHeight: 48, justifyContent: 'center',alignSelf:'flex-start',flexDirection:'row',alignItems:'center',gap:8,paddingHorizontal:2 }}><Texto tipo="label" cor={cores.perigo}>Consultar unidades</Texto><Icone nome="arrow-forward" cor={cores.perigo} tamanho={18}/></Pressable></View><BotaoSAMU /></View>
-    {!compacta&&<Botao titulo="Emergência e contatos públicos" tonal icone="call-outline" onPress={()=>nav.navigate('Contatos')}/>}<View style={{flexDirection:'row',flexWrap:'wrap',gap:12}}>{[
-      {titulo:'Remédios',detalhe:'Elenco e documentos',icone:'medical-outline',acao:()=>nav.navigate('Principal',{screen:'Buscar'})},
-      {titulo:'Farmácias',detalhe:'Na sua região',icone:'location-outline',acao:()=>nav.navigate('Farmacias',{})},
-      {titulo:'Unidades do SUS',detalhe:'Brasil inteiro',icone:'business-outline',acao:()=>nav.navigate('Rede',{})},
-      {titulo:'Vacinação',detalhe:'Atualizações oficiais',icone:'medkit-outline',acao:()=>nav.navigate('Vacinas')},
-    ].map(a=><AtalhoServico key={a.titulo} titulo={a.titulo} detalhe={a.detalhe} icone={a.icone as 'medical-outline'} onPress={a.acao}/>)}</View>
-    <Linha titulo="Campanhas do mês" detalhe="Janeiro Branco, Setembro Amarelo e outros cuidados ao longo do ano" icone="calendar-outline" onPress={()=>nav.navigate('Campanhas')}/>
-    <View style={[local.regiao, { backgroundColor: cores.suave }]}><Icone nome="location-outline" tamanho={20} /><View style={{ flex: 1 }}><Texto tipo="label">{geo.status === 'localizando' ? 'Encontrando sua região…' : geo.posicao ? `${proximas.length} ${proximas.length === 1 ? 'referência de soro até 50 km' : 'referências de soro até 50 km'}` : 'Encontre atendimento na sua região'}</Texto><Texto tipo="small" cor={cores.secundario}>{geo.posicao ? 'Distância em linha reta · referências de soro em MT' : 'Permita a localização ou escolha uma cidade em Locais.'}</Texto></View></View>
+    <View style={{flexDirection:ampla?'row':'column',gap:ampla?56:20}}>
+      <View style={{flex:ampla?1:undefined,gap:16}}>
+        {(Platform.OS!=='web'||width<1000)&&<Marca escuro={escuro} escala={.8}/>}
+        <Texto tipo="title">O que você precisa?</Texto>
+        <View style={[local.emergencia, { backgroundColor: cores.perigo }]}><Texto tipo="label" cor={cores.superficie}>Picada de cobra, escorpião ou aranha?</Texto><View style={{flexDirection:'row',gap:12,flexWrap:'wrap'}}><BotaoSAMU/><Pressable accessibilityRole="button" accessibilityLabel="Preciso de soro" onPress={() => nav.navigate('Soro')} style={({pressed})=>[local.soro,{borderColor:cores.superficie,opacity:pressed?.8:1}]}><Texto tipo="label" cor={cores.superficie}>Preciso de soro</Texto></Pressable></View></View>
+        {ampla&&<View style={{marginTop:16}}>{falar}</View>}
+      </View>
+      <View style={{flex:ampla?1.2:undefined}}><Raiz paradas={[
+        {titulo:'Remédios',detalhe:'Veja se é gratuito e o que levar',icone:'medical-outline',onPress:()=>nav.navigate('Principal',{screen:'Buscar'})},
+        {titulo:'Farmácias',detalhe:'Participantes do Farmácia Popular',icone:'storefront-outline',onPress:()=>nav.navigate('Farmacias',{})},
+        {titulo:'Unidades do SUS',detalhe:'Postos, hospitais e pronto atendimento',icone:'business-outline',onPress:()=>nav.navigate('Rede',{})},
+        {titulo:'Vacinação',detalhe:'Calendário por fase da vida',icone:'medkit-outline',onPress:()=>nav.navigate('Vacinas')},
+        {titulo:'Campanhas do mês',detalhe:'Cuidados e conscientização ao longo do ano',icone:'calendar-outline',onPress:()=>nav.navigate('Campanhas')},
+        {titulo:'Emergência e contatos públicos',detalhe:'SAMU, Bombeiros, Disque Saúde e outros',icone:'call-outline',onPress:()=>nav.navigate('Contatos')},
+      ]}/></View>
+    </View>
+    <View style={[local.regiao, { backgroundColor: cores.suave }]}><Icone nome="location-outline" tamanho={24} /><View style={{ flex: 1 }}><Texto tipo="label">{geo.status === 'localizando' ? 'Encontrando sua região…' : geo.posicao ? `${proximas.length} ${proximas.length === 1 ? 'referência de soro até 50 km' : 'referências de soro até 50 km'}` : 'Encontre atendimento na sua região'}</Texto><Texto tipo="small" cor={cores.secundario}>{geo.posicao ? 'Distância em linha reta · referências de soro em MT' : 'Permita a localização ou escolha uma cidade em Locais.'}</Texto></View></View>
     {geo.posicao && proximas.length > 0 && <View>{proximas.slice(0, 2).map(u => <Linha key={u.id} titulo={u.nome} detalhe={`${u.municipio} · ${formatarDistancia(u.distancia!)}`} icone="business-outline" onPress={() => nav.navigate('Unidade', { id: u.id })} />)}<Botao titulo="Ver locais próximos" tonal icone="location-outline" onPress={() => nav.navigate('Principal', { screen: 'Locais' })} /></View>}
-    <Pressable {...superficieVidro} accessibilityRole="button" accessibilityLabel="Buscar medicamentos no Farmácia Popular" onPress={() => nav.navigate('Principal', { screen: 'Buscar' })} style={({ pressed }) => [local.destaque, { backgroundColor: cores.primario, opacity: pressed ? .85 : 1 }]}>
-      <View style={s.row}><Icone nome="medical-outline" cor={cores.branco} tamanho={32} /><Texto tipo="label" cor={cores.branco}>Farmácia Popular</Texto></View>
-      <Texto tipo="heading" cor={cores.branco}>Seu remédio pode{ '\n' }estar aqui.</Texto>
-      <View style={[local.chamada, { backgroundColor: cores.destaque }]}><Texto tipo="label" cor="#34283F">Buscar medicamento</Texto><Icone nome="arrow-forward" cor="#34283F" tamanho={20} /></View>
-    </Pressable>
-    <View><Linha titulo="Preciso de soro" detalhe="Unidades de referência para acidentes com animais peçonhentos." icone="shield-checkmark-outline" onPress={() => nav.navigate('Soro')} /><Linha titulo="Encontrar uma unidade" detalhe="Endereço, telefone e como chegar às unidades cadastradas." icone="location-outline" onPress={() => nav.navigate('Principal', { screen: 'Locais' })} /></View>
-    <View style={[s.row, { alignItems: 'center' }]}><Mascote /><View style={{ flex: 1, minWidth: 180, gap: 12 }}><Texto tipo="heading">Uma Mani com mais caminhos</Texto><Texto cor={cores.secundario}>Vacinação e serviços nacionais já estão aqui. Doações e direitos são os próximos caminhos.</Texto></View></View><Botao titulo="Conhecer os próximos módulos" tonal icone="arrow-forward-outline" onPress={() => nav.navigate('Expansao')} />
-    <View style={local.base}><Icone nome="cloud-offline-outline" tamanho={22} /><View style={{ flex: 1 }}><Texto tipo="label">Informação para levar com você</Texto><Texto tipo="small" cor={cores.secundario}>Soro e medicamentos ficam disponíveis na web depois da instalação do cache. Os pacotes regionais ficam offline após consulta; mapas precisam de internet.</Texto></View></View>
+    {!ampla&&falar}
+    <View style={local.base}><Icone nome="cloud-offline-outline" tamanho={24} /><View style={{ flex: 1 }}><Texto tipo="label">Informação para levar com você</Texto><Texto tipo="small" cor={cores.secundario}>Soro e medicamentos ficam disponíveis na web depois da instalação do cache. Os pacotes regionais ficam offline após consulta; mapas precisam de internet.</Texto></View></View>
   </Pagina>;
 }
 
-function BotaoSAMU() { const { abrir } = useMani(); return <Botao titulo="192" perigo icone="call" onPress={() => abrir('tel:192')} />; }
+function BotaoSAMU() { const { abrir } = useMani(); return <Botao titulo="192" inverso icone="call" onPress={() => abrir('tel:192')} />; }
 
 export function Buscar() {
   const rotaBusca=useRoute<RouteProp<TabParams,'Buscar'>>();
@@ -70,13 +69,13 @@ export function Buscar() {
   useEffect(()=>{if(rotaBusca.params?.consulta)setConsulta(rotaBusca.params.consulta);},[rotaBusca.params?.consulta]);
   const { cores } = useMani(), nav = useNav();
   const resultados = useMemo(() => buscarMedicamentos(medicamentos, consulta), [consulta]);
-  return <Pagina atualizar><View style={s.grupo}><Texto tipo="title">Encontre seu{ '\n' }medicamento.</Texto><Texto cor={cores.secundario}>Consulte o elenco do Farmácia Popular e veja o que levar para a retirada.</Texto></View>
+  return <Pagina atualizar><View style={s.grupo}><Texto tipo="title">Encontre seu medicamento.</Texto></View>
     <Campo label="Nome ou princípio ativo" placeholder="Ex.: metformina, losartana…" valor={consulta} mudar={setConsulta} />
-    <Texto tipo="small" cor={cores.secundario}>Busca por princípio ativo. Nomes comerciais ainda estão em conferência. Uma busca sem resultado não significa que o SUS não cobre o medicamento.</Texto>
-    <View style={[local.regiao, { backgroundColor: cores.suave }]}><Icone nome="checkmark-circle-outline" /><View style={{ flex: 1 }}><Texto tipo="label">Elenco gratuito, conforme as regras</Texto><Texto tipo="small" cor={cores.secundario}>Lista oficial de 31/08/2026 · estoque não informado</Texto></View></View>
     <View style={s.grupo}><Texto tipo="heading">{resultados.length} {resultados.length === 1 ? 'item encontrado' : 'itens encontrados'}</Texto>
+      <Texto tipo="small" cor={cores.secundario}>Gratuitos conforme as regras do Farmácia Popular · Ministério da Saúde, lista de {dataBrasileira(medicamentos[0].atualizado_em)} · estoque não informado</Texto>
       {resultados.length ? resultados.map(m => <Linha key={m.id} titulo={m.apresentacao} detalhe={m.tipo === 'insumo' ? 'Insumo · confira as regras específicas' : 'Farmácia Popular · veja como retirar'} icone="medical-outline" onPress={() => nav.navigate('Medicamento', { id: m.id })} />) : <Vazio titulo="Não encontramos nesta base" detalhe="Tente o princípio ativo que aparece na receita. Você também pode consultar a UBS ou a farmácia municipal: outros programas não estão nesta busca." />}
     </View>
+    <Texto tipo="small" cor={cores.secundario}>Busca por princípio ativo. Nomes comerciais ainda estão em conferência. Uma busca sem resultado não significa que o SUS não cobre o medicamento.</Texto>
     <Botao titulo="Conhecer o Dose Certa · implantação anunciada" tonal icone="information-circle-outline" onPress={()=>nav.navigate('DoseCerta')}/>
   </Pagina>;
 }
@@ -123,14 +122,15 @@ export function Soro() {
   const geo = useLocalizacaoAutomatica();
   const resultados = filtrarUnidades(unidades, tipo, municipio, geo.posicao);
   const tipos = [['cobra', 'Cobra'], ['escorpiao', 'Escorpião'], ['aranha', 'Aranha'], ['lagarta', 'Lagarta']];
-  return <View style={{ flex: 1 }}><View style={[local.samuFixo, { backgroundColor: cores.perigoFundo }]}><View style={{ flex: 1 }}><Texto tipo="label" cor={cores.perigo}>Acidente com animal peçonhento?</Texto><Texto tipo="small" cor={cores.perigo}>Procure atendimento imediatamente.</Texto></View><BotaoSAMU /></View><Pagina atualizar>
-    <Texto tipo="title">Encontre ajuda.</Texto><Texto cor={cores.secundario}>Selecione o tipo de acidente para consultar referências. Quem avalia a necessidade e o tipo de soro é a equipe de saúde.</Texto>
+  return <View style={{ flex: 1 }}><View style={[local.samuFixo, { backgroundColor: cores.perigo }]}><View style={{ flex: 1 }}><Texto tipo="label" cor={cores.superficie}>Procure atendimento imediatamente.</Texto></View><BotaoSAMU /></View><Pagina atualizar>
+    <View style={s.grupo}><Texto tipo="title">Fui picado, e agora?</Texto><Raiz paradas={[{titulo:'Procure atendimento médico imediatamente.'},{titulo:'Se não atrasar a ida ao serviço de saúde, lave o local com água e sabão e mantenha a pessoa em repouso.'},{titulo:'Não faça torniquete, não corte ou sugue a lesão e não aplique substâncias caseiras no local.'}]}/><Texto tipo="small" cor={cores.secundario}>Resumo das orientações do Ministério da Saúde para acidentes com animais peçonhentos, consultadas em {dataBrasileira(CONSULTADO_EM)}. Siga as instruções do atendimento de emergência.</Texto></View>
+    <View style={{gap:8}}><Texto tipo="heading">Unidades de referência em Mato Grosso</Texto><Texto cor={cores.secundario}>Escolha o que picou. Quem avalia a necessidade e o tipo de soro é a equipe de saúde.</Texto></View>
     {geo.posicao&&!resultados.some(u=>u.distancia!==null&&u.distancia<=50)&&<View style={s.grupo}><Vazio titulo="Ainda não temos referências até 50 km" detalhe="As referências verificadas de soro são um piloto de MT. Não viaje até uma unidade distante por esta lista: ligue 192 e procure atendimento local imediatamente."/><Botao titulo="Encontrar pronto atendimento na região" tonal onPress={()=>nav.navigate('Rede',{tipo:'urgencia'})}/></View>}
     <View accessibilityRole="radiogroup" style={s.row}>{tipos.map(([valor, rotulo]) => <Pressable key={valor} accessibilityRole="radio" accessibilityState={{ checked: tipo === valor }} aria-checked={tipo===valor} onPress={() => setTipo(valor)} style={[local.chip, { backgroundColor: tipo === valor ? cores.primario : cores.superficie, borderColor: cores.linha }]}><Texto tipo="label" cor={tipo === valor ? cores.branco : cores.texto}>{rotulo}</Texto></Pressable>)}</View>
     <Campo label="Filtrar por município" placeholder="Digite sua cidade" valor={municipio} mudar={setMunicipio} />
     <Texto tipo="small" cor={cores.secundario}>Cobertura parcial · fonte publicada em 03/07/2026 · estoque não confirmado · distâncias em linha reta quando a localização está ativa</Texto>
     {resultados.length ? resultados.map(u => <Linha key={u.id} titulo={u.nome} detalhe={`${u.municipio} · MT${u.distancia !== null ? ` · ${formatarDistancia(u.distancia)}` : ''}`} icone="business-outline" onPress={() => nav.navigate('Unidade', { id: u.id })} />) : <Vazio titulo={tipo === 'lagarta' ? 'Referências para lagarta ainda não verificadas' : 'Nenhuma referência nesta seleção'} detalhe="Não interprete essa ausência como falta de atendimento. Ligue 192 em emergência e consulte a lista oficial." />}
-    <View style={s.grupo}><Texto tipo="heading">Enquanto busca atendimento</Texto><Texto>Procure atendimento médico imediatamente. Se não atrasar a ida ao serviço de saúde, lave o local com água e sabão e mantenha a pessoa em repouso.</Texto><Texto>Não faça torniquete, não corte ou sugue a lesão e não aplique substâncias caseiras no local.</Texto><Texto tipo="small" cor={cores.secundario}>Resumo das orientações do Ministério da Saúde para acidentes com animais peçonhentos. Siga as instruções do atendimento de emergência.</Texto><Fonte url={FONTE_SOCORROS} data={CONSULTADO_EM} /></View>
+    <Botao titulo="Orientações oficiais para picadas" tonal icone="open-outline" onPress={() => abrir(FONTE_SOCORROS)} />
     <Botao titulo="Consultar lista oficial de unidades" tonal icone="open-outline" onPress={() => abrir(FONTE_SORO)} />
   </Pagina></View>;
 }
@@ -140,7 +140,7 @@ export function UnidadeDetalhe() {
   const { cores, salvos, pronto, alternarSalvo, abrir } = useMani();
   const item = unidades.find(u => u.id === params.id);
   if (!item) return <Pagina><Vazio titulo="Unidade não encontrada" detalhe="Volte à lista para consultar as unidades disponíveis." /></Pagina>;
-  return <View style={{ flex: 1 }}><View style={[local.samuFixo, { backgroundColor: cores.perigoFundo }]}><Texto tipo="label" cor={cores.perigo}>Em emergência, ligue para o SAMU.</Texto><BotaoSAMU /></View><Pagina>
+  return <View style={{ flex: 1 }}><View style={[local.samuFixo, { backgroundColor: cores.perigo }]}><View style={{flex:1}}><Texto tipo="label" cor={cores.superficie}>Em emergência, ligue para o SAMU.</Texto></View><BotaoSAMU /></View><Pagina>
     <Texto tipo="title">{item.nome}</Texto><Texto tipo="heading">{item.municipio} · {item.uf}</Texto>
     <View style={s.grupo}><Texto>{item.endereco}</Texto><Texto>{item.telefone}</Texto><Botao titulo="Ligar para a unidade" icone="call-outline" onPress={() => abrir(telefoneUri(item.telefone))} /><Botao titulo="Buscar rota pelo endereço" tonal icone="navigate-outline" onPress={() => abrir(rotaEndereco(item))} /><Texto tipo="small" cor={cores.secundario}>Abre um mapa externo e exige internet. O endereço veio da lista oficial; coordenadas cadastrais consultadas no CNES. Confira o destino antes de seguir a rota.</Texto></View>
     <OuvirFicha texto={leituraSoro(item)}/>
@@ -194,7 +194,7 @@ export function Expansao() {
     <View style={s.grupo}><Texto tipo="heading">E quando não tem internet?</Texto><Texto>Depois da primeira abertura com internet, a interface pode ficar salva neste navegador. Consulte ou baixe o estado em Locais para preparar a base regional offline. Você pode ver tamanho, versão e data, atualizar ou remover o pacote. O navegador pode liberar espaço e apagar essa cópia.</Texto><Texto>O guia local e os dados já disponíveis continuam ajudando sem conexão. Mapas, rotas externas, novas notícias e o primeiro download precisam de internet. No aplicativo nativo, a base acompanha a versão instalada.</Texto><Botao titulo="Preparar meu estado offline" tonal icone="download-outline" onPress={()=>nav.navigate('Principal',{screen:'Locais'})}/></View>
     <View style={s.grupo}><Texto tipo="heading">Como chegam as atualizações?</Texto><Texto>Uma rotina diária verifica as fontes conectadas. Dados novos precisam ser publicados nesta versão e recebidos com internet; sem conexão, vale a cópia já salva e sua data. Não há atualização garantida em segundo plano com o aplicativo fechado, nem estoque em tempo real.</Texto><Botao titulo="Ver fontes, datas e cobertura" tonal icone="document-text-outline" onPress={()=>nav.navigate('Fontes')}/></View>
     <View style={s.grupo}><Texto tipo="heading">Quem está por trás das informações?</Texto><Texto>Ministério da Saúde, Farmácia Popular, CNES/DATASUS e referências estaduais sustentam as consultas atuais. Cada conjunto mostra sua fonte e sua data.</Texto><Texto>Queremos reunir também dados públicos da Anvisa, hemocentros, transplantes, Fiocruz e secretarias estaduais e municipais. Cada nova fonte passa por conferência de cobertura, atualização e condições de uso antes de entrar. Isso é planejamento, não uma parceria anunciada.</Texto></View>
-    <View style={s.grupo}><Texto tipo="heading">Nossa missão</Texto><Texto>Queremos que todas as pessoas tenham acesso à informação de saúde de forma mais simples. Quem conseguir melhorar este projeto pode adaptar sua identidade e compartilhar os benefícios com outras comunidades, preservando os avisos de autoria e as condições da licença.</Texto><Texto>Código próprio sob AGPL 3.0: queremos que as melhorias continuem abertas, inclusive nas versões modificadas oferecidas pela internet. A licença também permite uso comercial; a implantação da Mani pelo mantenedor é gratuita.</Texto><Botao titulo="Código-fonte e contribuições" tonal icone="code-slash-outline" onPress={()=>abrir('https://github.com/ruanalvesbuilder/mani')}/><Botao titulo="Ler a licença do projeto" tonal icone="document-text-outline" onPress={()=>abrir('https://github.com/ruanalvesbuilder/mani/blob/main/LICENSE')}/><Texto tipo="small" cor={cores.secundario}>O repositório ainda está privado até a abertura pelo mantenedor. Dependências e dados públicos mantêm seus próprios avisos e condições.</Texto></View>
+    <View style={s.grupo}><Texto tipo="heading">Nossa missão</Texto><Texto>Queremos que todas as pessoas tenham acesso à informação de saúde de forma mais simples. Quem conseguir melhorar este projeto pode adaptar sua identidade e compartilhar os benefícios com outras comunidades, preservando os avisos de autoria e as condições da licença.</Texto><Texto>Código próprio sob AGPL 3.0: queremos que as melhorias continuem abertas, inclusive nas versões modificadas oferecidas pela internet. A licença também permite uso comercial; a implantação da Mani pelo mantenedor é gratuita.</Texto><Botao titulo="Código-fonte e contribuições" tonal icone="code-slash-outline" onPress={()=>abrir('https://github.com/ruanalvesbuilder/mani')}/><Botao titulo="Ler a licença do projeto" tonal icone="document-text-outline" onPress={()=>abrir('https://github.com/ruanalvesbuilder/mani/blob/main/LICENSE')}/><Texto tipo="small" cor={cores.secundario}>O código é público e experimental. Dependências e dados públicos mantêm seus próprios avisos e condições.</Texto></View>
     <View style={s.grupo}><Texto tipo="heading">Cuidado que cria raízes.</Texto><Texto>{HISTORIA_MANI}</Texto><Botao titulo="Conhecer a história da mandioca — Fiocruz" tonal onPress={()=>abrir(FONTE_HISTORIA)}/></View>
     <View>{expansao.map(e => <Linha key={e.titulo} titulo={e.titulo} detalhe={`${e.descricao} Abre o portal oficial.`} icone={e.icone} onPress={() => abrir(e.fonte)} />)}</View>
     <Vazio titulo="Acompanhamento pessoal no canal oficial" detalhe="Carteira de vacinação, histórico e situação em transplantes exigem acesso autorizado no serviço responsável. A Mani não coleta sua senha nem simula essas informações." />
@@ -206,10 +206,9 @@ const local = StyleSheet.create({
   saudacao: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   marca: { width: 52, height: 52, borderRadius: 16, justifyContent: 'center', alignItems: 'center' },
   regiao: { flexDirection: 'row', gap: 12, padding: 16, borderRadius: 14, alignItems: 'center', flexWrap: 'wrap' },
-  destaque: { padding: 26, borderRadius: 16, gap: 22 },
-  chamada: { alignSelf: 'flex-start', minHeight: 48, paddingHorizontal: 16, paddingVertical: 12, borderRadius: 12, flexDirection: 'row', gap: 16, alignItems: 'center' },
-  emergencia: { flexDirection: 'row', flexWrap: 'wrap', padding: 18, borderRadius: 16, gap: 12, alignItems: 'center' },
+  emergencia: { padding: 16, borderRadius: 12, gap: 12 },
+  soro: { flexGrow: 1, minHeight: 54, paddingHorizontal: 16, borderRadius: 12, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   base: { flexDirection: 'row', gap: 14, alignItems: 'flex-start' },
   samuFixo: { flexDirection: 'row', gap: 14, justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 12, flexWrap: 'wrap' },
-  chip: { minHeight: 48, paddingHorizontal: 16, paddingVertical: 12, borderRadius: 24, borderWidth: 1 },
+  chip: { flexGrow: 1, flexBasis: 130, minHeight: 56, paddingHorizontal: 16, paddingVertical: 12, borderRadius: 12, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
 });
