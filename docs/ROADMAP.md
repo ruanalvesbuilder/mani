@@ -21,7 +21,8 @@ Rodada adicional autorizada: menu de 280px e conteúdo amplo, seletores próprio
 Retomada limitada à apresentação pública, autoria, créditos e contribuição por issues/PRs. O mantenedor autorizou tornar o repositório público como projeto experimental; isso não conclui o lançamento do serviço. [Registro e recomendação de APK](ABERTURA-COMUNIDADE.md) · [Case de portfólio](PORTFOLIO.md).
 
 - [ ] Resolver revisão de licenças/fontes antes de distribuir binários.
-- [ ] Configurar assinatura e gerar APK experimental, com credenciais fora do Git.
+- [x] Gerar APK de teste local com a chave de depuração, sem publicação. [Roteiro](APK-TESTE.md).
+- [ ] Configurar assinatura definitiva e distribuir, com credenciais fora do Git.
 - [ ] Homologar instalação, permissões, offline, navegação e acessibilidade em aparelho físico.
 - [ ] Publicar release experimental com código correspondente e limites explícitos; loja permanece etapa posterior.
 
