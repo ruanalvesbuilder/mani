@@ -1082,6 +1082,139 @@
           }
         }
       }
+    },
+    {
+      "verificado_em": "2026-12-24T10:41:40.452293+00:00",
+      "resultado": "validado",
+      "totais": {
+        "farmacias": 27447,
+        "unidades": 51642,
+        "farmacias_com_coordenadas": 9481
+      },
+      "diferencas": {
+        "totais": {
+          "farmacias": {
+            "incluidos": 0,
+            "removidos": 0,
+            "alterados": 4
+          },
+          "unidades": {
+            "incluidos": 2,
+            "removidos": 0,
+            "alterados": 12
+          }
+        },
+        "estados": {
+          "BA": {
+            "farmacias": {
+              "incluidos": 0,
+              "removidos": 0,
+              "alterados": 1
+            },
+            "unidades": {
+              "incluidos": 0,
+              "removidos": 0,
+              "alterados": 1
+            }
+          },
+          "MA": {
+            "farmacias": {
+              "incluidos": 0,
+              "removidos": 0,
+              "alterados": 0
+            },
+            "unidades": {
+              "incluidos": 0,
+              "removidos": 0,
+              "alterados": 1
+            }
+          },
+          "MG": {
+            "farmacias": {
+              "incluidos": 0,
+              "removidos": 0,
+              "alterados": 1
+            },
+            "unidades": {
+              "incluidos": 1,
+              "removidos": 0,
+              "alterados": 3
+            }
+          },
+          "MT": {
+            "farmacias": {
+              "incluidos": 0,
+              "removidos": 0,
+              "alterados": 0
+            },
+            "unidades": {
+              "incluidos": 0,
+              "removidos": 0,
+              "alterados": 2
+            }
+          },
+          "PB": {
+            "farmacias": {
+              "incluidos": 0,
+              "removidos": 0,
+              "alterados": 0
+            },
+            "unidades": {
+              "incluidos": 1,
+              "removidos": 0,
+              "alterados": 0
+            }
+          },
+          "PR": {
+            "farmacias": {
+              "incluidos": 0,
+              "removidos": 0,
+              "alterados": 0
+            },
+            "unidades": {
+              "incluidos": 0,
+              "removidos": 0,
+              "alterados": 1
+            }
+          },
+          "RS": {
+            "farmacias": {
+              "incluidos": 0,
+              "removidos": 0,
+              "alterados": 1
+            },
+            "unidades": {
+              "incluidos": 0,
+              "removidos": 0,
+              "alterados": 2
+            }
+          },
+          "SC": {
+            "farmacias": {
+              "incluidos": 0,
+              "removidos": 0,
+              "alterados": 0
+            },
+            "unidades": {
+              "incluidos": 0,
+              "removidos": 0,
+              "alterados": 1
+            }
+          },
+          "SP": {
+            "farmacias": {
+              "incluidos": 0,
+              "removidos": 0,
+              "alterados": 1
+            },
+            "unidades": {
+              "incluidos": 0,
+              "removidos": 0,
+              "alterados": 1
+            }
+          }
+        }
+      }
     }
   ]
 }
