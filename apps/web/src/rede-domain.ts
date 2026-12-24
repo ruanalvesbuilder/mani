@@ -30,6 +30,19 @@ export function filtrarRede(dados: LocalRede[], consulta = '', municipio = '', t
     .map(l => ({ ...l, distancia: posicao && l.latitude !== null && l.longitude !== null ? distanciaKm(posicao, { latitude:l.latitude,longitude:l.longitude }) : null }))
     .sort((a,b) => (a.distancia ?? Infinity) - (b.distancia ?? Infinity) || a.nome.localeCompare(b.nome, 'pt-BR'));
 }
+const minusculas=new Set(['de','da','do','das','dos','e','em','na','no','a','o','com','para']);
+const siglas=new Set(['ESF','USF','PSF','UBS','UPA','SUS','EAP','SAE','CEO','CAF','LTDA','ME','EPP','MT','CPA','SAMU','CNES','APAE','II','III','IV','VI','VII','VIII','IX','XI','XII','XIII','XIV','XV']);
+// Só palavras frequentes e sem ambiguidade; nomes próprios incomuns ficam sem acento, como na fonte.
+const acentos:Record<string,string>={farmacia:'farmácia',farmacias:'farmácias',saude:'saúde',familia:'família',basica:'básica',agencia:'agência',imunizacao:'imunização',vacinacao:'vacinação',assistencia:'assistência',clinica:'clínica',policlinica:'policlínica',medico:'médico',odontologico:'odontológico',sao:'são',joao:'joão',jose:'josé',regiao:'região',laboratorio:'laboratório',publica:'pública',publico:'público',reabilitacao:'reabilitação',atencao:'atenção'};
+/** O CNES publica nomes em caixa alta. Aqui muda só a apresentação na tela; a base e os textos compartilhados preservam o registro. */
+export function nomeLegivel(texto:string){
+  if(!texto||texto!==texto.toLocaleUpperCase('pt-BR'))return texto;
+  return texto.split(' ').map((p,i)=>{
+    if(siglas.has(p)||/\d|\//.test(p))return p;
+    const base=p.toLocaleLowerCase('pt-BR'),palavra=acentos[base]??base;
+    return i>0&&minusculas.has(palavra)?palavra:palavra.replace(/^(\P{L}*)(\p{L})/u,(_,a,b)=>a+b.toLocaleUpperCase('pt-BR'));
+  }).join(' ');
+}
 export const tipoLocal: Record<string,string> = { farmacia:'Farmácia Popular',ubs:'Unidade básica',hospital:'Hospital',urgencia:'Pronto atendimento',unidade_mista:'Unidade mista',hemoterapia:'Hemoterapia',imunizacao:'Centro de imunização' };
 export function fonteLocal(l: LocalRede) {
   return l.tipo === 'farmacia' ? metadata.fontes.farmacias : `https://apidadosabertos.saude.gov.br/cnes/estabelecimentos/${l.cnes}`;

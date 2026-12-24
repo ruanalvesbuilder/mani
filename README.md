@@ -22,11 +22,15 @@ Aplicativo gratuito de utilidade pública para encontrar serviços de saúde, co
 
 ## Telas e experiência
 
-Capturas reais da versão web, registradas na rodada de dezembro de 2026; não representam um APK instalado.
+Capturas reais da versão web de 24/12/2026, em 390 e 1440 px. Não representam um APK instalado.
 
-<p><img src="docs/imagens/inicio-final-celular.png" alt="Início da Mani no celular" width="280"> <img src="docs/imagens/celular-medicamento.png" alt="Ficha de medicamento" width="280"></p>
+<p><img src="docs/imagens/raiz-inicio-celular.png" alt="Início com urgência em vermelho e serviços ligados pela raiz" width="240"> <img src="docs/imagens/raiz-soro-celular.png" alt="Soro com 192 e três passos numerados antes das unidades" width="240"> <img src="docs/imagens/raiz-locais-celular.png" alt="Busca de unidades do SUS com fonte e data" width="240"></p>
 
-![Mani no computador com menu lateral](docs/imagens/inicio-final-desktop.png)
+<p><img src="docs/imagens/raiz-medicamento-celular.png" alt="Ficha de medicamento do Farmácia Popular" width="240"> <img src="docs/imagens/raiz-ficha-local-celular.png" alt="Ficha de unidade pública com Ligar e Traçar rota" width="240"> <img src="docs/imagens/raiz-inicio-celular-escuro.png" alt="Início no tema escuro" width="240"></p>
+
+![Mani no computador com menu lateral](docs/imagens/raiz-inicio-desktop.png)
+
+A raiz da mandioca é o caminho: liga os serviços e numera o que fazer em uma urgência. A [direção visual](docs/DESIGN.md) explica as escolhas.
 
 No celular, a navegação tem cinco abas: **Início · Locais · Mani · Buscar · Perfil**. A partir de 1000px, o menu lateral ocupa o lugar do rodapé. Salvos, letra grande, contraste, fontes e informações do projeto ficam no Perfil. As fichas oferecem compartilhamento, leitura por voz e preparo para a visita. Veja a [galeria](docs/SPRINT-2026-12-02.md) e o [percurso de retirada](docs/PERCURSO-RETIRADA.md).
 
@@ -50,6 +54,8 @@ npm run preview
 ```
 
 Abra `http://127.0.0.1:4173`. A saída fica em `apps/web/dist`. Há também um [roteiro Docker/Compose](docs/DOCKER-VPS.md), testado localmente; VPS e HTTPS externo exigem configuração própria.
+
+Para testar em um Android, há um [roteiro de APK local](docs/APK-TESTE.md), sem loja e sem assinatura definitiva.
 
 ### Atualizar dados e validar
 

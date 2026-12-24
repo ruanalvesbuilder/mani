@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
-import { cidadeSugerida, filtrarRede, mapaUrl, validarPacoteRede, LocalRede } from './rede-domain';
+import { cidadeSugerida, filtrarRede, mapaUrl, validarPacoteRede, LocalRede,nomeLegivel} from './rede-domain';
 import { detectarCidade, responderGuia } from './guia-domain';
 import { resumoAlteracoes } from './transparencia-domain';
 import { textoFichaPublica,textoPreparoRetirada,textoFichaMedicamento,textoFichaSoro } from './ficha-publica';
@@ -124,4 +124,12 @@ test('Dose Certa encaminha informação sem inventar participantes e urgência p
  assert.deepEqual(r.acoes,[{titulo:'Entender o Dose Certa',destino:'dose_certa'}]);
  assert.match(r.texto,/depende de edital e credenciamento/);
  assert.equal(responderGuia('Dose Certa, fui picado por escorpião').urgente,true);
+});
+
+test('nome em caixa alta fica legível só na apresentação',()=>{
+  assert.equal(nomeLegivel('FARMACIA BASICA MUNICIPAL DE QUERENCIA MT'),'Farmácia Básica Municipal de Querencia MT');
+  assert.equal(nomeLegivel('USF JOSE DA SILVA II'),'USF José da Silva II');
+  assert.equal(nomeLegivel('RUA TREZE, S/N'),'Rua Treze, S/N');
+  assert.equal(nomeLegivel('Rondonópolis'),'Rondonópolis');
+  assert.equal(nomeLegivel(''),'');
 });

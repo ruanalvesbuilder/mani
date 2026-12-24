@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Animated, Image, PanResponder, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Image, PanResponder, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { createNavigationContainerRef, DarkTheme, DefaultTheme, NavigationContainer, StackActions } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -15,7 +15,6 @@ import { AssinaturaMarca } from './Brand';
 import { CalendarioSaude } from './CalendarioScreen';
 import { CompararConversa } from './CompararConversa';
 import { AvisoNovaVersao } from './AtualizacaoApp';
-import { relevo, usePressao, superficieVidro } from './efeitos';
 
 const Tabs = createBottomTabNavigator<TabParams>();
 const Stack = createNativeStackNavigator<RootParams>();
@@ -45,34 +44,35 @@ function MenuLateral({ativa,recolhido}:{ativa:keyof TabParams;recolhido:boolean}
   const {cores,escuro,abrir,escalaTexto}=useMani();
   const {height}=useWindowDimensions();
   const ir=(nome:keyof TabParams)=>{if(ref.isReady())ref.dispatch(StackActions.popTo('Principal',{screen:nome}));};
-  return <View nativeID="mani-menu" accessibilityLabel="Menu lateral" style={{width:(recolhido?88:280)*escalaTexto,height:Math.max(0,height-24),minHeight:0,marginVertical:12,marginLeft:12,flexShrink:0,backgroundColor:cores.superficie,borderRightWidth:1,borderColor:cores.linha}}><ScrollView style={{flex:1,minHeight:0}} contentContainerStyle={{padding:recolhido?12:20,gap:16,flexGrow:1}}>
+  return <View nativeID="mani-menu" accessibilityLabel="Menu lateral" style={{width:(recolhido?88:280)*escalaTexto,height,minHeight:0,flexShrink:0,backgroundColor:cores.superficie,borderRightWidth:1,borderColor:cores.linha}}><ScrollView style={{flex:1,minHeight:0}} contentContainerStyle={{padding:recolhido?12:20,gap:16,flexGrow:1}}>
     <View style={{paddingVertical:12,alignItems:recolhido?'center':'flex-start'}}>{recolhido?<SimboloMani escuro={escuro} tamanho={40}/>:<AssinaturaMarca escuro={escuro}/>}</View>
     <View accessibilityRole="tablist" style={{gap:4}}>{abasVisiveis.filter(n=>n!=='Perfil').map(nome=><Pressable {...dicaWeb(nome==='Mani'?'Fale com a Mani':nome==='Inicio'?'Início':nome)} key={nome} accessibilityRole="tab" accessibilityLabel={nome==='Inicio'?'Início':nome} aria-selected={ativa===nome} onPress={()=>ir(nome)} style={({pressed})=>({minHeight:48,padding:12,borderRadius:14,gap:recolhido?0:12,flexDirection:'row',alignItems:'center',justifyContent:recolhido?'center':'flex-start',backgroundColor:ativa===nome||pressed?cores.suave:'transparent'})}>{nome==='Mani'?<SimboloMani escuro={escuro}/>:<Icone nome={icones[nome][ativa===nome?1:0]}/>}{!recolhido&&<Text style={{fontFamily:ativa===nome?'ManiTitulo':'ManiTexto',fontSize:16*escalaTexto,lineHeight:22*escalaTexto,flexShrink:1,color:cores.texto}}>{nome==='Inicio'?'Início':nome==='Mani'?'Fale com a Mani':nome}</Text>}</Pressable>)}</View>
     <View style={{borderTopWidth:1,borderColor:cores.linha,paddingTop:16,gap:8}}>{[
       {nome:'Vacinação',icone:'medkit-outline',tela:'Vacinas'},
       {nome:'Campanhas',icone:'calendar-outline',tela:'Campanhas'},
       {nome:'Contatos',icone:'call-outline',tela:'Contatos'},
-    ].map(a=><Pressable {...superficieVidro} {...dicaWeb(a.nome)} key={a.tela} accessibilityRole="button" accessibilityLabel={a.nome} onPress={()=>ref.navigate(a.tela as 'Vacinas'|'Contatos'|'Campanhas')} style={{minHeight:50,padding:12,flexDirection:'row',alignItems:'center',justifyContent:recolhido?'center':'flex-start',gap:recolhido?0:12}}><Icone nome={a.icone as IconeNome}/>{!recolhido&&<Text style={{fontFamily:'ManiTexto',fontSize:15*escalaTexto,lineHeight:21*escalaTexto,flexShrink:1,color:cores.texto}}>{a.nome}</Text>}</Pressable>)}</View>
+    ].map(a=><Pressable {...dicaWeb(a.nome)} key={a.tela} accessibilityRole="button" accessibilityLabel={a.nome} onPress={()=>ref.navigate(a.tela as 'Vacinas'|'Contatos'|'Campanhas')} style={{minHeight:50,padding:12,flexDirection:'row',alignItems:'center',justifyContent:recolhido?'center':'flex-start',gap:recolhido?0:12}}><Icone nome={a.icone as IconeNome}/>{!recolhido&&<Text style={{fontFamily:'ManiTexto',fontSize:15*escalaTexto,lineHeight:21*escalaTexto,flexShrink:1,color:cores.texto}}>{a.nome}</Text>}</Pressable>)}</View>
     <View style={{flex:1}}/>
-    <Pressable {...superficieVidro} {...dicaWeb('Ligar SAMU 192')} accessibilityRole="button" accessibilityLabel="Ligar SAMU 192" onPress={()=>abrir('tel:192')} style={{padding:recolhido?8:14,minHeight:50,borderRadius:14,backgroundColor:cores.perigoFundo,flexDirection:recolhido?'column':'row',alignItems:'center',gap:recolhido?4:10}}><Icone nome="call" cor={cores.perigo}/><Text style={{fontFamily:'ManiTitulo',fontSize:14*escalaTexto,lineHeight:20*escalaTexto,flexShrink:1,color:cores.perigo}}>{recolhido?'192':'SAMU 192'}</Text></Pressable>
+    <Pressable {...dicaWeb('Ligar SAMU 192')} accessibilityRole="button" accessibilityLabel="Ligar SAMU 192" onPress={()=>abrir('tel:192')} style={{padding:recolhido?8:14,minHeight:50,borderRadius:12,backgroundColor:cores.perigo,flexDirection:recolhido?'column':'row',alignItems:'center',gap:recolhido?4:10}}><Icone nome="call" cor={cores.superficie}/><Text style={{fontFamily:'ManiTitulo',fontSize:16*escalaTexto,lineHeight:22*escalaTexto,flexShrink:1,color:cores.superficie}}>{recolhido?'192':'SAMU 192'}</Text></Pressable>
     <Pressable {...dicaWeb('Perfil')} accessibilityRole="tab" accessibilityLabel="Perfil" aria-selected={ativa==='Perfil'} onPress={()=>ir('Perfil')} style={{padding:14,minHeight:50,borderRadius:14,backgroundColor:ativa==='Perfil'?cores.suave:'transparent',flexDirection:'row',justifyContent:recolhido?'center':'flex-start',gap:recolhido?0:12}}><Icone nome="person-outline"/>{!recolhido&&<Text style={{fontFamily:'ManiTexto',fontSize:14*escalaTexto,lineHeight:20*escalaTexto,flexShrink:1,color:cores.texto}}>Perfil</Text>}</Pressable>
   </ScrollView></View>;
 }
 
-function SimboloMani({escuro,tamanho=32,selecionado=false}:{escuro:boolean;tamanho?:number;selecionado?:boolean}) {
-  return <Image accessible={false} source={selecionado?require('../assets/brand/marca/mono-branca/simbolo.png'):escuro?require('../assets/brand/marca/fundo-escuro/simbolo.png'):require('../assets/brand/marca/fundo-claro/simbolo.png')} style={{width:tamanho,height:tamanho}} resizeMode="contain"/>;
+function SimboloMani({escuro,tamanho=32}:{escuro:boolean;tamanho?:number}) {
+  return <Image accessible={false} source={escuro?require('../assets/brand/marca/fundo-escuro/simbolo.png'):require('../assets/brand/marca/fundo-claro/simbolo.png')} style={{width:tamanho,height:tamanho}} resizeMode="contain"/>;
 }
 function AbaDoDock({nome,ativa}:{nome:keyof TabParams;ativa:keyof TabParams}){
-  const {cores,escuro,escalaTexto}=useMani(),toque=usePressao();
-  const selecionada=ativa===nome,central=nome==='Mani',titulo=nome==='Inicio'?'Início':nome;
-  return <Animated.View style={[{flex:1},toque.estilo]}><Pressable accessibilityRole="tab" accessibilityLabel={titulo} accessibilityState={{selected:selecionada}} aria-selected={selecionada} onPressIn={toque.pressionar} onPressOut={toque.soltar} onPress={()=>{if(ref.isReady())ref.dispatch(StackActions.popTo('Principal',{screen:nome}));}} style={{minHeight:82,alignItems:'center',justifyContent:'center',gap:7}}>
-    <View style={{height:60,justifyContent:'center',alignItems:'center'}}>{central?<View style={[{width:60,height:60,borderRadius:30,backgroundColor:selecionada?'#B95335':'#34283F',alignItems:'center',justifyContent:'center'},relevo(escuro,true)]}><SimboloMani escuro tamanho={40} selecionado={selecionada}/></View>:<View style={{width:48,height:40,borderRadius:14,alignItems:'center',justifyContent:'center',backgroundColor:selecionada?cores.suave:'transparent'}}><Icone nome={icones[nome][selecionada?1:0]} tamanho={24} cor={selecionada?cores.primario:cores.secundario}/></View>}</View>
-    <Text style={{fontFamily:selecionada||central?'ManiTitulo':'ManiTexto',fontSize:13*escalaTexto,lineHeight:17*escalaTexto,maxWidth:'100%',textAlign:'center',color:selecionada||central?cores.primario:cores.secundario}}>{titulo}</Text>
-  </Pressable></Animated.View>;
+  const {cores,escuro,escalaTexto}=useMani();
+  const selecionada=ativa===nome,titulo=nome==='Inicio'?'Início':nome;
+  return <Pressable accessibilityRole="tab" accessibilityLabel={titulo} accessibilityState={{selected:selecionada}} aria-selected={selecionada} onPress={()=>{if(ref.isReady())ref.dispatch(StackActions.popTo('Principal',{screen:nome}));}} style={({pressed})=>({flex:1,minHeight:68,alignItems:'center',justifyContent:'center',gap:2,backgroundColor:pressed?cores.suave:'transparent'})}>
+    <View style={{position:'absolute',top:0,width:36,height:4,borderBottomLeftRadius:4,borderBottomRightRadius:4,backgroundColor:selecionada?cores.raiz:'transparent'}}/>
+    <View style={{height:34,justifyContent:'center',alignItems:'center'}}>{nome==='Mani'?<SimboloMani escuro={escuro} tamanho={34}/>:<Icone nome={icones[nome][selecionada?1:0]} tamanho={26} cor={selecionada?cores.primario:cores.secundario}/>}</View>
+    <Text style={{fontFamily:selecionada?'ManiTitulo':'ManiTexto',fontSize:14*escalaTexto,lineHeight:18*escalaTexto,maxWidth:'100%',textAlign:'center',color:selecionada?cores.primario:cores.secundario}}>{titulo}</Text>
+  </Pressable>;
 }
 function BarraInferior({ ativa }: { ativa: keyof TabParams }) {
-  const {cores,escuro,escalaTexto}=useMani(),insets=useSafeAreaInsets();
-  return <View style={{backgroundColor:cores.fundo,paddingHorizontal:escalaTexto>1?4:12,paddingTop:12,paddingBottom:Math.max(insets.bottom,12)}}><View nativeID="mani-dock" accessibilityRole="tablist" style={[{width:'100%',maxWidth:680,alignSelf:'center',flexDirection:'row',alignItems:'center',paddingHorizontal:escalaTexto>1?0:6,paddingVertical:8,borderRadius:28,backgroundColor:cores.superficie},relevo(escuro,true)]}>{abasVisiveis.map(nome=><AbaDoDock key={nome} nome={nome} ativa={ativa}/>)}</View></View>;
+  const {cores}=useMani(),insets=useSafeAreaInsets();
+  return <View style={{backgroundColor:cores.superficie,borderTopWidth:1,borderColor:cores.linha,paddingBottom:insets.bottom}}><View nativeID="mani-dock" accessibilityRole="tablist" style={{width:'100%',maxWidth:680,alignSelf:'center',flexDirection:'row'}}>{abasVisiveis.map(nome=><AbaDoDock key={nome} nome={nome} ativa={ativa}/>)}</View></View>;
 }
 
 export function Navigation() {
@@ -90,7 +90,7 @@ export function Navigation() {
   return <View nativeID={leitura.altoContraste?'mani-leitura-reforcada':'mani-interface'} style={{ flex: 1, backgroundColor: cores.fundo,flexDirection:desktop?'row':'column' }} {...gesto.panHandlers}>
     {desktop&&<MenuLateral ativa={ativa} recolhido={menuRecolhido}/>}
     <View style={{flex:1,minWidth:0}}>
-    {desktop&&<View nativeID="mani-cabecalho" style={{marginHorizontal:20,marginTop:12,marginBottom:4,paddingHorizontal:18,paddingVertical:12,borderRadius:20,backgroundColor:cores.superficie,flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:16}}><Pressable {...superficieVidro} {...dicaWeb(menuRecolhido?'Expandir menu lateral':'Recolher menu lateral')} accessibilityRole="button" accessibilityLabel={menuRecolhido?'Expandir menu lateral':'Recolher menu lateral'} accessibilityState={{expanded:!menuRecolhido}} aria-expanded={!menuRecolhido} onPress={()=>setMenuRecolhido(v=>!v)} style={{width:44,height:44,alignItems:'center',justifyContent:'center',borderRadius:14}}><Icone nome={menuRecolhido?'menu-outline':'chevron-back-outline'}/></Pressable><View style={{flex:1,minWidth:0}}><Text style={{fontFamily:'ManiTitulo',fontSize:15*escalaTexto,color:cores.texto}}>Cuidado que cria raízes.</Text><Text style={{fontFamily:'ManiTexto',fontSize:13*escalaTexto,color:cores.secundario}}>Informação pública, perto de você.</Text></View><Pressable {...superficieVidro} accessibilityRole="button" accessibilityLabel="Sobre o projeto" onPress={()=>ref.isReady()&&ref.navigate('Expansao')} style={{padding:12,borderRadius:16,flexDirection:'row',gap:8,alignItems:'center'}}><Icone nome="information-circle-outline"/><Text style={{fontFamily:'ManiTexto',fontSize:14*escalaTexto,color:cores.texto}}>Sobre</Text></Pressable></View>}
+    {desktop&&<View nativeID="mani-cabecalho" style={{paddingHorizontal:20,paddingTop:12,backgroundColor:cores.fundo,flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:16}}><Pressable {...dicaWeb(menuRecolhido?'Expandir menu lateral':'Recolher menu lateral')} accessibilityRole="button" accessibilityLabel={menuRecolhido?'Expandir menu lateral':'Recolher menu lateral'} accessibilityState={{expanded:!menuRecolhido}} aria-expanded={!menuRecolhido} onPress={()=>setMenuRecolhido(v=>!v)} style={{width:44,height:44,alignItems:'center',justifyContent:'center',borderRadius:14}}><Icone nome={menuRecolhido?'menu-outline':'chevron-back-outline'}/></Pressable><Pressable accessibilityRole="button" accessibilityLabel="Sobre o projeto" onPress={()=>ref.isReady()&&ref.navigate('Expansao')} style={{padding:12,borderRadius:16,flexDirection:'row',gap:8,alignItems:'center'}}><Icone nome="information-circle-outline"/><Text style={{fontFamily:'ManiTexto',fontSize:14*escalaTexto,color:cores.texto}}>Sobre</Text></Pressable></View>}
     <NavigationContainer ref={ref} onReady={() => {
       const estado = ref.getRootState();
       setTelaAtual(estado?.routes[estado.index]?.name??'Principal');

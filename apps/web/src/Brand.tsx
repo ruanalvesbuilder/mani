@@ -6,8 +6,8 @@ export function Marca({ escuro,escala=1 }: { escuro: boolean;escala?:number }) {
   return <Image accessibilityLabel="Mani" source={escuro ? require('../assets/brand/marca/fundo-escuro/mani.png') : require('../assets/brand/marca/fundo-claro/mani.png')} style={{ width: 184*escala, height: 66*escala }} resizeMode="contain" />;
 }
 export function AssinaturaMarca({escuro}:{escuro:boolean}) {
-  const {escalaTexto,leitura,cores}=useMani();
-  return <View style={{width:184*escalaTexto,alignItems:'flex-start'}}><Marca escuro={escuro} escala={escalaTexto}/><Text style={{marginLeft:65*escalaTexto,marginTop:-9*escalaTexto,fontFamily:'ManiTexto',fontSize:10*escalaTexto,lineHeight:15*escalaTexto,color:escuro&&!leitura.altoContraste?'#D6C8DD':cores.secundario}}>Cuidado que cria raízes.</Text></View>;
+  const {escalaTexto,cores}=useMani();
+  return <View style={{alignItems:'flex-start',gap:4}}><Marca escuro={escuro} escala={escalaTexto}/><Text style={{fontFamily:'ManiTexto',fontSize:14*escalaTexto,lineHeight:20*escalaTexto,color:cores.secundario}}>Cuidado que cria raízes.</Text></View>;
 }
 
 export function CarregandoMarca({ escuro = false }: { escuro?: boolean }) {

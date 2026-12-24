@@ -4,3 +4,6 @@ data/fontes/*.json -text
 data/rede/*.mani -text
 data/rede-metadata.json -text
 licenses/origens/* -text
+
+# Scripts executados em container Linux.
+*.sh text eol=lf

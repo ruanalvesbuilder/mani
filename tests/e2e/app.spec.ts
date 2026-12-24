@@ -9,11 +9,12 @@ import { expect, test } from '@playwright/test';
 import redeMetadata from '../../data/rede-metadata.json';
 import { readFileSync } from 'node:fs';
 import type { Route } from '@playwright/test';
+import { nomeLegivel } from '../../apps/web/src/rede-domain';
 
 test('ficha mantém endereço e contato quando o mapa fica offline',async({page,context},info)=>{
  const local=JSON.parse(readFileSync('data/rede/MT.mani','utf-8')).farmacias.find((f:{telefone:string|null})=>f.telefone);
  await page.goto(`/local/MT/${local.id}`,{waitUntil:'domcontentloaded'});
- await expect(page.getByRole('heading',{level:1,name:local.nome,exact:true})).toBeVisible();
+ await expect(page.getByRole('heading',{level:1,name:nomeLegivel(local.nome),exact:true})).toBeVisible();
  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
  await context.setOffline(true);
  await expect(page.getByText('O navegador informa falta de conexão.',{exact:false})).toBeVisible();
