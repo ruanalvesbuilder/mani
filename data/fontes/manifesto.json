@@ -17,7 +17,7 @@
   },
   {
     "arquivo": "data/fontes/cnes-unidades-2026-12-01.json",
-    "sha256": "c9e6c63463072c05b2c037fdf88ab94d8627b0fc85cfd04ebfc014916fa8d1a0",
+    "sha256": "560cb6a0677bafa46ac2aa242fab1fcac5793f3ad23f0668275e69b113d90f5d",
     "consultado_em": "2026-12-01",
     "orgao": "Ministério da Saúde — CNES",
     "url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos/{codigo_cnes}",
