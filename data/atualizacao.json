@@ -1,5 +1,5 @@
 {
-  "verificado_em": "2026-12-24T10:41:40.452293+00:00",
+  "verificado_em": "2026-12-25T10:35:22.215546+00:00",
   "resultado": "validado",
   "fontes": {
     "farmacias": "https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/publicacoes/farmacias-participante-do-programa-farmacia-popular/@@download/file",
@@ -8,36 +8,36 @@
   },
   "totais": {
     "farmacias": 27447,
-    "unidades": 51642,
-    "farmacias_com_coordenadas": 9481
+    "unidades": 51643,
+    "farmacias_com_coordenadas": 9488
   },
   "diferencas": {
     "totais": {
       "farmacias": {
         "incluidos": 0,
         "removidos": 0,
-        "alterados": 4
+        "alterados": 11
       },
       "unidades": {
-        "incluidos": 2,
-        "removidos": 0,
-        "alterados": 12
+        "incluidos": 4,
+        "removidos": 3,
+        "alterados": 37
       }
     },
     "estados": {
-      "BA": {
+      "AL": {
         "farmacias": {
           "incluidos": 0,
           "removidos": 0,
-          "alterados": 1
+          "alterados": 0
         },
         "unidades": {
           "incluidos": 0,
           "removidos": 0,
-          "alterados": 1
+          "alterados": 2
         }
       },
-      "MA": {
+      "BA": {
         "farmacias": {
           "incluidos": 0,
           "removidos": 0,
@@ -49,16 +49,52 @@
           "alterados": 1
         }
       },
-      "MG": {
+      "ES": {
         "farmacias": {
           "incluidos": 0,
           "removidos": 0,
           "alterados": 1
         },
         "unidades": {
+          "incluidos": 0,
+          "removidos": 0,
+          "alterados": 0
+        }
+      },
+      "GO": {
+        "farmacias": {
+          "incluidos": 0,
+          "removidos": 0,
+          "alterados": 1
+        },
+        "unidades": {
+          "incluidos": 0,
+          "removidos": 0,
+          "alterados": 0
+        }
+      },
+      "MA": {
+        "farmacias": {
+          "incluidos": 0,
+          "removidos": 0,
+          "alterados": 0
+        },
+        "unidades": {
           "incluidos": 1,
           "removidos": 0,
-          "alterados": 3
+          "alterados": 0
+        }
+      },
+      "MG": {
+        "farmacias": {
+          "incluidos": 0,
+          "removidos": 0,
+          "alterados": 2
+        },
+        "unidades": {
+          "incluidos": 1,
+          "removidos": 1,
+          "alterados": 1
         }
       },
       "MT": {
@@ -70,7 +106,7 @@
         "unidades": {
           "incluidos": 0,
           "removidos": 0,
-          "alterados": 2
+          "alterados": 6
         }
       },
       "PB": {
@@ -80,16 +116,16 @@
           "alterados": 0
         },
         "unidades": {
-          "incluidos": 1,
+          "incluidos": 0,
           "removidos": 0,
-          "alterados": 0
+          "alterados": 2
         }
       },
       "PR": {
         "farmacias": {
           "incluidos": 0,
           "removidos": 0,
-          "alterados": 0
+          "alterados": 2
         },
         "unidades": {
           "incluidos": 0,
@@ -101,12 +137,12 @@
         "farmacias": {
           "incluidos": 0,
           "removidos": 0,
-          "alterados": 1
+          "alterados": 2
         },
         "unidades": {
           "incluidos": 0,
-          "removidos": 0,
-          "alterados": 2
+          "removidos": 1,
+          "alterados": 0
         }
       },
       "SC": {
@@ -116,21 +152,21 @@
           "alterados": 0
         },
         "unidades": {
-          "incluidos": 0,
+          "incluidos": 1,
           "removidos": 0,
-          "alterados": 1
+          "alterados": 0
         }
       },
       "SP": {
         "farmacias": {
           "incluidos": 0,
           "removidos": 0,
-          "alterados": 1
+          "alterados": 3
         },
         "unidades": {
-          "incluidos": 0,
-          "removidos": 0,
-          "alterados": 1
+          "incluidos": 1,
+          "removidos": 1,
+          "alterados": 24
         }
       }
     }
