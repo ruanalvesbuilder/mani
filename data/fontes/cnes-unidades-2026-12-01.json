@@ -62,7 +62,7 @@
       "numero_telefone_estabelecimento": "(66) 35210400",
       "latitude_estabelecimento_decimo_grau": -9.88348,
       "longitude_estabelecimento_decimo_grau": -56.08814,
-      "endereco_email_estabelecimento": "alinieramos@ses.mt.gov.br",
+      "endereco_email_estabelecimento": null,
       "numero_cnpj": null,
       "codigo_identificador_turno_atendimento": "06",
       "descricao_turno_atendimento": "ATENDIMENTO CONTINUO DE 24 HORAS/DIA (PLANTAO:INCLUI SABADOS, DOMINGOS E FERIADOS)",
