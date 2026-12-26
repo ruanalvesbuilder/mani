@@ -1384,6 +1384,30 @@
           }
         }
       }
+    },
+    {
+      "verificado_em": "2026-12-26T10:23:43.667016+00:00",
+      "resultado": "validado",
+      "totais": {
+        "farmacias": 27447,
+        "unidades": 51643,
+        "farmacias_com_coordenadas": 9488
+      },
+      "diferencas": {
+        "totais": {
+          "farmacias": {
+            "incluidos": 0,
+            "removidos": 0,
+            "alterados": 0
+          },
+          "unidades": {
+            "incluidos": 0,
+            "removidos": 0,
+            "alterados": 0
+          }
+        },
+        "estados": {}
+      }
     }
   ]
 }
